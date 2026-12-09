@@ -1,0 +1,4 @@
+﻿image,attention_mechanism,configuration,ground_truth_file,detected_lines,CER,WER,character_errors,reference_characters,word_errors,reference_words,inference_seconds,text_output
+page_010.jpg.jpeg,eager,surya_native_finetune_last2_attention_eager,page_010.txt,22,0.3577545195052331,0.90625,376,1051,290,320,31.56356379999852,D:\SuryaOCR\SURYA_DEVA_ONE_ATTENTION\batch_output\final_model_inference\page_010_ocr.txt
+page_012.jpg.jpeg,eager,surya_native_finetune_last2_attention_eager,page_012_v2.txt,19,0.42790262172284643,1.4188034188034189,457,1068,166,117,28.49638590000177,D:\SuryaOCR\SURYA_DEVA_ONE_ATTENTION\batch_output\final_model_inference\page_012_ocr.txt
+page_022.jpg,eager,surya_native_finetune_last2_attention_eager,page_022.txt,21,0.3291139240506329,1.2946428571428572,338,1027,145,112,27.630631600000925,D:\SuryaOCR\SURYA_DEVA_ONE_ATTENTION\batch_output\final_model_inference\page_022_ocr.txt

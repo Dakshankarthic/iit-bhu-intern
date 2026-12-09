@@ -1,0 +1,972 @@
+\documentclass[10pt, aspectratio=169, xcolor=table]{beamer}
+
+% --- Theme and High-Contrast Academic Blue Colors ---
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{NavyBlue}{RGB}{28, 78, 138}
+\definecolor{DarkSlate}{RGB}{18, 45, 86}
+\definecolor{SoftBlue}{RGB}{219, 234, 254}
+\definecolor{LightBG}{RGB}{242, 246, 252}
+\definecolor{CodeBG}{RGB}{235, 241, 248}
+\definecolor{AccentRed}{RGB}{185, 35, 35}
+\definecolor{AccentTeal}{RGB}{13, 110, 110}
+
+\setbeamercolor{palette primary}{bg=NavyBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=DarkSlate, fg=white}
+\setbeamercolor{palette tertiary}{bg=NavyBlue, fg=white}
+\setbeamercolor{titlelike}{bg=NavyBlue, fg=white}
+\setbeamercolor{structure}{fg=NavyBlue}
+\setbeamercolor{block title}{bg=NavyBlue, fg=white}
+\setbeamercolor{block body}{bg=LightBG, fg=black}
+\setbeamercolor{block title alerted}{bg=AccentRed, fg=white}
+\setbeamercolor{block body alerted}{bg=AccentRed!10, fg=black}
+\setbeamercolor{block title example}{bg=AccentTeal, fg=white}
+\setbeamercolor{block body example}{bg=AccentTeal!10, fg=black}
+
+% --- Packages (100% pdfLaTeX-native) ---
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{multirow}
+
+% --- Code listing style ---
+\lstdefinestyle{techstyle}{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{CodeBG},
+  frame=single,
+  rulecolor=\color{NavyBlue},
+  keywordstyle=\color{DarkSlate}\bfseries,
+  commentstyle=\color{AccentTeal},
+  stringstyle=\color{AccentRed},
+  breaklines=true,
+  columns=flexible,
+}
+
+% --- Custom Footline Page Numbers ---
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.8\paperwidth,ht=2.25ex,dp=1ex,left]{author in head/foot}%
+    \hspace*{2ex}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\setbeamertemplate{navigation symbols}{}
+
+% --- Graphics path ---
+\graphicspath{{images/}}
+
+% --- Document Metadata ---
+\title[Kanchana Chitra Ramayana OCR --- IIT (BHU) Varanasi]{Kanchana Chitra Ramayana Manuscript OCR}
+\subtitle{Historical Devanagari Recognition, Synthetic Degradation \& Readability Pipeline\\1,048 Scanned Folios $\mid$ 437 Text Pages Processed \& Audited}
+\author[Dakshan Karthic]{Dakshan Karthic\\Mentored by Dr.\ Indra Deep Mastan --- IIT (BHU) Varanasi}
+\date{December 7, 2026}
+
+\begin{document}
+
+% ==================== SLIDE 1: TITLE ====================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==================== SLIDE 2: OUTLINE ====================
+\begin{frame}{Outline}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Method, Math \& SOTA Audit (Slides 3--16)}
+      \begin{enumerate}
+        \item Project context \& OCR-only scope
+        \item Dataset \& page-type comparison
+        \item Mathematical problem formulation
+        \item Recognition models: CTC vs.\ VLM
+        \item Synthetic degradation formulation
+        \item End-to-end OCR \& readability pipeline
+        \item Evaluation metrics \& GPU runtime
+        \item Benchmark vs.\ VLM \& IndicOCR SOTA
+        \item Model Audit 1: Surya OCR overfitting
+        \item Model Audit 2: Kraken 437-page flags
+        \item Synthetic degradation progression (L0--L3)
+        \item Live Colab T4 stress test \& 21-line slicer
+        \item Folio filtering: covers, art \& text
+      \end{enumerate}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \textbf{Visual Outputs, Comparisons \& Roadmap (Slides 17--39)}
+      \begin{enumerate}
+        \setcounter{enumi}{13}
+        \item Input/Output: Folios \texttt{006}, \texttt{008}, \texttt{010}, \texttt{012}
+        \item Input/Output: Folios \texttt{016}, \texttt{020}, \texttt{022}, \texttt{024}
+        \item Input/Output: Folios \texttt{026}, \texttt{030}, \texttt{036}, \texttt{040}
+        \item 21-line overlay galleries (\texttt{006}--\texttt{030})
+        \item 4-way model comparisons (\texttt{page\_010}, \texttt{024})
+        \item Full-corpus progression (\texttt{page\_300}--\texttt{1036})
+        \item Readability post-processing \& HTML viewer
+        \item Three-phase execution roadmap
+        \item Conclusion \& workflow summary
+        \item Academic references
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 3: PROJECT CONTEXT & SCOPE ====================
+\begin{frame}{Project Context \& Scope}{Kanchana Chitra Ramayana (DIGITAL FLIPBOOK)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Corpus: Kanchana Chitra Ramayana (1,048 Scans)}
+        \begin{itemize}
+          \item Historical illustrated manuscript of Tulsidas's \textit{Ramcharitmanas} (\texttt{page\_001.jpg} to \texttt{page\_1048.jpg}).
+          \item Mix of ornate brocade covers, miniature paintings with small labels, and 21-line handwritten Devanagari folios.
+          \item Scriptio continua (unspaced text) in Awadhi and Sanskrit with archaic orthography.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Core OCR-Only Deliverable (Dr.\ Mastan)}
+        \begin{itemize}
+          \item Focus strictly on the \textbf{OCR and readability} stage across the manuscript collection.
+          \item Audit team baselines: Surya OCR (\texttt{batch\_output.zip}) and Kraken 7.2 \texttt{ppocrv6} (\texttt{kraken.zip}).
+          \item Benchmark against IndicOCR SOTA and evaluate synthetic manuscript degradation without manual labeling.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.25cm}
+  \begin{exampleblock}{Research Objective (Oct 20 Guidance)}
+    Synthetically corrupt clean, easily OCR-readable Devanagari images (faded ink, blur, stains, bleed-through) so models can be stress-tested and trained for historical manuscript reading without relying on human experts.
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 4: DATASET & PAGE-TYPE COMPARISON ====================
+\begin{frame}{Dataset \& Page-Type Comparison}{Structural Diversity Across 1,048 Scanned Folios}
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tabular}{lp{4.2cm}p{5.8cm}}
+    \toprule
+    \textbf{Page Category} & \textbf{Visual \& Layout Properties} & \textbf{OCR Impact \& Examples} \\
+    \midrule
+    \textbf{Cover Folio} & Ornate brocade textile cover & Non-text decorative pattern (\texttt{page\_001.jpg}); must be filtered before OCR \\
+    \textbf{Miniature Paintings} & Illustrated scenes with small figure/place labels & Scattered short labels (\texttt{page\_005.jpg}, \texttt{page\_025.jpg}); lacks 21-line grid \\
+    \textbf{Grayscale Text Folios} & Ornate floral border + margin stamp + 21 ruled lines & Margin tag triggers false lines (\texttt{page\_010}, \texttt{page\_022}, \texttt{page\_024}) \\
+    \textbf{Color Ruled Folios} & Bright green/orange horizontal bands between lines & Generic line detectors miss or fragment lines (\texttt{page\_012.jpg}) \\
+    \textbf{Orthography \& Script} & Handwritten Devanagari (Awadhi/Sanskrit), 1700$\times$2200\,px & Unspaced words; archaic glyphs (\textit{sh} for \textit{kh}, \textit{v} for \textit{b}) diverge from modern text \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% ==================== SLIDE 5: MATHEMATICAL PROBLEM FORMULATION ====================
+\begin{frame}{Mathematical Problem Formulation}{Hierarchical Folio Decomposition \& 21-Line Ordering}
+  \textbf{Objective Definition}
+  \vspace{0.15cm}
+
+  Given a raw scanned manuscript capture $I \in \mathbb{R}^{H \times W \times 3}$, determine its hierarchical decomposition $\mathcal{T}$:
+  \[
+    \mathcal{T} = \left\{ \mathcal{R}_{\text{border}}, \mathcal{R}_{\text{stamp}}, \mathcal{R}_{\text{inner}}, \left\{\mathcal{L}_{j}\right\}_{j=1}^{21}, \left\{\mathcal{W}_{j,p}\right\}, \left\{\mathcal{G}_{j,p,q}\right\} \right\}
+  \]
+
+  \begin{itemize}
+    \item \textbf{Inner text frame:} $\mathcal{R}_{\text{inner}} = [x_1, x_2] \times [y_1, y_2]$ strips ornate borders $\mathcal{R}_{\text{border}}$ and margin folio stamps $\mathcal{R}_{\text{stamp}}$.
+    \item \textbf{Strict reading order:} top-to-bottom ruled bands $\mathcal{L}_1 \prec \mathcal{L}_2 \prec \dots \prec \mathcal{L}_{21}$ within $\mathcal{R}_{\text{inner}}$.
+    \item \textbf{Line-strip padding:} $\mathcal{L}_j = \mathcal{R}_{\text{inner}}[y_j^{\text{top}} - \Delta_y : y_j^{\text{bot}} + \Delta_y, \, x_1 - \Delta_x : x_2 + \Delta_x]$ preserves vowel matras and edge glyphs.
+  \end{itemize}
+
+  \vspace{0.2cm}
+  \begin{block}{Folio Classification Criterion}
+    Text pages are separated from miniature paintings by measuring row Sobel-X FFT spectral power around $f \in [19, 23]$ cycles/page inside $\mathcal{R}_{\text{inner}}$.
+  \end{block}
+\end{frame}
+
+% ==================== SLIDE 6: RECOGNITION MODELS: CTC VS VLM ====================
+\begin{frame}{Recognition Models: CTC vs.\ VLM Cross-Attention}{Architectural Contrast: Kraken \texttt{ppocrv6} vs.\ Surya / \texttt{Qwen2.5-VL}}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Kraken 7.2 (\texttt{ppocrv6}, 12.7M Params)}
+        \small
+        3.0M CNN-BiLSTM recognizer + 9.7M training attention decoder; final inference decoded via CTC:
+        \[
+          h_t = [\overrightarrow{\text{LSTM}}(x_t); \overleftarrow{\text{LSTM}}(x_t)]
+        \]
+        \[
+          P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^{t}
+        \]
+        \[
+          \mathcal{L}_{\text{CTC}} = -\log P(Y^* \mid X)
+        \]
+        \begin{itemize}
+          \item Monotonic left-to-right alignment prevents repetition loops and HTML hallucinations.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Vision-Language Models (Surya / \texttt{Qwen2.5-VL})}
+        \small
+        Patch vision encoder + multimodal projector + autoregressive transformer decoder:
+        \[
+          \text{Attn}(Q, K, V) = \text{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+        \]
+        \[
+          \text{CrossAttn}(Q_{\text{txt}}, K_{\text{vis}}, V_{\text{vis}})
+        \]
+        \begin{itemize}
+          \item High capacity, but requires diverse data and full-page context.
+          \item Small training sets cause crop memorization; isolated line strips trigger decoding loops.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 7: SYNTHETIC DEGRADATION FORMULATION ====================
+\begin{frame}{Synthetic Degradation Formulation (Zero Human Expert)}{Progressive Corruption Model for Historical Manuscript Simulation}
+  \textbf{Label-Preserving Corruption Operator:}
+  Given a clean, easily OCR-readable Devanagari image $I_{\text{clean}}$ with exact ground truth $Y^*$, generate corrupted sample $I_{\text{deg}}^{(\ell)} = \mathcal{D}_\ell(I_{\text{clean}})$ for severity $\ell \in \{0, 1, 2, 3\}$:
+  \[
+    I_{\text{deg}}^{(\ell)} = \text{Clip}\Big( V_\ell \odot \big( G_{\sigma_\ell} * \big[ \Phi_{\text{stain}}^{(\ell)} + \Phi_{\text{rule}}^{(\ell)} + \beta_\ell \mathcal{M}(I) + (1-\alpha_\ell) I_{\text{parch}}^{(\ell)} + \alpha_\ell B \big] \big) + \epsilon_\ell \Big)
+  \]
+
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \textbf{Ink Fade ($\alpha_\ell \in [0, 0.55]$) \& Dropouts ($p \leq 0.12$):} blends strokes toward local background $B$.
+        \item \textbf{Reverse-Side Bleed-Through ($\beta_\ell \mathcal{M}(I)$):} horizontally mirrored low-alpha text layer.
+        \item \textbf{Gaussian Defocus ($G_{\sigma_\ell}$, $\sigma_\ell \leq 1.35$):} simulates scan blur and ink feathering.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item \textbf{Colored Ruling Bands ($\Phi_{\text{rule}}^{(\ell)}$):} green/orange bands mimicking \texttt{page\_012.jpg}.
+        \item \textbf{Foxing Stains ($\Phi_{\text{stain}}^{(\ell)}$) \& Vignette ($V_\ell$):} aged paper blotches, corner darkening, and Gaussian grain $\epsilon_\ell$.
+        \item \textbf{Zero Annotation Cost:} exact transcription $Y^*$ is preserved identically across all levels.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 8: END-TO-END ARCHITECTURE ====================
+\begin{frame}{End-to-End OCR \& Readability Architecture}{From Raw Scans to Audited, Word-Spaced Devanagari}
+  \centering
+  \resizebox{0.96\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.55cm and 0.45cm,
+    box/.style={rectangle, rounded corners=4pt, draw=NavyBlue, thick, fill=SoftBlue, text=DarkSlate, minimum height=0.85cm, minimum width=2.7cm, font=\scriptsize\bfseries, align=center},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, DarkSlate},
+    alt/.style={-{Stealth[length=2.2mm]}, thick, AccentRed, dashed},
+    lbl/.style={font=\tiny\bfseries, text=AccentRed, align=center}
+  ]
+    \node[box] (raw) {1,048 Raw Scans\\(1700$\times$2200 JPEG)};
+    \node[box, right=of raw] (fft) {FFT Classifier\\(Skip Covers/Art)};
+    \node[box, right=of fft] (crop) {Inner-Frame Crop\\(Strip Borders/Stamps)};
+    \node[box, right=of crop] (slice) {CLAHE + 21-Line\\Padded Slicer};
+
+    \node[box, below=0.85cm of slice] (ocr) {Kraken \texttt{ppocrv6}\\or IndicOCR / VLM};
+    \node[box, left=of ocr] (deg) {Synthetic Aging\\Levels 0--3 (Colab)};
+    \node[box, left=of deg] (seg) {Halant-Safe Word\\Spacing + NFC};
+    \node[box, left=of seg] (out) {437 Readable \texttt{.txt}\\+ HTML Viewer};
+
+    \draw[arrow] (raw) -- (fft);
+    \draw[arrow] (fft) -- (crop);
+    \draw[arrow] (crop) -- (slice);
+    \draw[arrow] (slice) -- (ocr);
+    \draw[arrow] (ocr) -- (seg);
+    \draw[arrow] (seg) -- (out);
+    \draw[alt] (deg) -- node[lbl, above]{stress-test / train} (ocr);
+  \end{tikzpicture}}
+
+  \vspace{0.35cm}
+  \begin{exampleblock}{Pipeline Highlights}
+    \small
+    Deterministic 21-line cropping eliminates border/margin noise before recognition, while halant-safe Devanagari post-processing adds readable word spaces without breaking conjunct clusters (\texttt{preprocess\_21lines.py}, \texttt{make\_readable\_output.py}).
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 9: METRICS & COMPUTE INFRASTRUCTURE ====================
+\begin{frame}{Evaluation Metrics \& Compute Infrastructure}{Levenshtein Error Definitions \& Hardware Benchmarks}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Quantitative Evaluation Metrics}
+        \small
+        \[
+          \text{CER} = \frac{S + D + I}{N} \times 100\%, \quad \text{Char Acc} = 100\% - \text{CER}
+        \]
+        \[
+          \text{WER} = \frac{S_w + D_w + I_w}{N_w} \times 100\%
+        \]
+        \begin{itemize}
+          \item \textbf{No-space CER:} compares unspaced OCR outputs cleanly against ground truth.
+          \item \textbf{WER caveat:} without post-OCR word spaces, an entire 65-char line counts as one word ($\approx 100\%$ WER).
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Observed Hardware \& Speed Comparison}
+        \centering
+        \scriptsize
+        \begin{tabular}{lll}
+          \toprule
+          \textbf{Hardware} & \textbf{Workload} & \textbf{Observed Speed} \\
+          \midrule
+          Colab Tesla T4 (15\,GB) & Kraken R1 (741 lines) & 1m\,08s / epoch \\
+          Kaggle Tesla T4 (BS=4) & Kraken R2 (6,502 lines) & 10m\,20s / epoch \\
+          Colab Tesla T4 (FP16) & \texttt{Qwen2.5-VL-3B} & $\sim$3--4 min / page \\
+          Laptop CPU (Ryzen 5) & Kraken training & $>$37m / epoch (stopped) \\
+          Laptop CPU (Ryzen 5) & Kraken inference & 42 s / page (4.9h / 437p) \\
+          GPU (Surya \texttt{eager}) & Surya full-page inf. & 28--31 s / page \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.15cm}
+      \footnotesize
+      \textbf{Local Mac Note:} Intel i9 + AMD Radeon Pro 5500M (8\,GB) does not support PyTorch MPS/CUDA/ROCm on macOS; GPU runs execute on Colab T4.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 10: QUANTITATIVE BENCHMARK ====================
+\begin{frame}{Benchmark: Team Models vs.\ VLM \& IndicOCR SOTA}{Measured Character Accuracy \& CER on Ground-Truth Folios (\texttt{page\_010/012/022/024})}
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tabular}{llcccl}
+    \toprule
+    \textbf{Model / Baseline} & \textbf{Setup} & \textbf{Char Acc $\uparrow$} & \textbf{CER $\downarrow$} & \textbf{WER $\downarrow$} & \textbf{Key Measured Observation} \\
+    \midrule
+    \textbf{Kraken 7.2 \texttt{ppocrv6}} & 395 pgs (6,502 auto-lines) & \textcolor{AccentTeal}{\textbf{83.21\%}} & \textcolor{AccentTeal}{\textbf{16.79\%}} & 100.0\% & Best on 4 GT pages (15.23--18.84\% CER); unspaced \\
+    \rowcolor{LightBG}
+    \textbf{Surya OCR} (Friend) & 4 pgs (84 crops), 40 ep & \textcolor{AccentRed}{\textbf{62.80\%*}} & \textcolor{AccentRed}{\textbf{37.20\%*}} & 104.8\% & *Unseen 3 pgs (69.86\% w/ \texttt{p24}); 0.0\% train overfit \\
+    \textbf{Qwen2.5-VL-3B} (Cropped) & Colab T4 zero-shot & \textcolor{NavyBlue}{\textbf{27.68\%}} & \textcolor{NavyBlue}{\textbf{72.32\%}} & 99.69\% & Stripping borders cut CER by \textbf{20.4 pts} vs.\ raw \\
+    \rowcolor{LightBG}
+    \textbf{Qwen2.5-VL-3B} (Raw) & Colab T4 zero-shot & 7.28\% & 92.72\% & 99.64\% & Borders confuse VLM; line strips loop (422\% CER) \\
+    \textbf{AnciDev SOTA} (Pub.) & 500 Dev.\ manuscript pgs & 69.94\% & 30.06\% & 87.42\% & Multi-scribe ancient Devanagari baseline \\
+    \rowcolor{LightBG}
+    \textbf{IndicOCR} (\texttt{bodhan-ai}) & \texttt{IndicDocLayout}+\texttt{Qwen3.5} & 86.2\% (Pub) & Gated HF & --- & Printed SOTA; ready to run with \texttt{HF\_TOKEN} \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{0.25cm}
+  \begin{exampleblock}{Three Benchmark Conclusions}
+    \small
+    \textbf{(1)} Domain-trained Kraken (\textbf{83.21\%}) strongly outperforms both zero-shot \texttt{Qwen2.5-VL-3B} (27.68\%) and published \texttt{AnciDev} (69.94\%). \textbf{(2)} Removing floral borders alone dropped VLM CER by \textbf{20.4 pts}. \textbf{(3)} Narrow line strips caused autoregressive VLM repetition loops (422\% CER), validating CTC-based Kraken fine-tuning.
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 11: MODEL AUDIT 1 --- SURYA OVERFITTING ====================
+\begin{frame}{Model Audit 1: Surya OCR Overfitting Diagnosis}{Evidence from \texttt{batch\_output.zip} (0.0\% Train Fit vs.\ 37.2\% Unseen CER)}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Per-Page Evaluation (\texttt{final\_batch\_summary.csv})}
+        \centering
+        \scriptsize
+        \begin{tabular}{lcccl}
+          \toprule
+          \textbf{Page} & \textbf{Ref} & \textbf{Train CER} & \textbf{Full CER} & \textbf{Lines} \\
+          \midrule
+          \texttt{page\_010} & 1,051 & 0.00\% & \textcolor{AccentRed}{\textbf{35.78\%}} & 22 (margin) \\
+          \texttt{page\_012} & 1,067 & 0.00\% & \textcolor{AccentRed}{\textbf{42.74\%}} & 19 (missed 2) \\
+          \texttt{page\_022} & 1,027 & 0.00\% & \textcolor{AccentRed}{\textbf{32.91\%}} & 21 \\
+          \texttt{page\_024*} & 998 & 0.00\% & \textbf{9.12\%*} & 21 (in-train) \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \vspace{0.15cm}
+      \begin{block}{Concrete Shifted-Box Artifacts (\texttt{page\_024} \& \texttt{010})}
+        \footnotesize
+        \begin{itemize}
+          \item Even trained \texttt{page\_024} broke on full-page crops (14.22\% with-space CER), inserting HTML tags (\texttt{<b>...</b>}) and Latin \texttt{u}.
+          \item Raw detector misread \texttt{page\_010} left-margin folio stamp as an extra line (22 lines instead of 21).
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \begin{alertblock}{Four Root Causes of Failure}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{84-Crop Memorization:} Trained \texttt{last4} attention for 40 epochs on only 4 pages (84 crops total).
+          \item \textbf{Raw Preprocessing:} Uncropped floral borders and \texttt{page\_012} colored bands broke line detection.
+          \item \textbf{Contradictory GT Labels:} Spaced labels on \texttt{page\_010/024} vs.\ unspaced labels on \texttt{page\_012/022}.
+          \item \textbf{Slow Inference:} 28--31 s/page on GPU ($\sim$9 hours for 1,048 pages).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 12: MODEL AUDIT 2 --- KRAKEN 5 FLAGS ====================
+\begin{frame}{Model Audit 2: Kraken 7.2 (\texttt{ppocrv6}) --- 437-Page Audit \& 5 Flags}{Strong Character Backbone, Systematic Segmentation \& Alignment Defects}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Line-Count Audit (Expected = 21)}
+        \centering
+        \scriptsize
+        \begin{tabular}{lrr}
+          \toprule
+          \textbf{Detected Line Count} & \textbf{Pages} & \textbf{Share} \\
+          \midrule
+          \textcolor{AccentTeal}{\textbf{21 lines (Exact)}} & \textbf{167} & \textbf{38.2\%} \\
+          22 lines (margin/split) & 158 & 36.2\% \\
+          23 lines & 61 & 14.0\% \\
+          24--26 lines (color/frag.) & 44 & 10.1\% \\
+          Outliers (5, 20, 31, 32, 37) & 7 & 1.6\% \\
+          \midrule
+          \textbf{Total Audited} & \textbf{437} & \textbf{100.0\%} \\
+          \bottomrule
+        \end{tabular}
+        \vspace{0.15cm}
+        {\scriptsize \textbf{270 / 437 pages (61.8\%)} deviate from 21 lines.\\
+        Measured GT CER: \textbf{16.82\%} (83.18\% Char Acc).}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Five Critical Flags in Kraken Output}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Flag 1 --- Edge Truncation:} BLLA clips 1--3 characters at line start and end on nearly every line.
+          \item \textbf{Flag 2 --- Color/Noise Fragmentation:} \texttt{page\_012} breaks into 26 fragments; \texttt{page\_058} $\rightarrow$ 31; \texttt{page\_1044} $\rightarrow$ 37.
+          \item \textbf{Flag 3 --- Missing Headers \& Numerals:} Meter tags (\textit{doha}, \textit{soratha}) and verse numbers (3--17) are dropped or mangled.
+          \item \textbf{Flag 4 --- Modern-Spelling Bias:} Auto-aligned labels forced modern spellings over manuscript glyphs.
+          \item \textbf{Flag 5 --- Zero Word Spacing:} Continuous output gives $\sim$100\% WER and prevents direct reading.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 13: SYNTHETIC DEGRADATION PROGRESSION ====================
+\begin{frame}{Synthetic Degradation Progression (Levels 0 to 3)}{Controlled Visual Corruption Without Human Labeling (\texttt{synthetic\_degradation.py})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Level 0: Clean Readable Baseline}\\[0.2em]
+      \includegraphics[width=0.92\linewidth,height=0.28\textheight,keepaspectratio]{degrad_level_0_clean.png}\\[0.4em]
+      \textbf{Level 2: Moderate (Fade, Ruling Bands, Bleed)}\\[0.2em]
+      \includegraphics[width=0.92\linewidth,height=0.28\textheight,keepaspectratio]{degrad_level_2_moderate.png}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Level 1: Mild Aging (20\% Fade, Blur, Grain)}\\[0.2em]
+      \includegraphics[width=0.92\linewidth,height=0.28\textheight,keepaspectratio]{degrad_level_1_mild.png}\\[0.4em]
+      \textbf{Level 3: Severe (55\% Fade, Dropouts, Heavy Bleed)}\\[0.2em]
+      \includegraphics[width=0.92\linewidth,height=0.28\textheight,keepaspectratio]{degrad_level_3_severe.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 14: LIVE COLAB DEGRADATION STRESS TEST ====================
+\begin{frame}{Live Colab T4 Stress Test: CER \& WER vs.\ Degradation}{Validating Dr.\ Mastan's Hypothesis on \texttt{Qwen2.5-VL-3B}}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \textbf{Colab Degradation Visuals (Levels 0--3)}\\[0.2em]
+      \includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{colab_degradation_visuals.png}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \centering
+      \textbf{Error Rate Curve (CER \& WER)}\\[0.2em]
+      \includegraphics[width=\linewidth,height=0.44\textheight,keepaspectratio]{colab_degradation_curve.png}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.2cm}
+  \begin{exampleblock}{Measured Colab Degradation Curve (NotoSansDevanagari + RAQM)}
+    \centering
+    \small
+    \textbf{L0 Clean:} 3.91\% CER (96.09\% Acc, 8.97\% WER) $\rightarrow$
+    \textbf{L1 Mild:} 13.28\% CER (25.64\% WER) $\rightarrow$
+    \textbf{L2 Moderate:} 24.61\% CER (43.59\% WER) $\rightarrow$
+    \textbf{L3 Severe:} \textcolor{AccentRed}{\textbf{91.02\% CER}} (98.72\% WER)
+  \end{exampleblock}
+\end{frame}
+
+% ==================== SLIDE 15: DETERMINISTIC 21-LINE SLICER ====================
+\begin{frame}{Deterministic Inner-Frame Cropper \& Padded 21-Line Slicer}{Replacing Fragile Generic Detectors (\texttt{preprocess\_21lines.py})}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Four-Stage Preprocessing Pipeline}
+        \small
+        \begin{itemize}
+          \item \textbf{1.\ Text vs.\ Painting Classifier:} Row Sobel-X FFT periodicity at 21 cycles/page filters covers and paintings.
+          \item \textbf{2.\ Innermost-Peak Cropper:} Strips floral borders and margin stamps (eliminating false lines).
+          \item \textbf{3.\ Color-Safe CLAHE:} Normalizes colored bands (\texttt{page\_012}) and grayscale scans (\texttt{page\_010}) uniformly.
+          \item \textbf{4.\ Padded Valley Snapping:} Extracts 21 strips with $+14\%$ vertical and $+12\text{\,px}$ horizontal padding so edge glyphs are never clipped.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.50\textwidth}
+      \centering
+      \textbf{Grayscale Clean Crop (\texttt{page\_010}, Lines 1--3)}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.24\textheight,keepaspectratio]{page_010_lines_1_3.png}\\[0.5em]
+      \textbf{Color Ruling Crop (\texttt{page\_012}, Lines 1--3)}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.24\textheight,keepaspectratio]{page_012_lines_1_3.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 16: FOLIO SEPARATION ====================
+\begin{frame}{Folio Separation: Covers, Paintings \& 21-Line Text Pages}{Automated Classification Across \texttt{DIGITAL FLIPBOOK} (1,048 Scans)}
+  \begin{columns}[T]
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{Cover (\texttt{page\_001})}\\[0.2em]
+      \includegraphics[width=0.95\linewidth,height=0.50\textheight,keepaspectratio]{page_001.jpg}\\[0.2em]
+      \scriptsize Filtered (brocade)
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{Painting (\texttt{page\_005})}\\[0.2em]
+      \includegraphics[width=0.95\linewidth,height=0.50\textheight,keepaspectratio]{page_005.jpg}\\[0.2em]
+      \scriptsize Filtered (non-periodic)
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{Painting (\texttt{page\_025})}\\[0.2em]
+      \includegraphics[width=0.95\linewidth,height=0.50\textheight,keepaspectratio]{page_025.jpg}\\[0.2em]
+      \scriptsize Filtered (non-periodic)
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{Text (\texttt{page\_006})}\\[0.2em]
+      \includegraphics[width=0.95\linewidth,height=0.50\textheight,keepaspectratio]{page_006.jpg}\\[0.2em]
+      \scriptsize Selected (21 lines)
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDES 17--28: INPUT AND OUTPUT PAGES ====================
+\begin{frame}{Input and Output Image --- Folio 2 (\texttt{page\_006})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_006.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_006.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_006.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 3 (\texttt{page\_008})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_008.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_008.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_008.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 4 (\texttt{page\_010})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_010.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_010.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: 17.60\% CER (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_010.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Color Folio 5 (\texttt{page\_012})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Color Ruling Scan (\texttt{page\_012.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_012.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: 26 Fragmented Lines (18.84\% CER)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_012.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 7 (\texttt{page\_016})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_016.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_016.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_016.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 9 (\texttt{page\_020})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_020.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_020.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_020.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 10 (\texttt{page\_022})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_022.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_022.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: 15.48\% CER (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_022.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 11 (\texttt{page\_024})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_024.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_024.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: 15.23\% CER (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_024.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 12 (\texttt{page\_026})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_026.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_026.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability (22 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_026.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 14 (\texttt{page\_030})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_030.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_030.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_030.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 17 (\texttt{page\_036})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_036.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_036.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_036.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Input and Output Image --- Folio 19 (\texttt{page\_040})}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Input: Original Manuscript Scan (\texttt{page\_040.jpg})}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{page_040.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \textbf{Output: Kraken + Readability Formatting (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.72\linewidth,height=0.56\textheight,keepaspectratio]{op_040.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDES 29--31: OVERLAY & COMPARISON GALLERIES ====================
+\begin{frame}{21-Line Overlay \& Comparison Gallery --- Folios \texttt{006}, \texttt{008}, \texttt{010}}{Side-by-Side: Line Band Overlay vs.\ Formatted Devanagari Output}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_006} (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_006.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_008} (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_008.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_010} (17.60\% CER)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_010.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \footnotesize Side-by-side panels confirm crisp 21-line alignment inside the inner text rectangle while exposing Kraken edge clipping.
+\end{frame}
+
+\begin{frame}{21-Line Overlay \& Comparison Gallery --- Folios \texttt{012}, \texttt{016}, \texttt{020}}{Grayscale vs.\ Color Ruling Band Folios}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_012} (Color, 26 splits)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_012.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_016} (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_016.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_020} (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_020.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \footnotesize \texttt{page\_012} demonstrates BLLA fragmentation (26 lines) caused by bright horizontal colored rules, solved by our 21-line slicer.
+\end{frame}
+
+\begin{frame}{21-Line Overlay \& Comparison Gallery --- Folios \texttt{022}, \texttt{024}, \texttt{030}}{Consistent 21-Line Alignment Across Manuscript Pages}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_022} (15.48\% CER)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_022.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_024} (15.23\% CER)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_024.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_030} (21 Lines)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.52\textheight,keepaspectratio]{comp_030.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \footnotesize All 437 formatted text pages and interactive comparison panels are inspectable in \texttt{readable\_output/viewer.html}.
+\end{frame}
+
+% ==================== SLIDES 32--33: 4-WAY MODEL COMPARISONS ====================
+\begin{frame}{Four-Way Model Output Comparison --- \texttt{page\_010}}{Ground Truth vs.\ Surya (35.78\% CER) vs.\ Kraken Raw (17.60\% CER) vs.\ Readable}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.66\textheight,keepaspectratio]{model_diff_010.png}\\[0.25em]
+  \footnotesize Surya inserts false margin line 2 (\texttt{gu.ba.}) and garbles verses; Kraken captures the core Devanagari while post-processing restores readable spacing.
+\end{frame}
+
+\begin{frame}{Four-Way Model Output Comparison --- \texttt{page\_024}}{Ground Truth vs.\ Surya Shifted-Box Artifacts vs.\ Kraken Raw vs.\ Readable}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.66\textheight,keepaspectratio]{model_diff_024.png}\\[0.25em]
+  \footnotesize Even on an in-training page, Surya emits HTML tags (\texttt{<b>}) and Latin \texttt{u} on shifted boxes; Kraken + readability preserves clean Devanagari.
+\end{frame}
+
+% ==================== SLIDE 34: FULL-CORPUS READABLE PROGRESSION ====================
+\begin{frame}{Full-Corpus Readable Output Progression (\texttt{page\_300} to \texttt{page\_1036})}{Consistent Formatting Across All 437 Processed Kraken Folios}
+  \begin{columns}[T]
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{\texttt{page\_300} (21 lines)}\\[0.2em]
+      \includegraphics[width=0.96\linewidth,height=0.54\textheight,keepaspectratio]{op_300.png}
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{\texttt{page\_500} (21 lines)}\\[0.2em]
+      \includegraphics[width=0.96\linewidth,height=0.54\textheight,keepaspectratio]{op_500.png}
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{\texttt{page\_854} (21 lines)}\\[0.2em]
+      \includegraphics[width=0.96\linewidth,height=0.54\textheight,keepaspectratio]{op_854.png}
+    \end{column}
+    \begin{column}{0.235\textwidth}
+      \centering
+      \textbf{\texttt{page\_1036} (21 lines)}\\[0.2em]
+      \includegraphics[width=0.96\linewidth,height=0.54\textheight,keepaspectratio]{op_1036.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \footnotesize Outputs span \texttt{page\_006} through \texttt{page\_1045}, compiled into \texttt{Kanchana\_Chitra\_Ramayana\_OCR\_Compiled.md}.
+\end{frame}
+
+% ==================== SLIDE 35: READABILITY POST-PROCESSING & VIEWER ====================
+\begin{frame}{OCR-Only Readability Post-Processing \& Viewer}{Making 437 Raw Kraken Pages Searchable \& Human-Readable}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.33\textheight,keepaspectratio]{before_after_readable.png}
+
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Halant-Safe Word Segmentation}
+        \scriptsize
+        \begin{itemize}
+          \item Unicode NFC normalization + punctuation spacing around dandas.
+          \item Dynamic-programming lexicon splitter guards against splitting on matras or immediately after halants (preserving conjuncts).
+          \item Logs page anomalies without altering recognized glyphs.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Generated Deliverables (437 Pages)}
+        \scriptsize
+        \begin{itemize}
+          \item \texttt{readable\_output/pages/} (437 \texttt{.txt} files) + compiled Markdown.
+          \item \texttt{readability\_audit.json}: flags 271 anomalous pages vs.\ 166 clean 21-line pages.
+          \item \texttt{viewer.html} + \texttt{Kanchana\_Chitra\_Ramayana\_Colab.ipynb}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 36: EXECUTION ROADMAP ====================
+\begin{frame}{Three-Phase Execution Roadmap}{Immediate Next Steps After Review (Colab T4 / A100)}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Phase 1: SOTA Completion}
+        \footnotesize
+        \begin{itemize}
+          \item Baseline \texttt{Qwen2.5-VL-3B} \& synthetic curve finished on T4 (3.91\% $\rightarrow$ 91.02\% CER).
+          \item Add \texttt{HF\_TOKEN} for gated \texttt{bodhan-ai/indic-ocr} and benchmark \texttt{Qwen3-VL-8B} on A100.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Phase 2: Hybrid Fine-Tuning}
+        \footnotesize
+        \begin{itemize}
+          \item Slice all text folios using padded 21-line OpenCV extractor (eliminates edge clipping \& 270 bad-count pages).
+          \item Fine-tune Kraken \texttt{ppocrv6} using synthetic degradations + 300 human-verified padded lines.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Phase 3: Held-Out Eval}
+        \footnotesize
+        \begin{itemize}
+          \item Report true CER and space-aware WER on 200 completely unseen human-verified test lines.
+          \item Export final word-spaced readable text across all manuscript folios into \texttt{viewer.html}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 37: CONCLUSION ====================
+\begin{frame}{Conclusion}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{What We Addressed}
+        \begin{itemize}
+          \item Audited Surya overfitting (0\% train vs.\ 37.2\% unseen CER).
+          \item Audited 437 Kraken pages (83.21\% acc; 5 actionable flags).
+          \item Measured border-crop gain on VLM (-20.4 pts CER).
+          \item Built \& validated synthetic degradation pipeline (L0--L3: 3.91\% $\rightarrow$ 91.02\% CER).
+          \item Implemented padded 21-line slicer \& halant-safe readability viewer.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{block}{End-to-End Workflow}
+        \centering
+        \small
+        \textbf{1,048 Manuscript Scans}\\[0.1cm]
+        $\downarrow$\\[0.1cm]
+        \textbf{FFT Filter + Inner-Frame Crop}\\[0.1cm]
+        $\downarrow$\\[0.1cm]
+        \textbf{Padded 21-Line Slicer}\\[0.1cm]
+        $\downarrow$\\[0.1cm]
+        \textbf{Synthetic Aging + Kraken Fine-Tune}\\[0.1cm]
+        $\downarrow$\\[0.1cm]
+        \textbf{Halant-Safe Word Spacing}\\[0.1cm]
+        $\downarrow$\\[0.1cm]
+        \textbf{437 Readable Pages + HTML Viewer}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 38: REFERENCES ====================
+\begin{frame}{References}
+  \small
+  \begin{enumerate}
+    \item Kraken OCR: \url{https://kraken.re/} --- Open-source HTR engine with BLLA and CTC sequence decoding for historical documents.
+    \item Surya OCR: \url{https://github.com/datalab-to/surya} --- Multilingual document layout and OCR toolkit.
+    \item Bodhan AI \& AI4Bharat, \textit{IndicOCR (\texttt{bodhan-ai/indic-ocr})}: \url{https://huggingface.co/bodhan-ai/indic-ocr} --- \texttt{IndicDocLayout} + \texttt{IndicBlockOCR}.
+    \item Tulsyan et al., \textit{IndicOCR: A Pipeline for Recognizing Printed Documents for Indian Languages}, CODS-COMAD 2024.
+    \item AnciDev Benchmark --- Historical Devanagari manuscript HTR dataset (3,000 lines across 500 manuscript pages).
+    \item Graves et al., \textit{Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with RNNs}, ICML 2006.
+    \item Bai et al., \textit{Qwen2.5-VL Technical Report}, Alibaba Cloud, 2025.
+  \end{enumerate}
+\end{frame}
+
+% ==================== SLIDE 39: THANK YOU ====================
+\begin{frame}
+  \centering
+  \vspace{1.4cm}
+  {\Huge \textbf{\color{NavyBlue} Thank You}}
+
+  \vspace{0.7cm}
+  {\Large Questions and Discussion}
+
+  \vspace{0.6cm}
+  \normalsize
+  \textbf{Dakshan Karthic}\\
+  Mentored by \textbf{Dr.\ Indra Deep Mastan} --- IIT (BHU) Varanasi\\[0.3cm]
+  \textit{437 OCR pages formatted, audited, and benchmarked on Colab T4.}
+\end{frame}
+
+\end{document}
