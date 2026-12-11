@@ -18,7 +18,7 @@ Commissioned by Maharaja Udit Narayan Singh at Ramnagar Fort, Banaras (`1796-181
 | **Non-Text Folios** | Brocade covers (`page_001.jpg`), painted miniatures (`page_005.jpg`, `page_025.jpg`) | Spurious text hallucinations on textures and scattered figure labels |
 | **Border & Stamp Clutter** | Gold-gilded floral frames, margin tags (`page_010.jpg`) | Attention VLMs hallucinate extra lines (`gu.ba.`) from marginalia |
 | **Chromatic Ruling Interference** | Alternating green and orange painted rules (`page_012.jpg`) | Polygon baseline detectors fracture `21` lines into `26-37` sub-strips |
-| **Scriptio Continua & Degradation** | Unspaced Devanagari, archaic Awadhi-Sanskrit orthography, ink fade, bleed-through | `~100%` raw WER without spaces; matra/halant clipping under tight boxes |
+| **Scriptio Continua & Degradation** | Unspaced Devanagari, archaic Awadhi-Sanskrit orthography, ink fade, bleed-through | Unspaced token streams omit word boundaries before segmentation; matra/halant clipping under tight boxes |
 
 ---
 
@@ -83,13 +83,13 @@ Character Error Rate and Character Accuracy follow standard Levenshtein edit dis
 
 ![Accuracy comparison across manuscript evaluation and external published benchmarks up to 83.21%](assets/benchmark_accuracy_comparison.png)
 
-### Table 1: In-Domain Manuscript Evaluation (`4` Manually Checked Folios, `84` Lines, `4,143` Non-Space Characters)
+### Table 1: Ground-Truth Manuscript Evaluation (`84` Verified Ground-Truth Lines, `4,143` Non-Space Characters)
 
-Evaluated across `page_010`, `page_012`, `page_022`, and `page_024` (drawn from the candidate alignment pool and checked against ground-truth manuscript transcriptions):
+Evaluated across **84 manually verified ground-truth lines** (`4,143` non-space characters spanning `page_010`, `page_012`, `page_022`, and `page_024` from the alignment candidate pool; `327` lines across `20` held-out folios are reported in Round 2 above):
 
 | Model / Preprocessing | `page_010` CER | `page_012` (Color) CER | `page_022` CER | `page_024` CER | Mean CER | Mean Char Acc | Notes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **DevaCTC-HTR (`Kraken 7.2 ppocrv6`)** | **17.60%** | **18.84%** | **15.48%** | 15.23% | **16.79%** | **83.21%** | Pooled: `83.18%` Acc / `16.82%` CER (`697/4143` errs); `100.00%` raw WER |
+| **DevaCTC-HTR (`Kraken 7.2 ppocrv6`)** | **17.60%** | **18.84%** | **15.48%** | 15.23% | **16.79%** | **83.21%** | Pooled: `83.18%` Acc / `16.82%` CER across `84` checked GT lines (`697/4,143` errs) |
 | **Surya OCR** (`4`-pg / `84`-crop fine-tune) | 35.78% | 42.74% | 32.91% | 9.12%* | 30.14%* | 69.86%* | Unseen 3-pg pooled: `62.80%` Acc / `37.20%` CER (`1170/3145`); `0.00%` on training crops |
 | **Qwen2.5-VL-3B** (Inner-Cropped, T4) | 68.32% | 91.47% | 65.14% | 64.33% | 72.32% | 27.68% | Zero-shot FP16 (`max_px=640*28^2`, `max_side=1024`); **-20.40 pts** CER vs. raw |
 | **Qwen2.5-VL-3B** (Raw Page, T4) | 91.72% | 107.31% | 96.59% | 75.25% | 92.72% | 7.28% | Floral borders and margin folio stamps degrade full-page attention |
@@ -147,7 +147,7 @@ Evaluated zero-shot with `Qwen2.5-VL-3B-Instruct` (`FP16`) across `Level 0` to `
 | Outliers (`5`, `20`, `31`, `32`, `37`) | 7 | 1.6% | Missed regions or dense artifact splits (`page_058`, `page_1044`) |
 | **Total Audited** | **437** | **100.0%** | **166 clean**, **271 flagged** in [`readable_output/readability_audit.json`](readable_output/readability_audit.json) |
 
-Five systematic defects isolated in raw baseline output: (1) `1-3` character left/right edge clipping from BLLA polygons, (2) color-rule line splitting, (3) dropped meter headers (`दोहा`, `सोरठा`) and verse numerals, (4) modern-spelling bias from canonical alignment labels, and (5) unspaced token streams (`~100%` raw WER).
+Five systematic defects isolated in raw baseline output: (1) `1-3` character left/right edge clipping from BLLA polygons, (2) color-rule line splitting, (3) dropped meter headers (`दोहा`, `सोरठा`) and verse numerals, (4) modern-spelling bias from canonical alignment labels, and (5) unspaced token streams prior to readability segmentation.
 
 ### Table 5: Compute & Throughput Telemetry
 
