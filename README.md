@@ -40,17 +40,21 @@ flowchart LR
 
 ### 2.1 Spectral Folio Periodicity & Line Geometry ([`pipeline/preprocess_21lines.py`](pipeline/preprocess_21lines.py))
 
-Let $I \in \mathbb{R}^{H \times W \times 3}$ denote a scanned folio. After Canny edge projection (`50/150` hysteresis thresholds) locates the innermost rectangular frame $\mathcal{R}_{\text{inner}} = [x_1, x_2] \times [y_1, y_2]$ (`> 55%` slice peak inside calibrated border bands), the horizontal Sobel-X gradient energy profile $p_y = \frac{1}{x_2 - x_1} \sum_{x=x_1}^{x_2} |\nabla_x I_{\text{gray}}(x, y)|$ distinguishes ruled 21-line text pages from miniature art via normalized DFT band power:
+Let $`I \in \mathbb{R}^{H \times W \times 3}`$ denote a scanned folio. After Canny edge projection (`50/150` hysteresis thresholds) locates the innermost rectangular frame $`\mathcal{R}_{\text{inner}} = [x_1, x_2] \times [y_1, y_2]`$ (`> 55%` slice peak inside calibrated border bands), the horizontal Sobel-X gradient energy profile $`p_y = \frac{1}{x_2 - x_1} \sum_{x=x_1}^{x_2} |\nabla_x I_{\text{gray}}(x, y)|`$ distinguishes ruled 21-line text pages from miniature art via normalized DFT band power:
 
-$$S(f) = \frac{2}{H'} \left| \mathcal{F}\!\left\{ \frac{p_y - \mu_p}{\sigma_p + \epsilon} \right\}(f) \right|, \qquad \text{is\_text}(I) \iff \max_{f \in [19, 23]} S(f) \ge 0.20$$
+```math
+S(f) = \frac{2}{H'} \left| \mathcal{F}\!\left\lbrace \frac{p_y - \mu_p}{\sigma_p + \epsilon} \right\rbrace(f) \right|, \qquad \text{is\_text}(I) \iff \max_{f \in [19, 23]} S(f) \ge 0.20
+```
 
-On classified text pages, LAB-space CLAHE (`clipLimit=2.0`, `8x8` tiles) equalizes green/orange ruling bands (`page_012.jpg`) and grayscale ink uniformly. Vertical cut boundaries snap to Gaussian-smoothed row-ink minima (`k=(1,15)`) within $\pm 18\%$ of nominal line height, adding $+14\%$ vertical padding and $+12\text{ px}$ replicated horizontal borders (`BORDER_REPLICATE`) to retain upper/lower vowel matras and boundary characters.
+On classified text pages, LAB-space CLAHE (`clipLimit=2.0`, `8x8` tiles) equalizes green/orange ruling bands (`page_012.jpg`) and grayscale ink uniformly. Vertical cut boundaries snap to Gaussian-smoothed row-ink minima (`k=(1,15)`) within $`\pm 18\%`$ of nominal line height, adding $`+14\%`$ vertical padding and $`+12\text{ px}`$ replicated horizontal borders (`BORDER_REPLICATE`) to retain upper/lower vowel matras and boundary characters.
 
 ### 2.2 Auto-Annotated CTC Alignment (`DevaCTC-HTR`)
 
-`DevaCTC-HTR` uses a `12.7M`-parameter `Kraken 7.2 ppocrv6` backbone (`3.0M` CNN-BiLSTM encoder trained jointly with a `9.7M` transformer attention decoder; final decoding via monotonic CTC over collapsed alignments $\mathcal{B}^{-1}(Y)$):
+`DevaCTC-HTR` uses a `12.7M`-parameter `Kraken 7.2 ppocrv6` backbone (`3.0M` CNN-BiLSTM encoder trained jointly with a `9.7M` transformer attention decoder; final decoding via monotonic CTC over collapsed alignments $`\mathcal{B}^{-1}(Y)`$):
 
-$$P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^{t}, \qquad \mathcal{L}_{\text{CTC}} = -\log P(Y^* \mid X)$$
+```math
+P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^{t}, \qquad \mathcal{L}_{\text{CTC}} = -\log P(Y^* \mid X)
+```
 
 To train without manual paleographic transcriptions, canonical *Ramcharitmanas* verses are auto-aligned against line detections in two filtered stages:
 
@@ -61,17 +65,21 @@ To train without manual paleographic transcriptions, canonical *Ramcharitmanas* 
 
 ### 2.3 Parametric Paleographic Degradation ([`pipeline/synthetic_degradation.py`](pipeline/synthetic_degradation.py))
 
-For clean ground-truth Devanagari image $I$ shaped via `NotoSansDevanagari` + `libraqm0`, severity $\ell \in \{0, 1, 2, 3\}$ generates synthetic manuscript sample $I_{\text{deg}}^{(\ell)}$ with exact label preservation:
+For clean ground-truth Devanagari image $`I`$ shaped via `NotoSansDevanagari` + `libraqm0`, severity $`\ell \in \{0, 1, 2, 3\}`$ generates synthetic manuscript sample $`I_{\text{deg}}^{(\ell)}`$ with exact label preservation:
 
-$$I_{\text{deg}}^{(\ell)} = \text{Clip}\!\Big( V_\ell \odot \big( G_{\sigma_\ell} * \big[ \Phi_{\text{stain}}^{(\ell)} + \Phi_{\text{rule}}^{(\ell)} + \beta_\ell \mathcal{M}(I) + (1 - \alpha_\ell) I_{\text{parch}}^{(\ell)} + \alpha_\ell B \big] \big) + \epsilon_\ell \Big)$$
+```math
+I_{\text{deg}}^{(\ell)} = \text{Clip}\!\Big( V_\ell \odot \big( G_{\sigma_\ell} \ast \big[ \Phi_{\text{stain}}^{(\ell)} + \Phi_{\text{rule}}^{(\ell)} + \beta_\ell \mathcal{M}(I) + (1 - \alpha_\ell) I_{\text{parch}}^{(\ell)} + \alpha_\ell B \big] \big) + \epsilon_\ell \Big)
+```
 
-where $I_{\text{parch}}^{(\ell)}$ mixes warm parchment tint, $\alpha_\ell B$ models local Gaussian ink fade (`31x31`), binary mask dropouts occur at rate $p_\ell$, $\beta_\ell \mathcal{M}(I)$ blends horizontally flipped reverse-side bleed-through (`5x5`, $\sigma=1.4$), $\Phi_{\text{rule}}^{(\ell)}$ overlays alternating green/orange horizontal bands, $\Phi_{\text{stain}}^{(\ell)}$ draws Gaussian-blurred foxing ellipses (`21x21`), $V_\ell$ applies radial illumination falloff, and $\epsilon_\ell \sim \mathcal{N}(0, \sigma_{\text{grain}}^2)$ adds sensor noise.
+where $`I_{\text{parch}}^{(\ell)}`$ mixes warm parchment tint, $`\alpha_\ell B`$ models local Gaussian ink fade (`31x31`), binary mask dropouts occur at rate $`p_\ell`$, $`\beta_\ell \mathcal{M}(I)`$ blends horizontally flipped reverse-side bleed-through (`5x5`, $`\sigma=1.4`$), $`\Phi_{\text{rule}}^{(\ell)}`$ overlays alternating green/orange horizontal bands, $`\Phi_{\text{stain}}^{(\ell)}`$ draws Gaussian-blurred foxing ellipses (`21x21`), $`V_\ell`$ applies radial illumination falloff, and $`\epsilon_\ell \sim \mathcal{N}(0, \sigma_{\text{grain}}^2)`$ adds sensor noise.
 
 ### 2.4 Virama-Constrained Viterbi Word Reconstruction ([`pipeline/make_readable_output.py`](pipeline/make_readable_output.py))
 
-Unspaced Devanagari runs $r = c_0 c_1 \dots c_{n-1}$ are segmented after Unicode NFC normalization and HTML/ASCII noise removal by maximizing unigram log-likelihood over a reference lexicon with a strict orthographic cut constraint:
+Unspaced Devanagari runs $`r = c_0 c_1 \dots c_{n-1}`$ are segmented after Unicode NFC normalization and HTML/ASCII noise removal by maximizing unigram log-likelihood over a reference lexicon with a strict orthographic cut constraint:
 
-$$\text{DP}[i] = \max_{\substack{\max(0, i-L) \le j < i \\ c_{j-1} \neq \text{U+094D},\; c_j \notin \mathcal{M}_{\text{dep}}}} \Big( \text{DP}[j] + \psi(r_{j:i}) \Big)$$
+```math
+\text{DP}[i] = \max_{\substack{\max(0, i-L) \le j < i \\ c_{j-1} \neq \text{U+094D},\; c_j \notin \mathcal{M}_{\text{dep}}}} \Big( \text{DP}[j] + \psi(r_{j:i}) \Big)
+```
 
 Splits immediately following a virama/halant (`U+094D`) or starting on dependent vowel signs (`U+093E..U+094D`, chandrabindu/anusvara/visarga/nukta) are disallowed, preserving stacked Devanagari conjuncts without modifying recognized characters.
 
