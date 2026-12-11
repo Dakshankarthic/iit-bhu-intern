@@ -6,7 +6,7 @@ IndicDocLayout + IndicBlockOCR), with an optional ungated VLM fallback
 (`Qwen/Qwen2.5-VL-3B-Instruct`) if HF gated access is not yet enabled.
 
 Run on Google Colab T4 GPU:
-  huggingface-cli login   # accept terms at https://huggingface.co/bodhan-ai/indic-ocr
+  huggingface-cli login
   pip install -q torch transformers accelerate pillow huggingface_hub opencv-python-headless
 """
 
@@ -73,7 +73,7 @@ class IndicOCRRunner:
             if install_sh.exists():
                 subprocess.run(["bash", str(install_sh)], cwd=repo, check=False)
             sys.path.insert(0, repo)
-            from indic_ocr import IndicOCR  # type: ignore
+            from indic_ocr import IndicOCR
 
             self.parser = IndicOCR.from_pretrained(repo)
         else:

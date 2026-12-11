@@ -59,11 +59,9 @@ def segment_devanagari_run(run: str, log_probs: Dict[str, float], max_len: int) 
     back = [0] * (n + 1)
     dp[0] = 0.0
 
-    # Penalty for unknown substrings scales with length to prefer known words
     for i in range(1, n + 1):
         for j in range(max(0, i - max_len), i):
             piece = run[j:i]
-            # Never split on a dependent mark or immediately after halant (breaks conjuncts)
             if 0x093E <= ord(piece[0]) <= 0x094D or ord(piece[0]) in (0x0901, 0x0902, 0x0903, 0x093C):
                 continue
             if j > 0 and ord(run[j - 1]) == 0x094D:

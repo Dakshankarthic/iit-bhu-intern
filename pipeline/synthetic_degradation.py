@@ -29,13 +29,13 @@ import numpy as np
 class DegradationProfile:
     name: str
     level: int
-    ink_fade: float        # 0..1 blend toward paper background
-    blur_sigma: float      # Gaussian blur sigma
-    dropout_prob: float    # fraction of ink pixels eroded/dropped
-    bleed_alpha: float     # mirrored reverse-side ink opacity
-    stain_count: int       # organic foxing/water blotches
-    grain_std: float       # paper noise std dev
-    rule_alpha: float      # horizontal ruling band opacity
+    ink_fade: float
+    blur_sigma: float
+    dropout_prob: float
+    bleed_alpha: float
+    stain_count: int
+    grain_std: float
+    rule_alpha: float
     vignette_strength: float
 
 
@@ -59,11 +59,9 @@ def apply_degradation(
     h, w = bgr.shape[:2]
     img = bgr.astype(np.float32)
 
-    # 1. Warm aged paper tint
     parchment = np.array([205.0, 224.0, 240.0], dtype=np.float32) if profile.level <= 2 else np.array([175.0, 200.0, 220.0], dtype=np.float32)
     img = img * (1.0 - 0.15 * profile.level) + parchment * (0.15 * profile.level)
 
-    # 2. Ink fade toward local background + random ink dropouts
     bg_estimate = cv2.GaussianBlur(img, (31, 31), 0)
     if profile.ink_fade > 0:
         img = img * (1.0 - profile.ink_fade) + bg_estimate * profile.ink_fade
@@ -72,25 +70,22 @@ def apply_degradation(
         drop_mask = rng.random((h, w)) < profile.dropout_prob
         img[drop_mask] = bg_estimate[drop_mask]
 
-    # 3. Mirrored reverse-side ink bleed-through
     if profile.bleed_alpha > 0:
         flipped = cv2.flip(bgr, 1).astype(np.float32)
         flipped_blur = cv2.GaussianBlur(flipped, (5, 5), 1.4)
         ink_mask = np.clip((220.0 - flipped_blur.mean(axis=2)) / 220.0, 0.0, 1.0)[..., None]
         img = img * (1.0 - profile.bleed_alpha * ink_mask) + flipped_blur * (profile.bleed_alpha * ink_mask)
 
-    # 4. Colored horizontal ruling bands (e.g., green/orange rules on page_012)
     if profile.rule_alpha > 0:
         overlay = img.copy()
         num_bands = max(2, round(h / 72.0))
         step = h / float(num_bands)
         for idx in range(num_bands + 1):
             y = int(round(idx * step))
-            color = (90, 150, 115) if idx % 2 == 0 else (60, 110, 190)  # BGR green / warm orange
+            color = (90, 150, 115) if idx % 2 == 0 else (60, 110, 190)
             cv2.rectangle(overlay, (0, max(0, y - 3)), (w, min(h, y + 3)), color, -1)
         img = cv2.addWeighted(overlay, profile.rule_alpha, img, 1.0 - profile.rule_alpha, 0.0)
 
-    # 5. Organic foxing & water stains
     if profile.stain_count > 0:
         stain_layer = img.copy()
         for _ in range(profile.stain_count):
@@ -104,18 +99,15 @@ def apply_degradation(
         alpha = 0.14 + 0.05 * profile.level
         img = cv2.addWeighted(stain_layer, alpha, img, 1.0 - alpha, 0.0)
 
-    # 6. Blur (focus / ink feathering)
     if profile.blur_sigma > 0:
         img = cv2.GaussianBlur(img, (0, 0), sigmaX=profile.blur_sigma, sigmaY=profile.blur_sigma)
 
-    # 7. Uneven illumination vignette
     if profile.vignette_strength > 0:
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         dist = np.sqrt(((xx - w / 2.0) / (w / 2.0)) ** 2 + ((yy - h / 2.0) / (h / 2.0)) ** 2)
         vignette = np.clip(1.0 - profile.vignette_strength * 0.35 * (dist ** 2), 0.55, 1.0)[..., None]
         img *= vignette
 
-    # 8. Paper grain
     if profile.grain_std > 0:
         noise = rng.normal(0.0, profile.grain_std, size=img.shape).astype(np.float32)
         img += noise

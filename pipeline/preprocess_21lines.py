@@ -44,17 +44,14 @@ def detect_inner_text_box(gray: np.ndarray) -> Tuple[int, int, int, int]:
     h, w = gray.shape
     edges = cv2.Canny(cv2.GaussianBlur(gray, (5, 5), 0), 50, 150)
 
-    # Search for innermost vertical frame boundaries around the text area
     col_energy = edges[int(h * 0.18) : int(h * 0.82), :].mean(axis=0)
     x1 = _innermost_peak(col_energy, int(w * 0.16), int(w * 0.24), inward_from_left=True) + 4
     x2 = _innermost_peak(col_energy, int(w * 0.87), int(w * 0.96), inward_from_left=False) - 4
 
-    # Search for innermost horizontal frame lines
     row_energy = edges[:, x1:x2].mean(axis=1)
     y1 = _innermost_peak(row_energy, int(h * 0.12), int(h * 0.19), inward_from_left=True) + 4
     y2 = _innermost_peak(row_energy, int(h * 0.82), int(h * 0.91), inward_from_left=False) - 4
 
-    # Guard against degenerate detections
     if (x2 - x1) < w * 0.55 or (y2 - y1) < h * 0.55:
         return int(w * 0.19), int(h * 0.15), int(w * 0.915), int(h * 0.865)
     return max(0, x1), max(0, y1), min(w, x2), min(h, y2)
@@ -65,14 +62,12 @@ def is_text_manuscript_page(inner_gray: np.ndarray) -> Tuple[bool, float]:
 
     Text pages exhibit strong periodic dark ink bands at ~21 rows/page.
     """
-    # Normalize each row's variance / high-frequency ink energy
     sobel_x = np.abs(cv2.Sobel(inner_gray, cv2.CV_32F, 1, 0, ksize=3))
     profile = sobel_x.mean(axis=1)
     profile = profile - profile.mean()
     if profile.std() < 1e-5:
         return False, 0.0
 
-    # FFT magnitude near 21 cycles across page height
     fft = np.abs(np.fft.rfft(profile / (profile.std() + 1e-6)))
     norm_fft = fft / (len(profile) / 2.0)
     band_score = float(norm_fft[19:24].max())
@@ -89,7 +84,6 @@ def slice_21_lines(
     h, w = inner_bgr.shape[:2]
     gray = to_normalized_gray(inner_bgr)
 
-    # Smooth vertical ink projection to refine equally spaced ruled bands
     ink = 255.0 - gray.astype(np.float32)
     row_ink = cv2.GaussianBlur(ink.mean(axis=1).reshape(-1, 1), (1, 15), 0).ravel()
 
@@ -101,7 +95,6 @@ def slice_21_lines(
         nom_y1 = int(round(idx * step))
         nom_y2 = int(round((idx + 1) * step))
 
-        # Snap boundaries toward local row-ink minima (ruling gaps) within +-18% of line height
         search_r = max(4, int(step * 0.18))
         if idx > 0:
             lo, hi = max(0, nom_y1 - search_r), min(h - 1, nom_y1 + search_r)
@@ -117,7 +110,6 @@ def slice_21_lines(
 
         py1 = max(0, y1 - pad_y)
         py2 = min(h, y2 + pad_y)
-        # Keep full inner width plus optional margin safety so edge chars are never clipped
         px1 = max(0, 0)
         px2 = min(w, w)
         strip = inner_bgr[py1:py2, px1:px2]
