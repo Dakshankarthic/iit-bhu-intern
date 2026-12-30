@@ -104,7 +104,12 @@ class IndicOCRRunner:
     def transcribe_image(self, image_path: Path, prompt: str | None = None, max_side: int | None = None) -> str:
         if self.backend == "indic-ocr":
             page = self.parser.parse(str(image_path))
-            return (page.markdown or "").strip()
+            if isinstance(page, dict):
+                md = page.get("markdown")
+                if not md and page.get("blocks"):
+                    md = "\n".join(str(b.get("text", "")).strip() for b in page["blocks"] if b.get("text"))
+                return (md or "").strip()
+            return (getattr(page, "markdown", None) or "").strip()
 
         limit = max_side or self.default_max_side
         img = Image.open(image_path).convert("RGB")

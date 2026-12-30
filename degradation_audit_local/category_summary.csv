@@ -1,0 +1,6 @@
+category,pages,high,medium,low,na_artwork,mean_confidence,mean_image_quality,mean_layout_score,mean_text_health,mean_gt_acc
+Standard / Clean,5,5,0,0,0,90.73,93.16,91.89,98.37,82.4
+Golden / Color-Ruled,4,1,3,0,0,78.63,67.22,87.12,96.06,81.16
+Non-Text / Artwork,3,0,0,0,3,,,,,
+Wide Margins / Stamps,2,2,0,0,0,92.05,91.19,88.73,99.47,84.52
+Tightly Spaced / Dense,1,1,0,0,0,87.58,88.47,90.49,100.0,84.77
