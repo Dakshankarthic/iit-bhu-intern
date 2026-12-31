@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import sys
 import urllib.request
 from collections import Counter, defaultdict
@@ -12,6 +13,16 @@ PAGES_DIR = OUT_DIR / "pages"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+def load_backup_token():
+    tok = os.environ.get("KCR_BACKUP_TOKEN", "").strip()
+    if tok:
+        return tok
+    local_file = Path("local_data/vercel_gt_app/.backup_token.txt")
+    if local_file.exists():
+        return local_file.read_text(encoding="utf-8").strip()
+    return ""
+
+
 def sort_line_key(item):
     lid, val = item
     return (val.get("page", ""), lid)
@@ -21,7 +32,18 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PAGES_DIR.mkdir(parents=True, exist_ok=True)
 
-    req = urllib.request.Request(STUDIO_URL, headers={"Cache-Control": "no-cache"})
+    token = load_backup_token()
+    if not token:
+        raise RuntimeError("KCR_BACKUP_TOKEN is not set. Add it as a GitHub Actions secret or local .backup_token.txt.")
+
+    req = urllib.request.Request(
+        STUDIO_URL,
+        headers={
+            "Cache-Control": "no-cache",
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "KCR-Backup-Bot/1.0",
+        },
+    )
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = json.loads(resp.read().decode("utf-8"))
     if not raw.get("ok"):

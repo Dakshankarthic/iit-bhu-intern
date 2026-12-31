@@ -22,6 +22,8 @@ jobs:
 
       - name: Download live GT snapshot
         id: fetch
+        env:
+          KCR_BACKUP_TOKEN: ${{ secrets.KCR_BACKUP_TOKEN }}
         run: |
           out=$(python3 kcr_eval_20_backups/fetch_backup.py kcr_eval_20_backups)
           echo "$out"
