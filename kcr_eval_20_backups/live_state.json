@@ -1,0 +1,3788 @@
+{
+  "storage": "neon-postgres",
+  "roster": {
+    "M1": "Dakshan",
+    "M2": "Vishagan",
+    "M3": "Medwin",
+    "M4": "Pranav",
+    "M5": "Uma Mam"
+  },
+  "lines": {
+    "page_004_line_01": {
+      "line_id": "page_004_line_01",
+      "page": "page_004",
+      "transcription": "श्रीगणेशायनमः॥श्रीजानकीवल्लभायनमः॥वर्णानामर्थसंघानांर",
+      "status": "verified",
+      "bbox": [
+        300,
+        1318,
+        1595,
+        1406
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1318,
+            1595,
+            1406
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "श्रीगणेशायनमः॥श्रीजानकीवल्लभायनमः॥वर्णानामर्थसंघानांर"
+        }
+      ]
+    },
+    "page_004_line_02": {
+      "line_id": "page_004_line_02",
+      "page": "page_004",
+      "transcription": "सानांक्षंदसामपि॥मंगलनांचकर्त्तारौवन्देवाणीविनायकौ॥१॥भवानी",
+      "status": "verified",
+      "bbox": [
+        300,
+        1386,
+        1595,
+        1474
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1386,
+            1595,
+            1474
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "सानांक्षंदसामपि॥मंगलनांचकर्त्तारौवन्देवाणीविनायकौ॥१॥भवानी"
+        }
+      ]
+    },
+    "page_004_line_03": {
+      "line_id": "page_004_line_03",
+      "page": "page_004",
+      "transcription": "शंकरौवन्देश्रद्धाविश्वासरूपिणौ॥याभ्यांविनानपश्यंतिसिद्धाःस्वांतस्थ",
+      "status": "verified",
+      "bbox": [
+        300,
+        1452,
+        1595,
+        1540
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1452,
+            1595,
+            1540
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "शंकरौवन्देश्रद्धाविश्वासरूपिणौ॥याभ्यांविनानपश्यंतिसिद्धाःस्वांतस्थ"
+        }
+      ]
+    },
+    "page_004_line_04": {
+      "line_id": "page_004_line_04",
+      "page": "page_004",
+      "transcription": "मीश्वरं॥२॥वन्देवोधमयंनित्यंगुरुंशंकररूपिणंयमाश्रितोहिवक्रोपि",
+      "status": "verified",
+      "bbox": [
+        300,
+        1521,
+        1595,
+        1609
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1521,
+            1595,
+            1609
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "मीश्वरं॥२॥वन्देवोधमयंनित्यंगुरुंशंकररूपिणंयमाश्रितोहिवक्रोपि"
+        }
+      ]
+    },
+    "page_004_line_05": {
+      "line_id": "page_004_line_05",
+      "page": "page_004",
+      "transcription": "चन्द्रः॥सर्वत्रवंद्यते॥३॥सीतारामगुणग्रामपुण्यारण्यविहारिणौ॥वं",
+      "status": "verified",
+      "bbox": [
+        300,
+        1587,
+        1595,
+        1675
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1587,
+            1595,
+            1675
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "चन्द्रः॥सर्वत्रवंद्यते॥३॥सीतारामगुणग्रामपुण्यारण्यविहारिणौ॥वं"
+        }
+      ]
+    },
+    "page_004_line_06": {
+      "line_id": "page_004_line_06",
+      "page": "page_004",
+      "transcription": "देविशुद्धविज्ञानौकवीश्वरकपीश्वरौ॥४॥उद्भवस्थितिसंहारकारिणीं",
+      "status": "verified",
+      "bbox": [
+        300,
+        1655,
+        1595,
+        1743
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1655,
+            1595,
+            1743
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "देविशुद्धविज्ञानौकवीश्वरकपीश्वरौ॥४॥उद्भवस्थितिसंहारकारिणीं"
+        }
+      ]
+    },
+    "page_004_line_07": {
+      "line_id": "page_004_line_07",
+      "page": "page_004",
+      "transcription": "क्लेशहारिणींसर्वश्रेयस्करींसीतांनतोहंरामवल्लभां॥५॥यन्मायावश",
+      "status": "verified",
+      "bbox": [
+        300,
+        1729,
+        1595,
+        1817
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            300,
+            1729,
+            1595,
+            1817
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "क्लेशहारिणींसर्वश्रेयस्करींसीतांनतोहंरामवल्लभां॥५॥यन्मायावश"
+        }
+      ]
+    },
+    "page_502_line_01": {
+      "line_id": "page_502_line_01",
+      "page": "page_502",
+      "transcription": "॥सुनिरिधिसिधिअनिमादिकआइ॥आयसुहोइसोकरहिगोसाइ॥दो",
+      "status": "verified",
+      "bbox": [
+        371,
+        271,
+        1543,
+        423
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            271,
+            1543,
+            423
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "॥सुनिरिधिसिधिअनिमादिकआइ॥आयसुहोइसोकरहिगोसाइ॥दो"
+        }
+      ]
+    },
+    "page_502_line_02": {
+      "line_id": "page_502_line_02",
+      "page": "page_502",
+      "transcription": "हा॥रामविरहव्याकुलभरतसानुजसहितसमाज॥पहुनाईकरिहरहु",
+      "status": "verified",
+      "bbox": [
+        371,
+        383,
+        1543,
+        498
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            383,
+            1543,
+            498
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हा॥रामविरहव्याकुलभरतसानुजसहितसमाज॥पहुनाईकरिहरहु"
+        }
+      ]
+    },
+    "page_502_line_03": {
+      "line_id": "page_502_line_03",
+      "page": "page_502",
+      "transcription": "श्रमकहामुदितमुनिराज॥२१२॥रिधिसिधिसिरधरिमुनिवरवानी॥व",
+      "status": "verified",
+      "bbox": [
+        371,
+        458,
+        1543,
+        571
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            458,
+            1543,
+            571
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "श्रमकहामुदितमुनिराज॥२१२॥रिधिसिधिसिरधरिमुनिवरवानी॥व"
+        }
+      ]
+    },
+    "page_502_line_04": {
+      "line_id": "page_502_line_04",
+      "page": "page_502",
+      "transcription": "डभागिनिआपुहिअनुमानी॥कहहिपरसपरसिधिसमुदाइ॥अतु",
+      "status": "verified",
+      "bbox": [
+        371,
+        526,
+        1543,
+        643
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            526,
+            1543,
+            643
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "डभागिनिआपुहिअनुमानी॥कहहिपरसपरसिधिसमुदाइ॥अतु"
+        }
+      ]
+    },
+    "page_502_line_05": {
+      "line_id": "page_502_line_05",
+      "page": "page_502",
+      "transcription": "लितअतिथिरामलघुभाइ॥मुनिपदवंदिकरिअसोइआजू॥होहिसु",
+      "status": "verified",
+      "bbox": [
+        371,
+        606,
+        1543,
+        720
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            606,
+            1543,
+            720
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "लितअतिथिरामलघुभाइ॥मुनिपदवंदिकरिअसोइआजू॥होहिसु"
+        }
+      ]
+    },
+    "page_502_line_06": {
+      "line_id": "page_502_line_06",
+      "page": "page_502",
+      "transcription": "षीसवराजसमाजू॥असकहिरचेउरुचिरगृहनाना॥जेविलोकिबिल",
+      "status": "verified",
+      "bbox": [
+        371,
+        678,
+        1543,
+        788
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            678,
+            1543,
+            788
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "षीसवराजसमाजू॥असकहिरचेउरुचिरगृहनाना॥जेविलोकिबिल"
+        }
+      ]
+    },
+    "page_502_line_07": {
+      "line_id": "page_502_line_07",
+      "page": "page_502",
+      "transcription": "षाहिविमाना॥भोगविभूतिभूरिभरिराषे॥देषतजिन्हहिअमरअभि",
+      "status": "verified",
+      "bbox": [
+        371,
+        751,
+        1543,
+        865
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            751,
+            1543,
+            865
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "षाहिविमाना॥भोगविभूतिभूरिभरिराषे॥देषतजिन्हहिअमरअभि"
+        }
+      ]
+    },
+    "page_502_line_08": {
+      "line_id": "page_502_line_08",
+      "page": "page_502",
+      "transcription": "लाषे॥दासीदाससाजसवलीन्हे॥जोगवतरहहिमनहिमनदीन्हे॥स",
+      "status": "verified",
+      "bbox": [
+        371,
+        812,
+        1543,
+        940
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            812,
+            1543,
+            940
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "लाषे॥दासीदाससाजसवलीन्हे॥जोगवतरहहिमनहिमनदीन्हे॥स"
+        }
+      ]
+    },
+    "page_502_line_09": {
+      "line_id": "page_502_line_09",
+      "page": "page_502",
+      "transcription": "वसमाजुसजिसिद्धिपलमाही॥जेसुषसपनेहुसुरपुरनाही॥प्रथमहिवा",
+      "status": "verified",
+      "bbox": [
+        371,
+        898,
+        1543,
+        1013
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            898,
+            1543,
+            1013
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "वसमाजुसजिसिद्धिपलमाही॥जेसुषसपनेहुसुरपुरनाही॥प्रथमहिवा"
+        }
+      ]
+    },
+    "page_502_line_10": {
+      "line_id": "page_502_line_10",
+      "page": "page_502",
+      "transcription": "सदियेसवकेही॥सुंदरसुषदजथारुचिजेही॥दोहा॥वहुरिसपरिजनभ",
+      "status": "verified",
+      "bbox": [
+        371,
+        969,
+        1543,
+        1077
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            969,
+            1543,
+            1077
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "सदियेसवकेही॥सुंदरसुषदजथारुचिजेही॥दोहा॥वहुरिसपरिजनभ"
+        }
+      ]
+    },
+    "page_502_line_11": {
+      "line_id": "page_502_line_11",
+      "page": "page_502",
+      "transcription": "रतकहरिषिअसआयसुदीन्ह॥विधिविसमयदायकविभवमुनि",
+      "status": "verified",
+      "bbox": [
+        371,
+        1039,
+        1543,
+        1156
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1039,
+            1543,
+            1156
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "रतकहरिषिअसआयसुदीन्ह॥विधिविसमयदायकविभवमुनि"
+        }
+      ]
+    },
+    "page_502_line_12": {
+      "line_id": "page_502_line_12",
+      "page": "page_502",
+      "transcription": "वरतपवलकीन्ह॥२१३॥मुनिप्रभाउजवभरतविलोका॥सवलघुल",
+      "status": "verified",
+      "bbox": [
+        371,
+        1120,
+        1543,
+        1226
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1120,
+            1543,
+            1226
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "वरतपवलकीन्ह॥२१३॥मुनिप्रभाउजवभरतविलोका॥सवलघुल"
+        }
+      ]
+    },
+    "page_502_line_13": {
+      "line_id": "page_502_line_13",
+      "page": "page_502",
+      "transcription": "गेलोकपतिलोका॥सुषसमाजनहिजाइवषानी॥देषतविरतिविसार",
+      "status": "verified",
+      "bbox": [
+        371,
+        1186,
+        1543,
+        1305
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1186,
+            1543,
+            1305
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "गेलोकपतिलोका॥सुषसमाजनहिजाइवषानी॥देषतविरतिविसार"
+        }
+      ]
+    },
+    "page_502_line_14": {
+      "line_id": "page_502_line_14",
+      "page": "page_502",
+      "transcription": "हिग्यानी॥आसनसयनसुवसनविताना॥वनवाटिकाविहंगमृगना",
+      "status": "verified",
+      "bbox": [
+        371,
+        1263,
+        1543,
+        1378
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1263,
+            1543,
+            1378
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हिग्यानी॥आसनसयनसुवसनविताना॥वनवाटिकाविहंगमृगना"
+        }
+      ]
+    },
+    "page_502_line_15": {
+      "line_id": "page_502_line_15",
+      "page": "page_502",
+      "transcription": "ना॥सुरभिफूलफलअमिअसमाना॥विमलजलासयविविधविधाना",
+      "status": "verified",
+      "bbox": [
+        371,
+        1340,
+        1543,
+        1448
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1340,
+            1543,
+            1448
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "ना॥सुरभिफूलफलअमिअसमाना॥विमलजलासयविविधविधाना"
+        }
+      ]
+    },
+    "page_502_line_16": {
+      "line_id": "page_502_line_16",
+      "page": "page_502",
+      "transcription": "॥असनपानसुचिअमिअअमीसे॥देषिलोगसकुचातजमीसे॥सुरसुर",
+      "status": "verified",
+      "bbox": [
+        371,
+        1409,
+        1543,
+        1521
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1409,
+            1543,
+            1521
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "॥असनपानसुचिअमिअअमीसे॥देषिलोगसकुचातजमीसे॥सुरसुर"
+        }
+      ]
+    },
+    "page_502_line_17": {
+      "line_id": "page_502_line_17",
+      "page": "page_502",
+      "transcription": "भीसुरतरुसवहीके॥लषिअभिलाषसुरेससचीके॥रितुवसंतवहत्रि",
+      "status": "verified",
+      "bbox": [
+        371,
+        1483,
+        1543,
+        1596
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1483,
+            1543,
+            1596
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "भीसुरतरुसवहीके॥लषिअभिलाषसुरेससचीके॥रितुवसंतवहत्रि"
+        }
+      ]
+    },
+    "page_502_line_18": {
+      "line_id": "page_502_line_18",
+      "page": "page_502",
+      "transcription": "विधवयारी॥सवकहसुलभपदारथचारीस्रकचंदनवनितादिकभोगा",
+      "status": "verified",
+      "bbox": [
+        371,
+        1554,
+        1543,
+        1664
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1554,
+            1543,
+            1664
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "विधवयारी॥सवकहसुलभपदारथचारीस्रकचंदनवनितादिकभोगा"
+        }
+      ]
+    },
+    "page_502_line_19": {
+      "line_id": "page_502_line_19",
+      "page": "page_502",
+      "transcription": "॥देषिहरषविसमयवसलोगा॥दोहा॥संपतिचकइभरतचकमुनिआ",
+      "status": "verified",
+      "bbox": [
+        371,
+        1626,
+        1543,
+        1743
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1626,
+            1543,
+            1743
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "॥देषिहरषविसमयवसलोगा॥दोहा॥संपतिचकइभरतचकमुनिआ"
+        }
+      ]
+    },
+    "page_502_line_20": {
+      "line_id": "page_502_line_20",
+      "page": "page_502",
+      "transcription": "यसुषेलवार॥तेहिनिसिआश्रमपिजँएषेभाभिनुसार॥२१४॥कीन्ह",
+      "status": "verified",
+      "bbox": [
+        371,
+        1708,
+        1543,
+        1820
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1708,
+            1543,
+            1820
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "यसुषेलवार॥तेहिनिसिआश्रमपिजँएषेभाभिनुसार॥२१४॥कीन्ह"
+        }
+      ]
+    },
+    "page_502_line_21": {
+      "line_id": "page_502_line_21",
+      "page": "page_502",
+      "transcription": "निमज्जनतीरथराजा॥नाइमुनिहिसिरसहितसमाजा॥रिषिआयसुअ",
+      "status": "verified",
+      "bbox": [
+        371,
+        1783,
+        1543,
+        1932
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            371,
+            1783,
+            1543,
+            1932
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "निमज्जनतीरथराजा॥नाइमुनिहिसिरसहितसमाजा॥रिषिआयसुअ"
+        }
+      ]
+    },
+    "page_858_line_01": {
+      "line_id": "page_858_line_01",
+      "page": "page_858",
+      "transcription": "मइतवदरसनषगराज॥आयसुदेहुसोकरैअवप्रभुआयहुके",
+      "status": "verified",
+      "bbox": [
+        369,
+        315,
+        1471,
+        419
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            315,
+            1471,
+            419
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "मइतवदरसनषगराज॥आयसुदेहुसोकरैअवप्रभुआयहुके"
+        }
+      ]
+    },
+    "page_858_line_02": {
+      "line_id": "page_858_line_02",
+      "page": "page_858",
+      "transcription": "हिकाज॥सदाकृतारथरूपतुम्हकहमृदुवचनषगेश॥जेहिकै",
+      "status": "verified",
+      "bbox": [
+        369,
+        385,
+        1471,
+        489
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            385,
+            1471,
+            489
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हिकाज॥सदाकृतारथरूपतुम्हकहमृदुवचनषगेश॥जेहिकै"
+        }
+      ]
+    },
+    "page_858_line_03": {
+      "line_id": "page_858_line_03",
+      "page": "page_858",
+      "transcription": "अस्तुतिसादरनिजमुषकीन्हमहेश॥६३॥चौपाइ॥सुनहुतातजे",
+      "status": "verified",
+      "bbox": [
+        369,
+        448,
+        1471,
+        552
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            448,
+            1471,
+            552
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "अस्तुतिसादरनिजमुषकीन्हमहेश॥६३॥चौपाइ॥सुनहुतातजे"
+        }
+      ]
+    },
+    "page_858_line_04": {
+      "line_id": "page_858_line_04",
+      "page": "page_858",
+      "transcription": "हिकारनआयेउ॥सोसवभएउदरसतवपाएउ॥देषिवरमपाव",
+      "status": "verified",
+      "bbox": [
+        369,
+        530,
+        1471,
+        634
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            530,
+            1471,
+            634
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हिकारनआयेउ॥सोसवभएउदरसतवपाएउ॥देषिवरमपाव"
+        }
+      ]
+    },
+    "page_858_line_05": {
+      "line_id": "page_858_line_05",
+      "page": "page_858",
+      "transcription": "नतवआश्रम॥गएउमोहसंसयनानाभ्रम॥अवश्रीरामकथा",
+      "status": "verified",
+      "bbox": [
+        369,
+        598,
+        1471,
+        702
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            598,
+            1471,
+            702
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "नतवआश्रम॥गएउमोहसंसयनानाभ्रम॥अवश्रीरामकथा"
+        }
+      ]
+    },
+    "page_858_line_06": {
+      "line_id": "page_858_line_06",
+      "page": "page_858",
+      "transcription": "अतिपावनि॥सदासुषददुषपुंगनसावनि॥सादरतातसुनाव",
+      "status": "verified",
+      "bbox": [
+        369,
+        668,
+        1471,
+        772
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            668,
+            1471,
+            772
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "अतिपावनि॥सदासुषददुषपुंगनसावनि॥सादरतातसुनाव"
+        }
+      ]
+    },
+    "page_858_line_07": {
+      "line_id": "page_858_line_07",
+      "page": "page_858",
+      "transcription": "हुमोही॥वारवारविनवौप्रभुतोही॥सुनतगरुडकैगिराविनीता",
+      "status": "verified",
+      "bbox": [
+        369,
+        742,
+        1471,
+        846
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            742,
+            1471,
+            846
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हुमोही॥वारवारविनवौप्रभुतोही॥सुनतगरुडकैगिराविनीता"
+        }
+      ]
+    },
+    "page_858_line_08": {
+      "line_id": "page_858_line_08",
+      "page": "page_858",
+      "transcription": "॥सरलसुप्रेमसुषदसुपुनीता॥भएउतासुमनपरमउच्छाहा॥",
+      "status": "verified",
+      "bbox": [
+        369,
+        818,
+        1471,
+        922
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            818,
+            1471,
+            922
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "॥सरलसुप्रेमसुषदसुपुनीता॥भएउतासुमनपरमउच्छाहा॥"
+        }
+      ]
+    },
+    "page_858_line_09": {
+      "line_id": "page_858_line_09",
+      "page": "page_858",
+      "transcription": "लागकहिरघुपतिगुनगाहा॥प्रथमहिअतिअनुरागभवानी॥रा",
+      "status": "verified",
+      "bbox": [
+        369,
+        890,
+        1471,
+        994
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            890,
+            1471,
+            994
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "लागकहिरघुपतिगुनगाहा॥प्रथमहिअतिअनुरागभवानी॥रा"
+        }
+      ]
+    },
+    "page_858_line_10": {
+      "line_id": "page_858_line_10",
+      "page": "page_858",
+      "transcription": "मचरितसरकहेसिवषानी॥पुनिनारदकरमोहअपारा॥कहे",
+      "status": "verified",
+      "bbox": [
+        369,
+        955,
+        1471,
+        1059
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            955,
+            1471,
+            1059
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "मचरितसरकहेसिवषानी॥पुनिनारदकरमोहअपारा॥कहे"
+        }
+      ]
+    },
+    "page_858_line_11": {
+      "line_id": "page_858_line_11",
+      "page": "page_858",
+      "transcription": "सिवहुरिरावनअवतारा॥प्रभुअवतारकथापुनिगाइ॥तवसि",
+      "status": "verified",
+      "bbox": [
+        369,
+        1036,
+        1471,
+        1140
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1036,
+            1471,
+            1140
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "सिवहुरिरावनअवतारा॥प्रभुअवतारकथापुनिगाइ॥तवसि"
+        }
+      ]
+    },
+    "page_858_line_12": {
+      "line_id": "page_858_line_12",
+      "page": "page_858",
+      "transcription": "सुचरितकहेसिमनलाइ॥दोहा॥वालचरितकहिविविधिविन",
+      "status": "verified",
+      "bbox": [
+        369,
+        1097,
+        1471,
+        1201
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1097,
+            1471,
+            1201
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "सुचरितकहेसिमनलाइ॥दोहा॥वालचरितकहिविविधिविन"
+        }
+      ]
+    },
+    "page_858_line_13": {
+      "line_id": "page_858_line_13",
+      "page": "page_858",
+      "transcription": "धिमनमहँपरमउच्छाह॥रिषिआगमनकहेसिपुनिश्रीरघुवीरवि",
+      "status": "verified",
+      "bbox": [
+        369,
+        1172,
+        1471,
+        1276
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1172,
+            1471,
+            1276
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "धिमनमहँपरमउच्छाह॥रिषिआगमनकहेसिपुनिश्रीरघुवीरवि"
+        }
+      ]
+    },
+    "page_858_line_14": {
+      "line_id": "page_858_line_14",
+      "page": "page_858",
+      "transcription": "वाह॥६४॥चौपाइ॥वहुरिरामअभिषेकप्रसंगा॥पुनिनृपवचन",
+      "status": "verified",
+      "bbox": [
+        369,
+        1254,
+        1471,
+        1358
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1254,
+            1471,
+            1358
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "वाह॥६४॥चौपाइ॥वहुरिरामअभिषेकप्रसंगा॥पुनिनृपवचन"
+        }
+      ]
+    },
+    "page_858_line_15": {
+      "line_id": "page_858_line_15",
+      "page": "page_858",
+      "transcription": "राजरसभंगा॥पुरवासिन्हकरविरहविषादा॥कहेसिरामलक्षिम",
+      "status": "verified",
+      "bbox": [
+        369,
+        1317,
+        1471,
+        1421
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1317,
+            1471,
+            1421
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "राजरसभंगा॥पुरवासिन्हकरविरहविषादा॥कहेसिरामलक्षिम"
+        }
+      ]
+    },
+    "page_858_line_16": {
+      "line_id": "page_858_line_16",
+      "page": "page_858",
+      "transcription": "नसंवादा॥विपिनिगवनकेवटअनुगासुरसरिउतरिनिवासप्र",
+      "status": "verified",
+      "bbox": [
+        369,
+        1392,
+        1471,
+        1496
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1392,
+            1471,
+            1496
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "नसंवादा॥विपिनिगवनकेवटअनुगासुरसरिउतरिनिवासप्र"
+        }
+      ]
+    },
+    "page_858_line_17": {
+      "line_id": "page_858_line_17",
+      "page": "page_858",
+      "transcription": "यागा॥वालमीकप्रभुमिलनवषाना॥चित्रकूटजिमिवसभगवा",
+      "status": "verified",
+      "bbox": [
+        369,
+        1462,
+        1471,
+        1566
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1462,
+            1471,
+            1566
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "यागा॥वालमीकप्रभुमिलनवषाना॥चित्रकूटजिमिवसभगवा"
+        }
+      ]
+    },
+    "page_858_line_18": {
+      "line_id": "page_858_line_18",
+      "page": "page_858",
+      "transcription": "ना॥सचिवागवननगरनृपमरना॥भरतागवनप्रेमवहुवरना",
+      "status": "verified",
+      "bbox": [
+        369,
+        1544,
+        1471,
+        1648
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1544,
+            1471,
+            1648
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "ना॥सचिवागवननगरनृपमरना॥भरतागवनप्रेमवहुवरना"
+        }
+      ]
+    },
+    "page_858_line_19": {
+      "line_id": "page_858_line_19",
+      "page": "page_858",
+      "transcription": "करिनृपकृयासंगपुरवासी॥भरतगएउजहँप्रभुसुषरासी॥पु",
+      "status": "verified",
+      "bbox": [
+        369,
+        1619,
+        1471,
+        1723
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1619,
+            1471,
+            1723
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "करिनृपकृयासंगपुरवासी॥भरतगएउजहँप्रभुसुषरासी॥पु"
+        }
+      ]
+    },
+    "page_858_line_20": {
+      "line_id": "page_858_line_20",
+      "page": "page_858",
+      "transcription": "निरघुपतिवहुविधिसमुमाये॥लैपादुकाअवधपुरआये॥भ",
+      "status": "verified",
+      "bbox": [
+        369,
+        1694,
+        1471,
+        1798
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1694,
+            1471,
+            1798
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "निरघुपतिवहुविधिसमुमाये॥लैपादुकाअवधपुरआये॥भ"
+        }
+      ]
+    },
+    "page_858_line_21": {
+      "line_id": "page_858_line_21",
+      "page": "page_858",
+      "transcription": "रतरहनिसुरपतिसुतकरनी॥प्रभुअरुअत्रिभेटपुनिवरनी॥दो",
+      "status": "verified",
+      "bbox": [
+        369,
+        1780,
+        1471,
+        1884
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            369,
+            1780,
+            1471,
+            1884
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "रतरहनिसुरपतिसुतकरनी॥प्रभुअरुअत्रिभेटपुनिवरनी॥दो"
+        }
+      ]
+    },
+    "page_894_line_01": {
+      "line_id": "page_894_line_01",
+      "page": "page_894",
+      "transcription": "श्रीगणेशायनमः॥श्रीरामायनमः॥गोविंदायनमः॥केकीकं",
+      "status": "verified",
+      "bbox": [
+        449,
+        619,
+        1442,
+        766
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            619,
+            1442,
+            766
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "श्रीगणेशायनमः॥श्रीरामायनमः॥गोविंदायनमः॥केकीकं"
+        }
+      ]
+    },
+    "page_894_line_02": {
+      "line_id": "page_894_line_02",
+      "page": "page_894",
+      "transcription": "ठाभिनीलंसुरवरविलसद्विप्रपादाब्जचिन्हं॥सोभाढ्यंपीतव",
+      "status": "verified",
+      "bbox": [
+        449,
+        729,
+        1442,
+        857
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            729,
+            1442,
+            857
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "ठाभिनीलंसुरवरविलसद्विप्रपादाब्जचिन्हं॥सोभाढ्यंपीतव"
+        }
+      ]
+    },
+    "page_894_line_03": {
+      "line_id": "page_894_line_03",
+      "page": "page_894",
+      "transcription": "स्त्रंसरसिजनयनंसर्वदासुप्रसन्नंपाणौनाराचचापंकपिनि",
+      "status": "verified",
+      "bbox": [
+        449,
+        801,
+        1442,
+        929
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            801,
+            1442,
+            929
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "स्त्रंसरसिजनयनंसर्वदासुप्रसन्नंपाणौनाराचचापंकपिनि"
+        }
+      ]
+    },
+    "page_894_line_04": {
+      "line_id": "page_894_line_04",
+      "page": "page_894",
+      "transcription": "करयुतंवंधुनासेव्यमानं॥नौमीड्यंजानकीशंरघुवरमनिशंपु",
+      "status": "verified",
+      "bbox": [
+        449,
+        885,
+        1442,
+        1004
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            885,
+            1442,
+            1004
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "करयुतंवंधुनासेव्यमानं॥नौमीड्यंजानकीशंरघुवरमनिशंपु"
+        }
+      ]
+    },
+    "page_894_line_05": {
+      "line_id": "page_894_line_05",
+      "page": "page_894",
+      "transcription": "ष्पकारूढरामं॥१॥कोशलेद्रपदकंजमंजुलौकोमलावजम",
+      "status": "verified",
+      "bbox": [
+        449,
+        951,
+        1442,
+        1061
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            951,
+            1442,
+            1061
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "ष्पकारूढरामं॥१॥कोशलेद्रपदकंजमंजुलौकोमलावजम"
+        }
+      ]
+    },
+    "page_894_line_06": {
+      "line_id": "page_894_line_06",
+      "page": "page_894",
+      "transcription": "हेशवंदितौजानकीकरसरोजलालितौचित्तकस्यमनभृंगसं",
+      "status": "verified",
+      "bbox": [
+        449,
+        1013,
+        1442,
+        1132
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            1013,
+            1442,
+            1132
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हेशवंदितौजानकीकरसरोजलालितौचित्तकस्यमनभृंगसं"
+        }
+      ]
+    },
+    "page_894_line_07": {
+      "line_id": "page_894_line_07",
+      "page": "page_894",
+      "transcription": "गिनौ॥२॥कुंदइंदुदरगौरसुंदरमविकासपतिमभीष्टसिधिदं",
+      "status": "verified",
+      "bbox": [
+        449,
+        1087,
+        1442,
+        1215
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            1087,
+            1442,
+            1215
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "गिनौ॥२॥कुंदइंदुदरगौरसुंदरमविकासपतिमभीष्टसिधिदं"
+        }
+      ]
+    },
+    "page_894_line_08": {
+      "line_id": "page_894_line_08",
+      "page": "page_894",
+      "transcription": "कारुनीककलकंजलोचनंनौमिशंकरमनंगमोचनं॥३॥दो",
+      "status": "verified",
+      "bbox": [
+        449,
+        1162,
+        1442,
+        1275
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            1162,
+            1442,
+            1275
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "कारुनीककलकंजलोचनंनौमिशंकरमनंगमोचनं॥३॥दो"
+        }
+      ]
+    },
+    "page_894_line_09": {
+      "line_id": "page_894_line_09",
+      "page": "page_894",
+      "transcription": "हा॥रहाएकदिनअवधिकरअतिआरतपुरलोग॥जहँतहँ",
+      "status": "verified",
+      "bbox": [
+        449,
+        1230,
+        1442,
+        1360
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            1230,
+            1442,
+            1360
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "हा॥रहाएकदिनअवधिकरअतिआरतपुरलोग॥जहँतहँ"
+        }
+      ]
+    },
+    "page_894_line_10": {
+      "line_id": "page_894_line_10",
+      "page": "page_894",
+      "transcription": "सोचहिनारिनरकृसतनरामवियोग॥१॥सगुनहोहिसुंदरस",
+      "status": "verified",
+      "bbox": [
+        449,
+        1307,
+        1442,
+        1426
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            1307,
+            1442,
+            1426
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "सोचहिनारिनरकृसतनरामवियोग॥१॥सगुनहोहिसुंदरस"
+        }
+      ]
+    },
+    "page_894_line_11": {
+      "line_id": "page_894_line_11",
+      "page": "page_894",
+      "transcription": "कलमनप्रसंन्नसवकेर॥प्रभुआगमनजनावजनुनगरर",
+      "status": "verified",
+      "bbox": [
+        449,
+        1393,
+        1442,
+        1536
+      ],
+      "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 1,
+      "total_seconds": 0,
+      "updated_at": "2026-12-31T08:52:50.032Z",
+      "history": [
+        {
+          "bbox": [
+            449,
+            1393,
+            1442,
+            1536
+          ],
+          "notes": "Restored to Neon Postgres from session diplomatic draft (page previously verified before Blob pause).",
+          "status": "verified",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "कलमनप्रसंन्नसवकेर॥प्रभुआगमनजनावजनुनगरर"
+        }
+      ]
+    },
+    "page_896_line_01": {
+      "line_id": "page_896_line_01",
+      "page": "page_896",
+      "transcription": "म्यचहुँफेर॥कौसल्यादिमातुसवमनअनंदअसहोइ॥आऐप्रभुश्रीअ",
+      "status": "verified",
+      "bbox": [
+        374,
+        291,
+        1537,
+        441
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 252.88,
+      "updated_at": "2026-12-31T09:01:56.639Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            291,
+            1537,
+            441
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "म्यचहुँफेर॥कौसल्यादिमातुसवमनअनंदअसहोइ॥आऐप्रभुश्रीअ"
+        },
+        {
+          "bbox": [
+            374,
+            291,
+            1537,
+            441
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 216.75,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:01:56.639Z",
+          "editor_name": "Dakshan",
+          "transcription": "म्यचहुँफेर॥कौसल्यादिमातुसवमनअनंदअसहोइ॥आऐप्रभुश्रीअ"
+        }
+      ]
+    },
+    "page_896_line_02": {
+      "line_id": "page_896_line_02",
+      "page": "page_896",
+      "transcription": "नुजजुतकहनचहतअबकोइ॥भरतनयनभुजदक्षिनफरकतवारहि",
+      "status": "verified",
+      "bbox": [
+        374,
+        403,
+        1537,
+        500
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 13.25,
+      "updated_at": "2026-12-31T09:39:02.317Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            403,
+            1537,
+            500
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "नुजजुतकहनचहतअबकोइ॥भरतनयनभुजदक्षिनफरकतवारहि"
+        },
+        {
+          "bbox": [
+            374,
+            403,
+            1537,
+            500
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 13.25,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:39:02.317Z",
+          "editor_name": "Dakshan",
+          "transcription": "नुजजुतकहनचहतअबकोइ॥भरतनयनभुजदक्षिनफरकतवारहि"
+        }
+      ]
+    },
+    "page_896_line_03": {
+      "line_id": "page_896_line_03",
+      "page": "page_896",
+      "transcription": "बार॥जानिसगुनमनहरषअतिलागेकरनविचार॥४॥चौपाइ॥रहेउऐ",
+      "status": "verified",
+      "bbox": [
+        374,
+        458,
+        1537,
+        575
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 32.4,
+      "updated_at": "2026-12-31T09:39:35.424Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            458,
+            1537,
+            575
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "बार॥जानिसगुनमनहरषअतिलागेकरनविचार॥४॥चौपाइ॥रहेउऐ"
+        },
+        {
+          "bbox": [
+            374,
+            458,
+            1537,
+            575
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 32.4,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:39:35.424Z",
+          "editor_name": "Dakshan",
+          "transcription": "बार॥जानिसगुनमनहरषअतिलागेकरनविचार॥४॥चौपाइ॥रहेउऐ"
+        }
+      ]
+    },
+    "page_896_line_04": {
+      "line_id": "page_896_line_04",
+      "page": "page_896",
+      "transcription": "कदिनअव़धिअधार॥समुझतमनदुषभयेउअपार॥कारनकवनना",
+      "status": "verified",
+      "bbox": [
+        374,
+        535,
+        1537,
+        628
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 10.47,
+      "updated_at": "2026-12-31T09:39:59.138Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            535,
+            1537,
+            628
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "कदिनअव़धिअधार॥समुझतमनदुषभयेउअपार॥कारनकवनना"
+        },
+        {
+          "bbox": [
+            374,
+            535,
+            1537,
+            628
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 10.47,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:39:59.138Z",
+          "editor_name": "Dakshan",
+          "transcription": "कदिनअव़धिअधार॥समुझतमनदुषभयेउअपार॥कारनकवनना"
+        }
+      ]
+    },
+    "page_896_line_05": {
+      "line_id": "page_896_line_05",
+      "page": "page_896",
+      "transcription": "थनहिआऐउ॥जानिकुटिलकिधोमोहिनिसराऐउ॥अहहधन्यलक्षिमन",
+      "status": "verified",
+      "bbox": [
+        374,
+        588,
+        1537,
+        696
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 25.23,
+      "updated_at": "2026-12-31T09:40:24.914Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            588,
+            1537,
+            696
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "थनहिआऐउ॥जानिकुटिलकिधोमोहिनिसराऐउ॥अहहधन्यलक्षिमन"
+        },
+        {
+          "bbox": [
+            374,
+            588,
+            1537,
+            696
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 25.23,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:40:24.914Z",
+          "editor_name": "Dakshan",
+          "transcription": "थनहिआऐउ॥जानिकुटिलकिधोमोहिनिसराऐउ॥अहहधन्यलक्षिमन"
+        }
+      ]
+    },
+    "page_896_line_06": {
+      "line_id": "page_896_line_06",
+      "page": "page_896",
+      "transcription": "वडभागी॥रामपदारविंदअनुरागी॥कपटीकुटिलमोहिप्रभुचीन्हातातेना\t",
+      "status": "verified",
+      "bbox": [
+        374,
+        656,
+        1537,
+        775
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 23.18,
+      "updated_at": "2026-12-31T09:40:48.384Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            656,
+            1537,
+            775
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "वडभागी॥रामपदारविंदअनुरागी॥कपटीकुटिलमोहिप्रभुचीन्हातातेना"
+        },
+        {
+          "bbox": [
+            374,
+            656,
+            1537,
+            775
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 23.18,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:40:48.384Z",
+          "editor_name": "Dakshan",
+          "transcription": "वडभागी॥रामपदारविंदअनुरागी॥कपटीकुटिलमोहिप्रभुचीन्हातातेना\t"
+        }
+      ]
+    },
+    "page_896_line_07": {
+      "line_id": "page_896_line_07",
+      "page": "page_896",
+      "transcription": "थसंगनहिलीन्हा॥जौकरनीसमुझैप्रभुमोरी॥नहिनिस्तारकल्पसतकोरी॥",
+      "status": "verified",
+      "bbox": [
+        374,
+        729,
+        1537,
+        854
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 13.47,
+      "updated_at": "2026-12-31T09:41:02.161Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            729,
+            1537,
+            854
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "थसंगनहिलीन्हा॥जौकरनीसमुझैप्रभुमोरी॥नहिनिस्तारकल्पसतकोरी॥"
+        },
+        {
+          "bbox": [
+            374,
+            729,
+            1537,
+            854
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 13.47,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:41:02.161Z",
+          "editor_name": "Dakshan",
+          "transcription": "थसंगनहिलीन्हा॥जौकरनीसमुझैप्रभुमोरी॥नहिनिस्तारकल्पसतकोरी॥"
+        }
+      ]
+    },
+    "page_896_line_08": {
+      "line_id": "page_896_line_08",
+      "page": "page_896",
+      "transcription": "जनअवगुनप्रभुमाननकाऊ॥दीनवंधुअतिमृदुलसुभाऊ॥मोरेजिअभ",
+      "status": "verified",
+      "bbox": [
+        374,
+        819,
+        1537,
+        909
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 13.32,
+      "updated_at": "2026-12-31T09:41:15.766Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            819,
+            1537,
+            909
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "जनअवगुनप्रभुमाननकाऊ॥दीनवंधुअतिमृदुलसुभाऊ॥मोरेजिअभ"
+        },
+        {
+          "bbox": [
+            374,
+            819,
+            1537,
+            909
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 13.32,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:41:15.766Z",
+          "editor_name": "Dakshan",
+          "transcription": "जनअवगुनप्रभुमाननकाऊ॥दीनवंधुअतिमृदुलसुभाऊ॥मोरेजिअभ"
+        }
+      ]
+    },
+    "page_896_line_09": {
+      "line_id": "page_896_line_09",
+      "page": "page_896",
+      "transcription": "ऐसहठसोइ॥मिलिहहिरामसगुनसुभहोइ॥वीतेअवधिरहहिजौप्राना॥",
+      "status": "verified",
+      "bbox": [
+        374,
+        872,
+        1537,
+        997
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 15.06,
+      "updated_at": "2026-12-31T09:41:31.520Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            872,
+            1537,
+            997
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "ऐसहठसोइ॥मिलिहहिरामसगुनसुभहोइ॥वीतेअवधिरहहिजौप्राना॥"
+        },
+        {
+          "bbox": [
+            374,
+            872,
+            1537,
+            997
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 15.06,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:41:31.520Z",
+          "editor_name": "Dakshan",
+          "transcription": "ऐसहठसोइ॥मिलिहहिरामसगुनसुभहोइ॥वीतेअवधिरहहिजौप्राना॥"
+        }
+      ]
+    },
+    "page_896_line_10": {
+      "line_id": "page_896_line_10",
+      "page": "page_896",
+      "transcription": "अधमकवनजगमोहिसमाना॥दोहा॥रामविरहसागरमहमरतमगनमन",
+      "status": "verified",
+      "bbox": [
+        374,
+        942,
+        1537,
+        1063
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 34.31,
+      "updated_at": "2026-12-31T09:42:06.178Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            942,
+            1537,
+            1063
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "अधमकवनजगमोहिसमाना॥दोहा॥रामविरहसागरमहमरतमगनमन"
+        },
+        {
+          "bbox": [
+            374,
+            942,
+            1537,
+            1063
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 34.31,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:42:06.178Z",
+          "editor_name": "Dakshan",
+          "transcription": "अधमकवनजगमोहिसमाना॥दोहा॥रामविरहसागरमहमरतमगनमन"
+        }
+      ]
+    },
+    "page_896_line_11": {
+      "line_id": "page_896_line_11",
+      "page": "page_896",
+      "transcription": "सिवहुरिरावनअवतारा॥प्रभुअवतारकथापुनिगाइ॥तवसि",
+      "status": "verified",
+      "bbox": [
+        374,
+        1010,
+        1537,
+        1140
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 89.91,
+      "updated_at": "2026-12-31T09:43:36.608Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1010,
+            1537,
+            1140
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "होत॥विप्ररूपधरिपव़नसुतआइगएउजनुपोत॥वैठेदेषिकुसासनज"
+        },
+        {
+          "bbox": [
+            374,
+            1010,
+            1537,
+            1140
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 89.91,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:43:36.608Z",
+          "editor_name": "Dakshan",
+          "transcription": "सिवहुरिरावनअवतारा॥प्रभुअवतारकथापुनिगाइ॥तवसि"
+        }
+      ]
+    },
+    "page_896_line_12": {
+      "line_id": "page_896_line_12",
+      "page": "page_896",
+      "transcription": "टामुकुटकृसगात॥रामरामरघुपतिजपतश्रवतनयनजलजात॥१॥देष",
+      "status": "verified",
+      "bbox": [
+        374,
+        1096,
+        1537,
+        1206
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 18.82,
+      "updated_at": "2026-12-31T09:43:59.333Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1096,
+            1537,
+            1206
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "टामुकुटकृसगात॥रामरामरघुपतिजपतश्रवतनयनजलजात॥१॥देष"
+        },
+        {
+          "bbox": [
+            374,
+            1096,
+            1537,
+            1206
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 18.82,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:43:59.333Z",
+          "editor_name": "Dakshan",
+          "transcription": "टामुकुटकृसगात॥रामरामरघुपतिजपतश्रवतनयनजलजात॥१॥देष"
+        }
+      ]
+    },
+    "page_896_line_13": {
+      "line_id": "page_896_line_13",
+      "page": "page_896",
+      "transcription": "तहनूमानअतिहरषेउ॥पुलकगातलोचनजलवरषेउ॥मनमहवहुत॥",
+      "status": "verified",
+      "bbox": [
+        374,
+        1162,
+        1537,
+        1272
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 8.57,
+      "updated_at": "2026-12-31T09:44:08.205Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1162,
+            1537,
+            1272
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "तहनूमानअतिहरषेउ॥पुलकगातलोचनजलवरषेउ॥मनमहवहुत॥"
+        },
+        {
+          "bbox": [
+            374,
+            1162,
+            1537,
+            1272
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 8.57,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:08.205Z",
+          "editor_name": "Dakshan",
+          "transcription": "तहनूमानअतिहरषेउ॥पुलकगातलोचनजलवरषेउ॥मनमहवहुत॥"
+        }
+      ]
+    },
+    "page_896_line_14": {
+      "line_id": "page_896_line_14",
+      "page": "page_896",
+      "transcription": "भाँतिसुषमानी॥वोलेउश्रवनसुधासमवानी॥जासुविरहसोचहुदिनरऐँ",
+      "status": "verified",
+      "bbox": [
+        374,
+        1228,
+        1537,
+        1352
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 7.2,
+      "updated_at": "2026-12-31T09:44:15.713Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1228,
+            1537,
+            1352
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "भाँतिसुषमानी॥वोलेउश्रवनसुधासमवानी॥जासुविरहसोचहुदिनरऐँ"
+        },
+        {
+          "bbox": [
+            374,
+            1228,
+            1537,
+            1352
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 7.2,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:15.713Z",
+          "editor_name": "Dakshan",
+          "transcription": "भाँतिसुषमानी॥वोलेउश्रवनसुधासमवानी॥जासुविरहसोचहुदिनरऐँ"
+        }
+      ]
+    },
+    "page_896_line_15": {
+      "line_id": "page_896_line_15",
+      "page": "page_896",
+      "transcription": "\tती॥रटहुनिरंतरगुनगनवाँती॥रघुकुलतिलकसुजनसुषदाता॥आएउ",
+      "status": "verified",
+      "bbox": [
+        374,
+        1303,
+        1537,
+        1413
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 7.91,
+      "updated_at": "2026-12-31T09:44:23.931Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1303,
+            1537,
+            1413
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "ती॥रटहुनिरंतरगुनगनवाँती॥रघुकुलतिलकसुजनसुषदाता॥आएउ"
+        },
+        {
+          "bbox": [
+            374,
+            1303,
+            1537,
+            1413
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 7.91,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:23.931Z",
+          "editor_name": "Dakshan",
+          "transcription": "\tती॥रटहुनिरंतरगुनगनवाँती॥रघुकुलतिलकसुजनसुषदाता॥आएउ"
+        }
+      ]
+    },
+    "page_896_line_16": {
+      "line_id": "page_896_line_16",
+      "page": "page_896",
+      "transcription": "कुसलदेव़मुनित्राता॥रिपुरनजीतिसुजससुरगाव़त॥सीतासहितअनुज",
+      "status": "verified",
+      "bbox": [
+        374,
+        1367,
+        1537,
+        1490
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 5.74,
+      "updated_at": "2026-12-31T09:44:29.956Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1367,
+            1537,
+            1490
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "कुसलदेव़मुनित्राता॥रिपुरनजीतिसुजससुरगाव़त॥सीतासहितअनुज"
+        },
+        {
+          "bbox": [
+            374,
+            1367,
+            1537,
+            1490
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 5.74,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:29.956Z",
+          "editor_name": "Dakshan",
+          "transcription": "कुसलदेव़मुनित्राता॥रिपुरनजीतिसुजससुरगाव़त॥सीतासहितअनुज"
+        }
+      ]
+    },
+    "page_896_line_17": {
+      "line_id": "page_896_line_17",
+      "page": "page_896",
+      "transcription": "\tप्रभुआव़त॥सुनतवचनविसरेसवदूषा॥तपाव़तजिमिपाइपिउषा॥कोतु\t",
+      "status": "verified",
+      "bbox": [
+        374,
+        1446,
+        1537,
+        1552
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 6.16,
+      "updated_at": "2026-12-31T09:44:36.391Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1446,
+            1537,
+            1552
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "प्रभुआव़त॥सुनतवचनविसरेसवदूषा॥तपाव़तजिमिपाइपिउषा॥कोतु"
+        },
+        {
+          "bbox": [
+            374,
+            1446,
+            1537,
+            1552
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 6.16,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:36.391Z",
+          "editor_name": "Dakshan",
+          "transcription": "\tप्रभुआव़त॥सुनतवचनविसरेसवदूषा॥तपाव़तजिमिपाइपिउषा॥कोतु\t"
+        }
+      ]
+    },
+    "page_896_line_18": {
+      "line_id": "page_896_line_18",
+      "page": "page_896",
+      "transcription": "मतातकहाँतेआऐ॥मोहिपरमप्रियवचनसुनाऐ॥मारुतसुतमैकपिहनु",
+      "status": "verified",
+      "bbox": [
+        374,
+        1508,
+        1537,
+        1635
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 8.24,
+      "updated_at": "2026-12-31T09:44:44.932Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1508,
+            1537,
+            1635
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "मतातकहाँतेआऐ॥मोहिपरमप्रियवचनसुनाऐ॥मारुतसुतमैकपिहनु"
+        },
+        {
+          "bbox": [
+            374,
+            1508,
+            1537,
+            1635
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 8.24,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:44.932Z",
+          "editor_name": "Dakshan",
+          "transcription": "मतातकहाँतेआऐ॥मोहिपरमप्रियवचनसुनाऐ॥मारुतसुतमैकपिहनु"
+        }
+      ]
+    },
+    "page_896_line_19": {
+      "line_id": "page_896_line_19",
+      "page": "page_896",
+      "transcription": "माना॥नाममोरसुनुकृपानिधाना॥दीनवंधुरघुपतिकरकीकर॥सुनतभ",
+      "status": "verified",
+      "bbox": [
+        374,
+        1593,
+        1537,
+        1701
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 5.79,
+      "updated_at": "2026-12-31T09:44:51.021Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1593,
+            1537,
+            1701
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "माना॥नाममोरसुनुकृपानिधाना॥दीनवंधुरघुपतिकरकीकर॥सुनतभ"
+        },
+        {
+          "bbox": [
+            374,
+            1593,
+            1537,
+            1701
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 5.79,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:51.021Z",
+          "editor_name": "Dakshan",
+          "transcription": "माना॥नाममोरसुनुकृपानिधाना॥दीनवंधुरघुपतिकरकीकर॥सुनतभ"
+        }
+      ]
+    },
+    "page_896_line_20": {
+      "line_id": "page_896_line_20",
+      "page": "page_896",
+      "transcription": "रतभेटेउटिसादर॥मिलतप्रेमनहिहृदयसमाता॥नयनश्रव़तजलपुलकि",
+      "status": "verified",
+      "bbox": [
+        374,
+        1659,
+        1537,
+        1776
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 6.46,
+      "updated_at": "2026-12-31T09:44:57.780Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1659,
+            1537,
+            1776
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "रतभेटेउटिसादर॥मिलतप्रेमनहिहृदयसमाता॥नयनश्रव़तजलपुलकि"
+        },
+        {
+          "bbox": [
+            374,
+            1659,
+            1537,
+            1776
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 6.46,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:44:57.780Z",
+          "editor_name": "Dakshan",
+          "transcription": "रतभेटेउटिसादर॥मिलतप्रेमनहिहृदयसमाता॥नयनश्रव़तजलपुलकि"
+        }
+      ]
+    },
+    "page_896_line_21": {
+      "line_id": "page_896_line_21",
+      "page": "page_896",
+      "transcription": "तगाता॥कपितव़दरससकलदुषवीते॥मिलेआजुमोहिरामपिरीते॥वार",
+      "status": "verified",
+      "bbox": [
+        374,
+        1743,
+        1537,
+        1855
+      ],
+      "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+      "last_editor_id": "M1",
+      "last_editor_name": "Dakshan",
+      "edit_count": 2,
+      "total_seconds": 6.76,
+      "updated_at": "2026-12-31T09:45:04.857Z",
+      "history": [
+        {
+          "bbox": [
+            374,
+            1743,
+            1537,
+            1855
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "uncertain",
+          "seconds": 0,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T08:52:50.032Z",
+          "editor_name": "Dakshan",
+          "transcription": "तगाता॥कपितव़दरससकलदुषवीते॥मिलेआजुमोहिरामपिरीते॥वार"
+        },
+        {
+          "bbox": [
+            374,
+            1743,
+            1537,
+            1855
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 6.76,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T09:45:04.857Z",
+          "editor_name": "Dakshan",
+          "transcription": "तगाता॥कपितव़दरससकलदुषवीते॥मिलेआजुमोहिरामपिरीते॥वार"
+        }
+      ]
+    },
+    "page_904_line_01": {
+      "line_id": "page_904_line_01",
+      "page": "page_904",
+      "transcription": "॥कनकथारप्रुारतीउतारहि॥वारवारप्रभुगातनिहारहि॥नानाभाँतिनि",
+      "status": "verified",
+      "bbox": [
+        405,
+        342,
+        1554,
+        439
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 1,
+      "total_seconds": 61.08,
+      "updated_at": "2026-12-31T09:42:48.697Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            342,
+            1554,
+            439
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 61.08,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T09:42:48.697Z",
+          "editor_name": "Medwin",
+          "transcription": "॥कनकथारप्रुारतीउतारहि॥वारवारप्रभुगातनिहारहि॥नानाभाँतिनि"
+        }
+      ]
+    },
+    "page_904_line_02": {
+      "line_id": "page_904_line_02",
+      "page": "page_904",
+      "transcription": "छाव़रिकरही॥परमानंदहरषउरभरही॥कौसिल्य़ापुनिपुनिरघुवर",
+      "status": "verified",
+      "bbox": [
+        405,
+        390,
+        1554,
+        511
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 1,
+      "total_seconds": 54.7,
+      "updated_at": "2026-12-31T09:43:53.213Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            390,
+            1554,
+            511
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 54.7,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T09:43:53.213Z",
+          "editor_name": "Medwin",
+          "transcription": "छाव़रिकरही॥परमानंदहरषउरभरही॥कौसिल्य़ापुनिपुनिरघुवर"
+        }
+      ]
+    },
+    "page_904_line_03": {
+      "line_id": "page_904_line_03",
+      "page": "page_904",
+      "transcription": "ही॥चितव़तिकृपासिंवुंरनवीरहि॥हृदयविचारतवारहिवारा॥कवनभाँ",
+      "status": "verified",
+      "bbox": [
+        405,
+        465,
+        1554,
+        579
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 1,
+      "total_seconds": 105.44,
+      "updated_at": "2026-12-31T09:45:45.256Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            465,
+            1554,
+            579
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 105.44,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T09:45:45.256Z",
+          "editor_name": "Medwin",
+          "transcription": "ही॥चितव़तिकृपासिंवुंरनवीरहि॥हृदयविचारतवारहिवारा॥कवनभाँ"
+        }
+      ]
+    },
+    "page_904_line_04": {
+      "line_id": "page_904_line_04",
+      "page": "page_904",
+      "transcription": "तिलंकापतिमारा॥प्रुतिसुकुमारजुगलमेरेवारे॥निसिचरसुभटमहाव",
+      "status": "verified",
+      "bbox": [
+        405,
+        542,
+        1554,
+        654
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 2,
+      "total_seconds": 73.12,
+      "updated_at": "2026-12-31T09:47:35.457Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            542,
+            1554,
+            654
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 52.76,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T09:46:46.254Z",
+          "editor_name": "Medwin",
+          "transcription": "तिलंकापतिमारा॥प्रुतिसुकुमारजुगलमेरेवारे॥निसिचरसुभटमहाव"
+        },
+        {
+          "bbox": [
+            405,
+            542,
+            1554,
+            654
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 20.36,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T09:47:35.457Z",
+          "editor_name": "Medwin",
+          "transcription": "तिलंकापतिमारा॥प्रुतिसुकुमारजुगलमेरेवारे॥निसिचरसुभटमहाव"
+        }
+      ]
+    }
+  },
+  "box_ops": {
+    "page_896": {
+      "page": "page_896",
+      "op": "nudge",
+      "editor_id": "M1",
+      "editor_name": "Dakshan",
+      "updated_at": "2026-12-31T08:51:41.582Z",
+      "lines": [
+        {
+          "bbox": [
+            374,
+            339,
+            1537,
+            441
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                374,
+                291,
+                1537,
+                441
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 36.13,
+              "editor_id": "M1",
+              "timestamp": "2026-12-31T08:50:09.974Z",
+              "editor_name": "Dakshan",
+              "transcription": "यपककीस्यािमाुासीा"
+            }
+          ],
+          "line_id": "page_896_line_01",
+          "edit_count": 1,
+          "line_index": 1,
+          "updated_at": "2026-12-31T08:50:09.974Z",
+          "devactc_raw": "",
+          "total_seconds": 36.13,
+          "transcription": "यपककीस्यािमाुासीा",
+          "devactc_spaced": "",
+          "last_editor_id": "M1",
+          "last_editor_name": "Dakshan",
+          "correction_seconds": 6.34,
+          "ppocrv6_suggestion": "यपककीस्यािमाुासीा",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            403,
+            1537,
+            500
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [],
+          "line_id": "page_896_line_02",
+          "edit_count": 0,
+          "line_index": 2,
+          "updated_at": "2026-12-30T17:19:40.380257+00:00",
+          "devactc_raw": "",
+          "transcription": "नुजजजुतकहनहतप्रलकीद भरतनयनभुजदक्षिनफूरकतलारहि",
+          "devactc_spaced": "",
+          "correction_seconds": 147.32,
+          "ppocrv6_suggestion": "नुजजजुतकहनहतप्रलकीदभरतनयनभुजदक्षिनफूरकतलारहि",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            458,
+            1537,
+            575
+          ],
+          "notes": "",
+          "status": "uncertain",
+          "history": [],
+          "line_id": "page_896_line_03",
+          "edit_count": 0,
+          "line_index": 3,
+          "updated_at": "2026-12-30T17:21:05.773182+00:00",
+          "devactc_raw": "",
+          "transcription": "नार त्तानिसगुनमनहरषतिलाीकरविषार धवीपादरहेउत्टि",
+          "devactc_spaced": "",
+          "correction_seconds": 40.87,
+          "ppocrv6_suggestion": "नारजानिसगुनमनहरषतिलाीकरविषारधवीपादरहेउत्टि",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            535,
+            1537,
+            628
+          ],
+          "notes": "",
+          "status": "uncertain",
+          "history": [],
+          "line_id": "page_896_line_04",
+          "edit_count": 0,
+          "line_index": 4,
+          "updated_at": "2026-12-30T17:20:04.859573+00:00",
+          "devactc_raw": "",
+          "transcription": "कदिनलभिप्रध्ारासमुरुतमनदुष्भयेउजपरपाराकारनकलनमा",
+          "devactc_spaced": "",
+          "correction_seconds": 7.18,
+          "ppocrv6_suggestion": "कदिनलभिप्रध्ारासमुरुतमनदुष्भयेउजपरपाराकारनकलनमा",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            588,
+            1537,
+            696
+          ],
+          "notes": "",
+          "status": "uncertain",
+          "history": [],
+          "line_id": "page_896_line_05",
+          "edit_count": 0,
+          "line_index": 5,
+          "updated_at": "2026-12-30T17:20:06.891456+00:00",
+          "devactc_raw": "",
+          "transcription": "नदिाटेकजानिटिकिोमोहिनिसराहेजहभन्यलकमन",
+          "devactc_spaced": "",
+          "correction_seconds": 3.01,
+          "ppocrv6_suggestion": "नदिाटेकजानिटिकिोमोहिनिसराहेजहभन्यलकमन",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            656,
+            1537,
+            775
+          ],
+          "notes": "",
+          "status": "uncertain",
+          "history": [],
+          "line_id": "page_896_line_06",
+          "edit_count": 0,
+          "line_index": 6,
+          "updated_at": "2026-12-30T17:20:08.085188+00:00",
+          "devactc_raw": "",
+          "transcription": "डभकापािदनुराीककीिपा",
+          "devactc_spaced": "",
+          "correction_seconds": 1.79,
+          "ppocrv6_suggestion": "डभकापािदनुराीककीिपा",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            729,
+            1537,
+            854
+          ],
+          "notes": "",
+          "status": "uncertain",
+          "history": [],
+          "line_id": "page_896_line_07",
+          "edit_count": 0,
+          "line_index": 7,
+          "updated_at": "2026-12-30T17:20:24.125395+00:00",
+          "devactc_raw": "",
+          "transcription": "िाुवि््ा",
+          "devactc_spaced": "",
+          "correction_seconds": 5.8,
+          "ppocrv6_suggestion": "िाुवि््ा",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            819,
+            1537,
+            909
+          ],
+          "notes": "",
+          "status": "excluded",
+          "history": [],
+          "line_id": "page_896_line_08",
+          "edit_count": 0,
+          "line_index": 8,
+          "updated_at": "2026-12-30T17:19:28.597129+00:00",
+          "devactc_raw": "",
+          "transcription": "जनप्रवगुनप्रभुमाननकाकदीननंभुप्रतिमृदलसूुभाकमीरेजि्रभ",
+          "devactc_spaced": "",
+          "correction_seconds": 0.5,
+          "ppocrv6_suggestion": "जनप्रवगुनप्रभुमाननकाकदीननंभुप्रतिमृदलसूुभाकमीरेजि्रभ",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            872,
+            1537,
+            997
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_09",
+          "edit_count": 0,
+          "line_index": 9,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "वििससगनुभीिितीा",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "वििससगनुभीिितीा",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            942,
+            1537,
+            1063
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_10",
+          "edit_count": 0,
+          "line_index": 10,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "ाविसागमनमन",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "ाविसागमनमन",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1010,
+            1537,
+            1140
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_11",
+          "edit_count": 0,
+          "line_index": 11,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "वपरुयपासजनुवविकुसासनज",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "वपरुयपासजनुवविकुसासनज",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1096,
+            1537,
+            1206
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_12",
+          "edit_count": 0,
+          "line_index": 12,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "टामुकटकृसगातरामरामरष्युपतिजपतवतनयनजलजजात दष",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "टामुकटकृसगातरामरामरष्युपतिजपतवतनयनजलजजात दष",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1162,
+            1537,
+            1272
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_13",
+          "edit_count": 0,
+          "line_index": 13,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "तहनूमानतिहरषेपुलकगाालोचनलवरषेमनमहवहत",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "तहनूमानतिहरषेपुलकगाालोचनलवरषेमनमहवहत",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1228,
+            1537,
+            1352
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_14",
+          "edit_count": 0,
+          "line_index": 14,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "ानाेशसभासाासविी",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "ानाेशसभासाासविी",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1303,
+            1537,
+            1413
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_15",
+          "edit_count": 0,
+          "line_index": 15,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "तीदहनिरतरगुनगनंतीषुकुलतिलकसूजनसषदाासू",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "तीदहनिरतरगुनगनंतीषुकुलतिलकसूजनसषदाासू",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1367,
+            1537,
+            1490
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_16",
+          "edit_count": 0,
+          "line_index": 16,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "कविारिपुाािन",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "कविारिपुाािन",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1446,
+            1537,
+            1552
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_17",
+          "edit_count": 0,
+          "line_index": 17,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "पभुालतसुनानचनलिसरेसलदष्टाृपालतज्िमिपादपिुषाकीतु",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "पभुालतसुनानचनलिसरेसलदष्टाृपालतज्िमिपादपिुषाकीतु",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1508,
+            1537,
+            1635
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_18",
+          "edit_count": 0,
+          "line_index": 18,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "ाकेीहपरपिनुनािारुतसुतैकपिह",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "ाकेीहपरपिनुनािारुतसुतैकपिह",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1593,
+            1537,
+            1701
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_19",
+          "edit_count": 0,
+          "line_index": 19,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "मानानाममोरसनुष्ृयानिभानादीनवभुरषुपतिकरकीकरसुनतभ",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "मानानाममोरसनुष्ृयानिभानादीनवभुरषुपतिकरकीकरसुनतभ",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1659,
+            1537,
+            1776
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_20",
+          "edit_count": 0,
+          "line_index": 20,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "ाेविसादरमिलाप्रेमनहिदृसमातानयशलतललपुलकि",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "ाेविसादरमिलाप्रेमनहिदृसमातानयशलतललपुलकि",
+          "primary_suggestion_source": "ppocrv6_small"
+        },
+        {
+          "bbox": [
+            374,
+            1743,
+            1537,
+            1855
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_896_line_21",
+          "edit_count": 0,
+          "line_index": 21,
+          "updated_at": "",
+          "devactc_raw": "",
+          "transcription": "तगाताकपितलदरससकलदषलीतेमिलेप्राुमीहरामपिदीतेवार",
+          "devactc_spaced": "",
+          "correction_seconds": 0,
+          "ppocrv6_suggestion": "तगाताकपितलदरससकलदषलीतेमिलेप्राुमीहरामपिदीतेवार",
+          "primary_suggestion_source": "ppocrv6_small"
+        }
+      ]
+    }
+  }
+}

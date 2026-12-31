@@ -1,0 +1,39 @@
+name: Backup KCR-Eval-20 GT every 15 minutes
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download live GT snapshot
+        id: fetch
+        run: |
+          out=$(python3 kcr_eval_20_backups/fetch_backup.py kcr_eval_20_backups)
+          echo "$out"
+          echo "result=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push if changed
+        if: steps.fetch.outputs.result != 'NO_CHANGE'
+        run: |
+          git config user.name "Dakshan Backup Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add kcr_eval_20_backups/live_state.json kcr_eval_20_backups/verified_lines.csv kcr_eval_20_backups/SUMMARY.md kcr_eval_20_backups/pages
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-backup KCR-Eval-20 GT: ${{ steps.fetch.outputs.result }}"
+            git push
+          fi
