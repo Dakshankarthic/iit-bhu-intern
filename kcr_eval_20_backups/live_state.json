@@ -2122,9 +2122,9 @@
       "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
       "last_editor_id": "M1",
       "last_editor_name": "Dakshan",
-      "edit_count": 3,
-      "total_seconds": 276.16,
-      "updated_at": "2026-12-31T09:53:25.818Z",
+      "edit_count": 4,
+      "total_seconds": 288.1,
+      "updated_at": "2026-12-31T10:08:07.514Z",
       "history": [
         {
           "bbox": [
@@ -2168,6 +2168,21 @@
           "seconds": 23.28,
           "editor_id": "M1",
           "timestamp": "2026-12-31T09:53:25.818Z",
+          "editor_name": "Dakshan",
+          "transcription": "म्यचहुँफेर॥कौसल्यादिमातुसवमनअनंदअसहोइ॥आऐप्रभुश्रीअ"
+        },
+        {
+          "bbox": [
+            374,
+            291,
+            1537,
+            441
+          ],
+          "notes": "Pre-filled from AI zoomed reading (not yet human-verified — check sub-dot व़ & flagged glyphs, then Verify).",
+          "status": "verified",
+          "seconds": 11.94,
+          "editor_id": "M1",
+          "timestamp": "2026-12-31T10:08:07.514Z",
           "editor_name": "Dakshan",
           "transcription": "म्यचहुँफेर॥कौसल्यादिमातुसवमनअनंदअसहोइ॥आऐप्रभुश्रीअ"
         }
@@ -3455,6 +3470,111 @@
           "timestamp": "2026-12-31T10:01:26.971Z",
           "editor_name": "Medwin",
           "transcription": "नंदमगनमनपुनिपुनिपुलकितगातु॥७॥चौपाइ॥लंकापतिकपीरा"
+        }
+      ]
+    },
+    "page_904_line_07": {
+      "line_id": "page_904_line_07",
+      "page": "page_904",
+      "transcription": "नलनीला॥जामवंतᵓप्रुंगदसुभसीला॥हनुमदादिसववानरवीरा॥वरें",
+      "status": "verified",
+      "bbox": [
+        405,
+        755,
+        1554,
+        874
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 1,
+      "total_seconds": 105.25,
+      "updated_at": "2026-12-31T10:11:21.136Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            755,
+            1554,
+            874
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 105.25,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T10:11:21.136Z",
+          "editor_name": "Medwin",
+          "transcription": "नलनीला॥जामवंतᵓप्रुंगदसुभसीला॥हनुमदादिसववानरवीरा॥वरें"
+        }
+      ]
+    },
+    "page_904_line_08": {
+      "line_id": "page_904_line_08",
+      "page": "page_904",
+      "transcription": "मनोहरमनुजसरीरा॥भरतसनेहसीलव्रतनेमा॥सादरसववरनहिᵓप्रु",
+      "status": "verified",
+      "bbox": [
+        405,
+        819,
+        1554,
+        951
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 1,
+      "total_seconds": 182.72,
+      "updated_at": "2026-12-31T10:14:24.186Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            819,
+            1554,
+            951
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 182.72,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T10:14:24.186Z",
+          "editor_name": "Medwin",
+          "transcription": "मनोहरमनुजसरीरा॥भरतसनेहसीलव्रतनेमा॥सादरसववरनहिᵓप्रु"
+        }
+      ]
+    },
+    "page_904_line_09": {
+      "line_id": "page_904_line_09",
+      "page": "page_904",
+      "transcription": "तिप्रेमा॥देषिनगरवासिन्हकैरीती॥सकलसराहहिँप्रभुपदप्रीती॥पु",
+      "status": "verified",
+      "bbox": [
+        405,
+        905,
+        1554,
+        1024
+      ],
+      "notes": "",
+      "last_editor_id": "M3",
+      "last_editor_name": "Medwin",
+      "edit_count": 1,
+      "total_seconds": 119.36,
+      "updated_at": "2026-12-31T10:16:25.290Z",
+      "history": [
+        {
+          "bbox": [
+            405,
+            905,
+            1554,
+            1024
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 119.36,
+          "editor_id": "M3",
+          "timestamp": "2026-12-31T10:16:25.290Z",
+          "editor_name": "Medwin",
+          "transcription": "तिप्रेमा॥देषिनगरवासिन्हकैरीती॥सकलसराहहिँप्रभुपदप्रीती॥पु"
         }
       ]
     }
