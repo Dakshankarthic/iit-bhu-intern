@@ -17,7 +17,7 @@ def load_backup_token():
     tok = os.environ.get("KCR_BACKUP_TOKEN", "").strip()
     if tok:
         return tok
-    local_file = Path("local_data/vercel_gt_app/.backup_token.txt")
+    local_file = Path(__file__).resolve().parent.parent / "local_data" / "vercel_gt_app" / ".backup_token.txt"
     if local_file.exists():
         return local_file.read_text(encoding="utf-8").strip()
     return ""
