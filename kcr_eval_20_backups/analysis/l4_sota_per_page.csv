@@ -1,0 +1,101 @@
+model,page,split,category,chars,dip_acc,scribe_post_acc,allo_acc
+gemma3_4b_sanskrit,page_004,T1,Mixed (Image + Text),414,11.84,11.84,12.56
+gemma3_4b_sanskrit,page_016,T2,Standard / Clean,1014,7.1,7.1,7.3
+gemma3_4b_sanskrit,page_020,T2,Golden / Color-Ruled,994,5.33,5.33,5.53
+gemma3_4b_sanskrit,page_1045,T2,Sparse / Closing Text,77,-111.69,-111.69,-110.39
+gemma3_4b_sanskrit,page_320,T1,Mixed (Image + Text),357,11.76,11.76,12.32
+gemma3_4b_sanskrit,page_342,T2,Stained / Uneven Lighting,967,6.0,6.0,6.1
+gemma3_4b_sanskrit,page_502,T2,Faded / Blur / Degraded,974,34.91,35.83,36.14
+gemma3_4b_sanskrit,page_602,T1,Mixed (Image + Text),369,14.09,14.09,14.09
+gemma3_4b_sanskrit,page_636,T2,Tightly Spaced / Dense,948,-94.41,-94.3,-94.2
+gemma3_4b_sanskrit,page_680,T2,Wide Margins / Stamps,1170,-18.12,-18.12,-18.12
+gemma3_4b_sanskrit,page_695,T1,Mixed (Image + Text),389,12.34,12.34,12.34
+gemma3_4b_sanskrit,page_732,T2,Golden / Color-Ruled,923,6.18,6.18,6.39
+gemma3_4b_sanskrit,page_858,T1,Golden / Color-Ruled,910,6.15,6.15,6.37
+gemma3_4b_sanskrit,page_862,T1,Stained / Uneven Lighting,1007,5.76,5.76,6.06
+gemma3_4b_sanskrit,page_880,T1,Golden / Color-Ruled,1007,-52.83,-52.83,-52.14
+gemma3_4b_sanskrit,page_894,T1,Mixed (Image + Text),478,19.04,19.67,20.29
+gemma3_4b_sanskrit,page_896,T1,Standard / Clean,1028,-20.33,-19.94,-17.8
+gemma3_4b_sanskrit,page_898,T1,Wide Margins / Stamps,993,-41.39,-41.09,-41.09
+gemma3_4b_sanskrit,page_904,T1,Tightly Spaced / Dense,1096,24.09,24.36,24.54
+gemma3_4b_sanskrit,page_916,T1,Tightly Spaced / Dense,875,8.57,8.69,8.69
+indic_ocr_cropped,page_004,T1,Mixed (Image + Text),414,-737.2,-736.96,-736.96
+indic_ocr_cropped,page_016,T2,Standard / Clean,1014,87.77,89.05,89.05
+indic_ocr_cropped,page_020,T2,Golden / Color-Ruled,994,84.81,85.51,85.92
+indic_ocr_cropped,page_1045,T2,Sparse / Closing Text,77,-2733.77,-2733.77,-2732.47
+indic_ocr_cropped,page_320,T1,Mixed (Image + Text),357,91.6,91.88,92.44
+indic_ocr_cropped,page_342,T2,Stained / Uneven Lighting,967,84.69,85.21,85.42
+indic_ocr_cropped,page_502,T2,Faded / Blur / Degraded,974,88.81,89.01,89.22
+indic_ocr_cropped,page_602,T1,Mixed (Image + Text),369,76.42,76.69,76.69
+indic_ocr_cropped,page_636,T2,Tightly Spaced / Dense,948,81.22,81.43,81.65
+indic_ocr_cropped,page_680,T2,Wide Margins / Stamps,1170,82.65,82.91,82.99
+indic_ocr_cropped,page_695,T1,Mixed (Image + Text),389,90.75,90.23,90.75
+indic_ocr_cropped,page_732,T2,Golden / Color-Ruled,923,80.39,80.5,80.72
+indic_ocr_cropped,page_858,T1,Golden / Color-Ruled,910,86.59,87.36,87.36
+indic_ocr_cropped,page_862,T1,Stained / Uneven Lighting,1007,70.71,71.4,72.1
+indic_ocr_cropped,page_880,T1,Golden / Color-Ruled,1007,85.2,85.4,85.6
+indic_ocr_cropped,page_894,T1,Mixed (Image + Text),478,79.29,79.71,80.33
+indic_ocr_cropped,page_896,T1,Standard / Clean,1028,77.24,78.11,78.5
+indic_ocr_cropped,page_898,T1,Wide Margins / Stamps,993,84.99,86.0,86.0
+indic_ocr_cropped,page_904,T1,Tightly Spaced / Dense,1096,85.13,85.31,85.58
+indic_ocr_cropped,page_916,T1,Tightly Spaced / Dense,875,90.17,90.86,90.97
+mitra_sanskrit,page_004,T1,Mixed (Image + Text),414,73.19,74.88,74.88
+mitra_sanskrit,page_016,T2,Standard / Clean,1014,65.68,65.78,65.78
+mitra_sanskrit,page_020,T2,Golden / Color-Ruled,994,0.0,0.0,0.0
+mitra_sanskrit,page_1045,T2,Sparse / Closing Text,77,-80.52,-80.52,-80.52
+mitra_sanskrit,page_320,T1,Mixed (Image + Text),357,78.71,78.43,78.99
+mitra_sanskrit,page_342,T2,Stained / Uneven Lighting,967,0.0,0.0,0.0
+mitra_sanskrit,page_502,T2,Faded / Blur / Degraded,974,0.0,0.0,0.0
+mitra_sanskrit,page_602,T1,Mixed (Image + Text),369,0.0,0.0,0.0
+mitra_sanskrit,page_636,T2,Tightly Spaced / Dense,948,0.0,0.0,0.0
+mitra_sanskrit,page_680,T2,Wide Margins / Stamps,1170,51.37,51.45,51.45
+mitra_sanskrit,page_695,T1,Mixed (Image + Text),389,0.0,0.0,0.0
+mitra_sanskrit,page_732,T2,Golden / Color-Ruled,923,0.0,0.0,0.0
+mitra_sanskrit,page_858,T1,Golden / Color-Ruled,910,0.0,0.0,0.0
+mitra_sanskrit,page_862,T1,Stained / Uneven Lighting,1007,0.0,0.0,0.0
+mitra_sanskrit,page_880,T1,Golden / Color-Ruled,1007,58.09,57.99,58.29
+mitra_sanskrit,page_894,T1,Mixed (Image + Text),478,0.0,0.0,0.0
+mitra_sanskrit,page_896,T1,Standard / Clean,1028,0.0,0.0,0.0
+mitra_sanskrit,page_898,T1,Wide Margins / Stamps,993,0.0,0.0,0.0
+mitra_sanskrit,page_904,T1,Tightly Spaced / Dense,1096,0.0,0.0,0.0
+mitra_sanskrit,page_916,T1,Tightly Spaced / Dense,875,0.0,0.0,0.0
+qwen25vl_sanskrit,page_004,T1,Mixed (Image + Text),414,14.01,14.25,14.25
+qwen25vl_sanskrit,page_016,T2,Standard / Clean,1014,47.53,48.22,48.42
+qwen25vl_sanskrit,page_020,T2,Golden / Color-Ruled,994,5.73,5.84,6.14
+qwen25vl_sanskrit,page_1045,T2,Sparse / Closing Text,77,2.6,2.6,3.9
+qwen25vl_sanskrit,page_320,T1,Mixed (Image + Text),357,17.09,17.65,17.65
+qwen25vl_sanskrit,page_342,T2,Stained / Uneven Lighting,967,13.65,13.65,13.86
+qwen25vl_sanskrit,page_502,T2,Faded / Blur / Degraded,974,21.66,22.07,22.28
+qwen25vl_sanskrit,page_602,T1,Mixed (Image + Text),369,17.34,17.34,17.34
+qwen25vl_sanskrit,page_636,T2,Tightly Spaced / Dense,948,11.29,11.39,11.39
+qwen25vl_sanskrit,page_680,T2,Wide Margins / Stamps,1170,8.21,8.21,8.29
+qwen25vl_sanskrit,page_695,T1,Mixed (Image + Text),389,27.51,27.51,27.51
+qwen25vl_sanskrit,page_732,T2,Golden / Color-Ruled,923,12.57,12.68,12.89
+qwen25vl_sanskrit,page_858,T1,Golden / Color-Ruled,910,7.91,8.13,8.46
+qwen25vl_sanskrit,page_862,T1,Stained / Uneven Lighting,1007,15.19,15.49,15.69
+qwen25vl_sanskrit,page_880,T1,Golden / Color-Ruled,1007,15.29,15.39,15.49
+qwen25vl_sanskrit,page_894,T1,Mixed (Image + Text),478,18.41,18.41,18.62
+qwen25vl_sanskrit,page_896,T1,Standard / Clean,1028,8.85,8.95,8.95
+qwen25vl_sanskrit,page_898,T1,Wide Margins / Stamps,993,6.95,7.05,7.35
+qwen25vl_sanskrit,page_904,T1,Tightly Spaced / Dense,1096,7.48,7.57,7.76
+qwen25vl_sanskrit,page_916,T1,Tightly Spaced / Dense,875,8.34,8.34,8.46
+tesseract5_hinsan,page_004,T1,Mixed (Image + Text),414,-8.94,-8.94,-7.97
+tesseract5_hinsan,page_016,T2,Standard / Clean,1014,29.09,29.49,29.49
+tesseract5_hinsan,page_020,T2,Golden / Color-Ruled,994,30.58,30.68,30.68
+tesseract5_hinsan,page_1045,T2,Sparse / Closing Text,77,-96.1,-96.1,-96.1
+tesseract5_hinsan,page_320,T1,Mixed (Image + Text),357,15.69,15.97,16.53
+tesseract5_hinsan,page_342,T2,Stained / Uneven Lighting,967,14.06,14.27,14.27
+tesseract5_hinsan,page_502,T2,Faded / Blur / Degraded,974,37.78,38.4,38.4
+tesseract5_hinsan,page_602,T1,Mixed (Image + Text),369,19.24,19.24,20.05
+tesseract5_hinsan,page_636,T2,Tightly Spaced / Dense,948,39.03,39.45,39.45
+tesseract5_hinsan,page_680,T2,Wide Margins / Stamps,1170,17.69,17.86,17.86
+tesseract5_hinsan,page_695,T1,Mixed (Image + Text),389,4.37,3.86,4.63
+tesseract5_hinsan,page_732,T2,Golden / Color-Ruled,923,34.56,34.78,34.78
+tesseract5_hinsan,page_858,T1,Golden / Color-Ruled,910,42.31,43.19,43.19
+tesseract5_hinsan,page_862,T1,Stained / Uneven Lighting,1007,24.13,24.33,24.53
+tesseract5_hinsan,page_880,T1,Golden / Color-Ruled,1007,23.14,23.24,23.34
+tesseract5_hinsan,page_894,T1,Mixed (Image + Text),478,12.97,12.97,12.97
+tesseract5_hinsan,page_896,T1,Standard / Clean,1028,32.3,32.49,32.59
+tesseract5_hinsan,page_898,T1,Wide Margins / Stamps,993,35.25,35.25,35.25
+tesseract5_hinsan,page_904,T1,Tightly Spaced / Dense,1096,21.9,22.08,22.08
+tesseract5_hinsan,page_916,T1,Tightly Spaced / Dense,875,42.29,42.4,42.4

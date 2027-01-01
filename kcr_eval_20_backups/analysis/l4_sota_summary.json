@@ -1,0 +1,57 @@
+[
+  {
+    "model": "gemma3_4b_sanskrit",
+    "pages": 20,
+    "chars": 15990,
+    "dip_acc": -6.44,
+    "dip_cer": 106.44,
+    "scribe_post_acc": -6.29,
+    "allo_acc": -5.94,
+    "t1_unseen_dip": -4.67,
+    "t2_corpus_dip": -8.67
+  },
+  {
+    "model": "indic_ocr_cropped",
+    "pages": 20,
+    "chars": 15990,
+    "dip_acc": 48.77,
+    "dip_cer": 51.23,
+    "scribe_post_acc": 49.26,
+    "allo_acc": 49.5,
+    "t1_unseen_dip": 44.91,
+    "t2_corpus_dip": 53.64
+  },
+  {
+    "model": "mitra_sanskrit",
+    "pages": 20,
+    "chars": 15990,
+    "dip_acc": 14.85,
+    "dip_cer": 85.15,
+    "scribe_post_acc": 14.89,
+    "allo_acc": 14.92,
+    "t1_unseen_dip": 13.1,
+    "t2_corpus_dip": 17.05
+  },
+  {
+    "model": "qwen25vl_sanskrit",
+    "pages": 20,
+    "chars": 15990,
+    "dip_acc": 14.23,
+    "dip_cer": 85.77,
+    "scribe_post_acc": 14.39,
+    "allo_acc": 14.55,
+    "t1_unseen_dip": 12.01,
+    "t2_corpus_dip": 17.02
+  },
+  {
+    "model": "tesseract5_hinsan",
+    "pages": 20,
+    "chars": 15990,
+    "dip_acc": 26.56,
+    "dip_cer": 73.44,
+    "scribe_post_acc": 26.79,
+    "allo_acc": 26.89,
+    "t1_unseen_dip": 26.02,
+    "t2_corpus_dip": 27.24
+  }
+]
