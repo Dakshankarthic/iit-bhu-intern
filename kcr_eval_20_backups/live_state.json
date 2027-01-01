@@ -253,6 +253,741 @@
         }
       ]
     },
+    "page_016_line_01": {
+      "line_id": "page_016_line_01",
+      "page": "page_016",
+      "transcription": "छंदप्रवंधअनेकविधाना॥भावभेदरसभेदअपारा॥कवितदोषगुनवि",
+      "status": "verified",
+      "bbox": [
+        380,
+        315,
+        1561,
+        443
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 34.48,
+      "updated_at": "2026-12-31T19:39:51.690Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            315,
+            1561,
+            443
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 34.48,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:39:51.690Z",
+          "editor_name": "Vishagan",
+          "transcription": "छंदप्रवंधअनेकविधाना॥भावभेदरसभेदअपारा॥कवितदोषगुनवि"
+        }
+      ]
+    },
+    "page_016_line_02": {
+      "line_id": "page_016_line_02",
+      "page": "page_016",
+      "transcription": "विधिप्रकारा॥कवितविवेकएकनहिमोरे॥सत्यकहोलिषिकागदकोरे॥",
+      "status": "verified",
+      "bbox": [
+        380,
+        397,
+        1561,
+        513
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.67,
+      "updated_at": "2026-12-31T19:40:04.674Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            397,
+            1561,
+            513
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.67,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:40:04.674Z",
+          "editor_name": "Vishagan",
+          "transcription": "विधिप्रकारा॥कवितविवेकएकनहिमोरे॥सत्यकहोलिषिकागदकोरे॥"
+        }
+      ]
+    },
+    "page_016_line_03": {
+      "line_id": "page_016_line_03",
+      "page": "page_016",
+      "transcription": "।दोहा॥भनितिमोरिसवगुनरहितविश्वविदितगुनएक॥सोविचारिसु",
+      "status": "verified",
+      "bbox": [
+        380,
+        471,
+        1561,
+        599
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.8,
+      "updated_at": "2026-12-31T19:40:17.329Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            471,
+            1561,
+            599
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.8,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:40:17.329Z",
+          "editor_name": "Vishagan",
+          "transcription": "।दोहा॥भनितिमोरिसवगुनरहितविश्वविदितगुनएक॥सोविचारिसु"
+        }
+      ]
+    },
+    "page_016_line_04": {
+      "line_id": "page_016_line_04",
+      "page": "page_016",
+      "transcription": "निहहिसुमतिजिन्हकेविमलविवेक॥९॥एहिमहरघुपतिनामउदारा",
+      "status": "verified",
+      "bbox": [
+        380,
+        553,
+        1561,
+        663
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.28,
+      "updated_at": "2026-12-31T19:40:29.913Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            553,
+            1561,
+            663
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.28,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:40:29.913Z",
+          "editor_name": "Vishagan",
+          "transcription": "निहहिसुमतिजिन्हकेविमलविवेक॥९॥एहिमहरघुपतिनामउदारा"
+        }
+      ]
+    },
+    "page_016_line_05": {
+      "line_id": "page_016_line_05",
+      "page": "page_016",
+      "transcription": "अतिपावनपुरानश्रुतिसारा॥मंगलभवनअमंगलहारी॥उमासहितजे",
+      "status": "verified",
+      "bbox": [
+        380,
+        623,
+        1561,
+        733
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.82,
+      "updated_at": "2026-12-31T19:40:42.035Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            623,
+            1561,
+            733
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.82,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:40:42.035Z",
+          "editor_name": "Vishagan",
+          "transcription": "अतिपावनपुरानश्रुतिसारा॥मंगलभवनअमंगलहारी॥उमासहितजे"
+        }
+      ]
+    },
+    "page_016_line_06": {
+      "line_id": "page_016_line_06",
+      "page": "page_016",
+      "transcription": "हिजपतपुरारी॥भनितिविचित्रसुकविकृतजोउ॥रामनामविनुसोहन",
+      "status": "verified",
+      "bbox": [
+        380,
+        687,
+        1561,
+        806
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.83,
+      "updated_at": "2026-12-31T19:40:54.171Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            687,
+            1561,
+            806
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.83,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:40:54.171Z",
+          "editor_name": "Vishagan",
+          "transcription": "हिजपतपुरारी॥भनितिविचित्रसुकविकृतजोउ॥रामनामविनुसोहन"
+        }
+      ]
+    },
+    "page_016_line_07": {
+      "line_id": "page_016_line_07",
+      "page": "page_016",
+      "transcription": "सोउ॥विधुवदनीसवभाँतिसवारी॥सोहनवसनविनावरनारी॥सवगु",
+      "status": "verified",
+      "bbox": [
+        380,
+        757,
+        1561,
+        876
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:41:06.295Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            757,
+            1561,
+            876
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:41:06.295Z",
+          "editor_name": "Vishagan",
+          "transcription": "सोउ॥विधुवदनीसवभाँतिसवारी॥सोहनवसनविनावरनारी॥सवगु"
+        }
+      ]
+    },
+    "page_016_line_08": {
+      "line_id": "page_016_line_08",
+      "page": "page_016",
+      "transcription": "नरहितकुकविकृतवानी॥रामनामजसअंकितजानी॥सादरकहहिसु",
+      "status": "verified",
+      "bbox": [
+        380,
+        834,
+        1561,
+        956
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:41:18.433Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            834,
+            1561,
+            956
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:41:18.433Z",
+          "editor_name": "Vishagan",
+          "transcription": "नरहितकुकविकृतवानी॥रामनामजसअंकितजानी॥सादरकहहिसु"
+        }
+      ]
+    },
+    "page_016_line_09": {
+      "line_id": "page_016_line_09",
+      "page": "page_016",
+      "transcription": "नहिवुधताही॥मधुकरसरिससंतगुनग्राही॥जदपिकवितरसएकौना",
+      "status": "verified",
+      "bbox": [
+        380,
+        920,
+        1561,
+        1028
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.82,
+      "updated_at": "2026-12-31T19:41:30.550Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            920,
+            1561,
+            1028
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.82,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:41:30.550Z",
+          "editor_name": "Vishagan",
+          "transcription": "नहिवुधताही॥मधुकरसरिससंतगुनग्राही॥जदपिकवितरसएकौना"
+        }
+      ]
+    },
+    "page_016_line_10": {
+      "line_id": "page_016_line_10",
+      "page": "page_016",
+      "transcription": "ही॥रामप्रतापप्रगटएहिमाही॥सोइभरोसमोरेमनआवा॥केहिनसुसंग",
+      "status": "verified",
+      "bbox": [
+        380,
+        991,
+        1561,
+        1101
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.83,
+      "updated_at": "2026-12-31T19:41:42.675Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            991,
+            1561,
+            1101
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.83,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:41:42.675Z",
+          "editor_name": "Vishagan",
+          "transcription": "ही॥रामप्रतापप्रगटएहिमाही॥सोइभरोसमोरेमनआवा॥केहिनसुसंग"
+        }
+      ]
+    },
+    "page_016_line_11": {
+      "line_id": "page_016_line_11",
+      "page": "page_016",
+      "transcription": "वडपनपावा॥धुमौतजैसहजकरुआइ॥अगरप्रसंगसुगंधवसाइ॥भ",
+      "status": "verified",
+      "bbox": [
+        380,
+        1057,
+        1561,
+        1169
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:41:54.814Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1057,
+            1561,
+            1169
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:41:54.814Z",
+          "editor_name": "Vishagan",
+          "transcription": "वडपनपावा॥धुमौतजैसहजकरुआइ॥अगरप्रसंगसुगंधवसाइ॥भ"
+        }
+      ]
+    },
+    "page_016_line_12": {
+      "line_id": "page_016_line_12",
+      "page": "page_016",
+      "transcription": "नितिभदेसवस्तुभलिवरनी॥रामकथाजगमंगलकरनी॥छंद॥मंगलक",
+      "status": "verified",
+      "bbox": [
+        380,
+        1125,
+        1561,
+        1248
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.82,
+      "updated_at": "2026-12-31T19:42:06.940Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1125,
+            1561,
+            1248
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.82,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:42:06.940Z",
+          "editor_name": "Vishagan",
+          "transcription": "नितिभदेसवस्तुभलिवरनी॥रामकथाजगमंगलकरनी॥छंद॥मंगलक"
+        }
+      ]
+    },
+    "page_016_line_13": {
+      "line_id": "page_016_line_13",
+      "page": "page_016",
+      "transcription": "रनिकलिमलहरनितुलसीकथारघुनाथकी॥गतिकूरकवितासरित",
+      "status": "verified",
+      "bbox": [
+        380,
+        1204,
+        1561,
+        1323
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:42:19.090Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1204,
+            1561,
+            1323
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:42:19.090Z",
+          "editor_name": "Vishagan",
+          "transcription": "रनिकलिमलहरनितुलसीकथारघुनाथकी॥गतिकूरकवितासरित"
+        }
+      ]
+    },
+    "page_016_line_14": {
+      "line_id": "page_016_line_14",
+      "page": "page_016",
+      "transcription": "कीज्योसरितपावनपाथकी॥प्रभुसुजससंगतिभनितिभलिहोइहिसु",
+      "status": "verified",
+      "bbox": [
+        380,
+        1274,
+        1561,
+        1398
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:42:31.227Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1274,
+            1561,
+            1398
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:42:31.227Z",
+          "editor_name": "Vishagan",
+          "transcription": "कीज्योसरितपावनपाथकी॥प्रभुसुजससंगतिभनितिभलिहोइहिसु"
+        }
+      ]
+    },
+    "page_016_line_15": {
+      "line_id": "page_016_line_15",
+      "page": "page_016",
+      "transcription": "जनमनभावनी॥भवअंगभूतिमसानकीसुमिरतसुहावनिपावनी॥दोहा॥प्रि",
+      "status": "verified",
+      "bbox": [
+        380,
+        1351,
+        1561,
+        1462
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:42:43.354Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1351,
+            1561,
+            1462
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:42:43.354Z",
+          "editor_name": "Vishagan",
+          "transcription": "जनमनभावनी॥भवअंगभूतिमसानकीसुमिरतसुहावनिपावनी॥दोहा॥प्रि"
+        }
+      ]
+    },
+    "page_016_line_16": {
+      "line_id": "page_016_line_16",
+      "page": "page_016",
+      "transcription": "यलागिहिअतिसवहिममभनितिरामजससंग॥दारुविचारुकिकरइकोइवं",
+      "status": "verified",
+      "bbox": [
+        380,
+        1439,
+        1561,
+        1536
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.82,
+      "updated_at": "2026-12-31T19:42:55.679Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1439,
+            1561,
+            1536
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.82,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:42:55.679Z",
+          "editor_name": "Vishagan",
+          "transcription": "यलागिहिअतिसवहिममभनितिरामजससंग॥दारुविचारुकिकरइकोइवं"
+        }
+      ]
+    },
+    "page_016_line_17": {
+      "line_id": "page_016_line_17",
+      "page": "page_016",
+      "transcription": "दियमलयप्रसंग॥स्यामसुरभिपयविसदअतिगुनदकरहिसवपान॥",
+      "status": "verified",
+      "bbox": [
+        380,
+        1501,
+        1561,
+        1602
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.64,
+      "updated_at": "2026-12-31T19:43:07.623Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1501,
+            1561,
+            1602
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.64,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:43:07.623Z",
+          "editor_name": "Vishagan",
+          "transcription": "दियमलयप्रसंग॥स्यामसुरभिपयविसदअतिगुनदकरहिसवपान॥"
+        }
+      ]
+    },
+    "page_016_line_18": {
+      "line_id": "page_016_line_18",
+      "page": "page_016",
+      "transcription": "गिराग्राम्यसियरामजसगावहिसुनहिसुजान॥१०॥मनिमानिकमुकुता",
+      "status": "verified",
+      "bbox": [
+        380,
+        1563,
+        1561,
+        1666
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.82,
+      "updated_at": "2026-12-31T19:43:19.775Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1563,
+            1561,
+            1666
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.82,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:43:19.775Z",
+          "editor_name": "Vishagan",
+          "transcription": "गिराग्राम्यसियरामजसगावहिसुनहिसुजान॥१०॥मनिमानिकमुकुता"
+        }
+      ]
+    },
+    "page_016_line_19": {
+      "line_id": "page_016_line_19",
+      "page": "page_016",
+      "transcription": "छविजैसी॥अहिगिरिगजसिरसोहनतैसी॥नृपकिरीटतरुनीतनपाइ॥",
+      "status": "verified",
+      "bbox": [
+        380,
+        1635,
+        1561,
+        1741
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.79,
+      "updated_at": "2026-12-31T19:43:31.912Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1635,
+            1561,
+            1741
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.79,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:43:31.912Z",
+          "editor_name": "Vishagan",
+          "transcription": "छविजैसी॥अहिगिरिगजसिरसोहनतैसी॥नृपकिरीटतरुनीतनपाइ॥"
+        }
+      ]
+    },
+    "page_016_line_20": {
+      "line_id": "page_016_line_20",
+      "page": "page_016",
+      "transcription": "लहहिसकलसोभाअधिकाइ॥तैसेहिसुकविकवितवुधकहही॥उपज",
+      "status": "verified",
+      "bbox": [
+        380,
+        1703,
+        1561,
+        1816
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.79,
+      "updated_at": "2026-12-31T19:43:44.016Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1703,
+            1561,
+            1816
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.79,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:43:44.016Z",
+          "editor_name": "Vishagan",
+          "transcription": "लहहिसकलसोभाअधिकाइ॥तैसेहिसुकविकवितवुधकहही॥उपज"
+        }
+      ]
+    },
+    "page_016_line_21": {
+      "line_id": "page_016_line_21",
+      "page": "page_016",
+      "transcription": "हिअनतछविलहही॥भक्तिहेतुविधिभवनविहाइ॥सुमिरतसारदआ",
+      "status": "verified",
+      "bbox": [
+        380,
+        1776,
+        1561,
+        1899
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.84,
+      "updated_at": "2026-12-31T19:43:56.138Z",
+      "history": [
+        {
+          "bbox": [
+            380,
+            1776,
+            1561,
+            1899
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:43:56.138Z",
+          "editor_name": "Vishagan",
+          "transcription": "हिअनतछविलहही॥भक्तिहेतुविधिभवनविहाइ॥सुमिरतसारदआ"
+        }
+      ]
+    },
     "page_020_line_01": {
       "line_id": "page_020_line_01",
       "page": "page_020",
@@ -991,7 +1726,7 @@
     "page_1045_line_01": {
       "line_id": "page_1045_line_01",
       "page": "page_1045",
-      "transcription": "त्रीजानकीवतज्ोविजयते",
+      "transcription": "श्रीजानकीवल्लभोविजय़ते",
       "status": "verified",
       "bbox": [
         499,
@@ -1002,9 +1737,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 27.98,
-      "updated_at": "2026-12-31T17:20:29.411Z",
+      "edit_count": 2,
+      "total_seconds": 64.34,
+      "updated_at": "2026-12-31T19:25:08.053Z",
       "history": [
         {
           "bbox": [
@@ -1020,26 +1755,76 @@
           "timestamp": "2026-12-31T17:20:29.411Z",
           "editor_name": "Vishagan",
           "transcription": "त्रीजानकीवतज्ोविजयते"
+        },
+        {
+          "bbox": [
+            499,
+            73,
+            1229,
+            216
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 36.36,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:25:08.053Z",
+          "editor_name": "Vishagan",
+          "transcription": "श्रीजानकीवल्लभोविजय़ते"
+        }
+      ]
+    },
+    "page_1045_line_02": {
+      "line_id": "page_1045_line_02",
+      "page": "page_1045",
+      "transcription": "द्विरशरनाभिसंधत्तेद्विस्थापय़तिनाश्रितान्।द्विर्ददातिन",
+      "status": "uncertain",
+      "bbox": [
+        67,
+        166,
+        1614,
+        320
+      ],
+      "notes": "Damage across द्विरशर and श्रितान्. Check the opening cluster and final halant.",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 27.52,
+      "updated_at": "2026-12-31T19:25:35.860Z",
+      "history": [
+        {
+          "bbox": [
+            67,
+            166,
+            1614,
+            320
+          ],
+          "notes": "Damage across द्विरशर and श्रितान्. Check the opening cluster and final halant.",
+          "status": "uncertain",
+          "seconds": 27.52,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:25:35.860Z",
+          "editor_name": "Vishagan",
+          "transcription": "द्विरशरनाभिसंधत्तेद्विस्थापय़तिनाश्रितान्।द्विर्ददातिन"
         }
       ]
     },
     "page_1045_line_03": {
       "line_id": "page_1045_line_03",
       "page": "page_1045",
-      "transcription": "ताषते॥॥ततसीजान्योदशथदिप",
-      "status": "verified",
+      "transcription": "भाषते॥१॥तुलसीजान्योदशरथहिँध",
+      "status": "uncertain",
       "bbox": [
-        620,
+        608,
         273,
         1608,
         403
       ],
-      "notes": "",
+      "notes": "Right part of the same row as L4. Abrasion at दशरथ and the nasal sign above हि.",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 2,
-      "total_seconds": 44.54,
-      "updated_at": "2026-12-31T17:37:07.677Z",
+      "edit_count": 3,
+      "total_seconds": 56.14,
+      "updated_at": "2026-12-31T19:25:47.749Z",
       "history": [
         {
           "bbox": [
@@ -1070,26 +1855,146 @@
           "timestamp": "2026-12-31T17:37:07.677Z",
           "editor_name": "Vishagan",
           "transcription": "ताषते॥॥ततसीजान्योदशथदिप"
+        },
+        {
+          "bbox": [
+            608,
+            273,
+            1608,
+            403
+          ],
+          "notes": "Right part of the same row as L4. Abrasion at दशरथ and the nasal sign above हि.",
+          "status": "uncertain",
+          "seconds": 11.6,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:25:47.749Z",
+          "editor_name": "Vishagan",
+          "transcription": "भाषते॥१॥तुलसीजान्योदशरथहिँध"
+        }
+      ]
+    },
+    "page_1045_line_04": {
+      "line_id": "page_1045_line_04",
+      "page": "page_1045",
+      "transcription": "रमुनसत्यसमाना।मुतजे।तेहिलागिविनुरामपरिहरेप्रान॥१।",
+      "status": "uncertain",
+      "bbox": [
+        91,
+        366,
+        1623,
+        485
+      ],
+      "notes": "Tear after समाना obscures the opening of मुतजे. Check the stroke after जे and the final numeral and bars.",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 125.62,
+      "updated_at": "2026-12-31T19:23:02.748Z",
+      "history": [
+        {
+          "bbox": [
+            91,
+            366,
+            1623,
+            485
+          ],
+          "notes": "Tear after समाना obscures the opening of मुतजे. Check the stroke after जे and the final numeral and bars.",
+          "status": "uncertain",
+          "seconds": 125.62,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:23:02.748Z",
+          "editor_name": "Vishagan",
+          "transcription": "रमुनसत्यसमाना।मुतजे।तेहिलागिविनुरामपरिहरेप्रान॥१।"
+        }
+      ]
+    },
+    "page_1045_line_05": {
+      "line_id": "page_1045_line_05",
+      "page": "page_1045",
+      "transcription": "धर्म्मोजय़तिनाधर्म्मस्सत्यंजयतिनानृतं॥क्षमाजय़तिनक्रोधो",
+      "status": "verified",
+      "bbox": [
+        113,
+        445,
+        1612,
+        597
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 63.74,
+      "updated_at": "2026-12-31T19:24:06.784Z",
+      "history": [
+        {
+          "bbox": [
+            113,
+            445,
+            1612,
+            597
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 63.74,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:24:06.784Z",
+          "editor_name": "Vishagan",
+          "transcription": "धर्म्मोजय़तिनाधर्म्मस्सत्यंजयतिनानृतं॥क्षमाजय़तिनक्रोधो"
+        }
+      ]
+    },
+    "page_1045_line_06": {
+      "line_id": "page_1045_line_06",
+      "page": "page_1045",
+      "transcription": "विष्णुर्जय़तिनासुराः॥१॥",
+      "status": "uncertain",
+      "bbox": [
+        107,
+        542,
+        740,
+        700
+      ],
+      "notes": "Torn left margin affects विष्णु and the dark patch touches सु.",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 17.74,
+      "updated_at": "2026-12-31T19:24:24.801Z",
+      "history": [
+        {
+          "bbox": [
+            107,
+            542,
+            740,
+            700
+          ],
+          "notes": "Torn left margin affects विष्णु and the dark patch touches सु.",
+          "status": "uncertain",
+          "seconds": 17.74,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:24:24.801Z",
+          "editor_name": "Vishagan",
+          "transcription": "विष्णुर्जय़तिनासुराः॥१॥"
         }
       ]
     },
     "page_1045_line_m1798651314242": {
       "line_id": "page_1045_line_m1798651314242",
       "page": "page_1045",
-      "transcription": "",
-      "status": "verified",
+      "transcription": "थिभ्योरामोद्विर्नैव",
+      "status": "uncertain",
       "bbox": [
-        155,
-        305,
-        634,
+        107,
+        281,
+        610,
         392
       ],
-      "notes": "Manually drawn",
+      "notes": "Manually drawn. Left part before L3. Torn edge at थिभ्यो and damage over द्विर्नैव.",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 4.09,
-      "updated_at": "2026-12-31T17:37:12.091Z",
+      "edit_count": 2,
+      "total_seconds": 32.34,
+      "updated_at": "2026-12-31T19:26:16.297Z",
       "history": [
         {
           "bbox": [
@@ -1105,26 +2010,41 @@
           "timestamp": "2026-12-31T17:37:12.091Z",
           "editor_name": "Vishagan",
           "transcription": ""
+        },
+        {
+          "bbox": [
+            107,
+            281,
+            610,
+            392
+          ],
+          "notes": "Manually drawn. Left part before L3. Torn edge at थिभ्यो and damage over द्विर्नैव.",
+          "status": "uncertain",
+          "seconds": 28.25,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:26:16.297Z",
+          "editor_name": "Vishagan",
+          "transcription": "थिभ्योरामोद्विर्नैव"
         }
       ]
     },
     "page_320_line_01": {
       "line_id": "page_320_line_01",
       "page": "page_320",
-      "transcription": "श्रीगणे१॥यनमःश्रीरामायनमः।वामांकिचविभातिभूधरसू",
+      "transcription": "श्रीगणेशायनमः॥श्रीरामायनमः॥वामांकेचविभातिभूधरसुतादे",
       "status": "verified",
       "bbox": [
         356,
         1373,
-        1490,
+        1586,
         1490
       ],
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 77.55,
-      "updated_at": "2026-12-31T17:40:18.447Z",
+      "edit_count": 2,
+      "total_seconds": 109.89,
+      "updated_at": "2026-12-31T19:26:49.670Z",
       "history": [
         {
           "bbox": [
@@ -1140,6 +2060,281 @@
           "timestamp": "2026-12-31T17:40:18.447Z",
           "editor_name": "Vishagan",
           "transcription": "श्रीगणे१॥यनमःश्रीरामायनमः।वामांकिचविभातिभूधरसू"
+        },
+        {
+          "bbox": [
+            356,
+            1373,
+            1586,
+            1490
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 32.34,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:26:49.670Z",
+          "editor_name": "Vishagan",
+          "transcription": "श्रीगणेशायनमः॥श्रीरामायनमः॥वामांकेचविभातिभूधरसुतादे"
+        }
+      ]
+    },
+    "page_320_line_02": {
+      "line_id": "page_320_line_02",
+      "page": "page_320",
+      "transcription": "",
+      "status": "excluded",
+      "bbox": [
+        356,
+        1439,
+        1490,
+        1508
+      ],
+      "notes": "Overlapping interline strip only. L1 and L3 contain both text rows.",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 10.7,
+      "updated_at": "2026-12-31T19:27:07.943Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1439,
+            1490,
+            1508
+          ],
+          "notes": "Overlapping interline strip only. L1 and L3 contain both text rows.",
+          "status": "excluded",
+          "seconds": 10.7,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:27:07.943Z",
+          "editor_name": "Vishagan",
+          "transcription": ""
+        }
+      ]
+    },
+    "page_320_line_03": {
+      "line_id": "page_320_line_03",
+      "page": "page_320",
+      "transcription": "वापगा॥मस्तकेभालेवालविधुर्गलेचगरलंयस्योरसिव्यालराट्",
+      "status": "verified",
+      "bbox": [
+        356,
+        1464,
+        1586,
+        1580
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 22.27,
+      "updated_at": "2026-12-31T19:27:30.499Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1464,
+            1586,
+            1580
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 22.27,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:27:30.499Z",
+          "editor_name": "Vishagan",
+          "transcription": "वापगा॥मस्तकेभालेवालविधुर्गलेचगरलंयस्योरसिव्यालराट्"
+        }
+      ]
+    },
+    "page_320_line_04": {
+      "line_id": "page_320_line_04",
+      "page": "page_320",
+      "transcription": "॥सोयंभूतिविभूषणाः॥सुरवरःसर्वाधिपःसर्वदासर्वःसर्वगतःशि",
+      "status": "verified",
+      "bbox": [
+        356,
+        1527,
+        1586,
+        1644
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 22.16,
+      "updated_at": "2026-12-31T19:27:52.945Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1527,
+            1586,
+            1644
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 22.16,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:27:52.945Z",
+          "editor_name": "Vishagan",
+          "transcription": "॥सोयंभूतिविभूषणाः॥सुरवरःसर्वाधिपःसर्वदासर्वःसर्वगतःशि"
+        }
+      ]
+    },
+    "page_320_line_05": {
+      "line_id": "page_320_line_05",
+      "page": "page_320",
+      "transcription": "वःशशिनिभःश्रीशंकरःपातुमां॥१॥प्रसन्नतांयांनगताभिषेकत",
+      "status": "verified",
+      "bbox": [
+        356,
+        1598,
+        1586,
+        1723
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 22.45,
+      "updated_at": "2026-12-31T19:28:15.704Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1598,
+            1586,
+            1723
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 22.45,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:28:15.704Z",
+          "editor_name": "Vishagan",
+          "transcription": "वःशशिनिभःश्रीशंकरःपातुमां॥१॥प्रसन्नतांयांनगताभिषेकत"
+        }
+      ]
+    },
+    "page_320_line_06": {
+      "line_id": "page_320_line_06",
+      "page": "page_320",
+      "transcription": "स्तथानमम्लेवनवासदुःखतःमुखांवुजश्रीरघुनंदनस्यमेसदाऽस्त",
+      "status": "verified",
+      "bbox": [
+        356,
+        1701,
+        1586,
+        1808
+      ],
+      "notes": "Check the initial स्त, points after दु and the final स्त at the border. No clear lower vowel is visible at the end.",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 2,
+      "total_seconds": 65.51,
+      "updated_at": "2026-12-31T20:39:00.646Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1701,
+            1586,
+            1808
+          ],
+          "notes": "Check the initial स्त, points after दु and the final स्त at the border. No clear lower vowel is visible at the end.",
+          "status": "uncertain",
+          "seconds": 34.44,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:28:50.444Z",
+          "editor_name": "Vishagan",
+          "transcription": "स्तथानमम्लेवनवासदुःखतःमुखांवुजश्रीरघुनंदनस्यमेसदाऽस्त"
+        },
+        {
+          "bbox": [
+            356,
+            1701,
+            1586,
+            1808
+          ],
+          "notes": "Check the initial स्त, points after दु and the final स्त at the border. No clear lower vowel is visible at the end.",
+          "status": "verified",
+          "seconds": 31.07,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T20:39:00.646Z",
+          "editor_name": "Vishagan",
+          "transcription": "स्तथानमम्लेवनवासदुःखतःमुखांवुजश्रीरघुनंदनस्यमेसदाऽस्त"
+        }
+      ]
+    },
+    "page_320_line_07": {
+      "line_id": "page_320_line_07",
+      "page": "page_320",
+      "transcription": "सामंजुलमंगलप्रदा॥२॥नीलांवुजस्यामलकोमलांगंसीतासमारो",
+      "status": "verified",
+      "bbox": [
+        356,
+        1765,
+        1586,
+        1888
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 15.02,
+      "updated_at": "2026-12-31T19:29:12.499Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1765,
+            1586,
+            1888
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 15.02,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:29:12.499Z",
+          "editor_name": "Vishagan",
+          "transcription": "सामंजुलमंगलप्रदा॥२॥नीलांवुजस्यामलकोमलांगंसीतासमारो"
+        }
+      ]
+    },
+    "page_320_line_08": {
+      "line_id": "page_320_line_08",
+      "page": "page_320",
+      "transcription": "पितवामभागंपाणौमहासायकचारुचापंनमामिरामंरघुवंसनाथं॥",
+      "status": "verified",
+      "bbox": [
+        356,
+        1844,
+        1586,
+        1974
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 24.88,
+      "updated_at": "2026-12-31T19:29:37.658Z",
+      "history": [
+        {
+          "bbox": [
+            356,
+            1844,
+            1586,
+            1974
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 24.88,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:29:37.658Z",
+          "editor_name": "Vishagan",
+          "transcription": "पितवामभागंपाणौमहासायकचारुचापंनमामिरामंरघुवंसनाथं॥"
         }
       ]
     },
@@ -6843,6 +8038,741 @@
         }
       ]
     },
+    "page_880_line_01": {
+      "line_id": "page_880_line_01",
+      "page": "page_880",
+      "transcription": "धरनीभार॥महिमाउदारअपार॥जयरावनारिकृपाल॥कियेजातुधा",
+      "status": "verified",
+      "bbox": [
+        321,
+        240,
+        1541,
+        346
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 59.02,
+      "updated_at": "2026-12-31T19:35:01.868Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            240,
+            1541,
+            346
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 59.02,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:35:01.868Z",
+          "editor_name": "Vishagan",
+          "transcription": "धरनीभार॥महिमाउदारअपार॥जयरावनारिकृपाल॥कियेजातुधा"
+        }
+      ]
+    },
+    "page_880_line_02": {
+      "line_id": "page_880_line_02",
+      "page": "page_880",
+      "transcription": "नविहाल॥लंकेसअतिवलगर्व॥किएवस्यसुरगंधर्व॥मुनिसिद्धन",
+      "status": "verified",
+      "bbox": [
+        321,
+        340,
+        1541,
+        446
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.7,
+      "updated_at": "2026-12-31T19:35:13.864Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            340,
+            1541,
+            446
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.7,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:35:13.864Z",
+          "editor_name": "Vishagan",
+          "transcription": "नविहाल॥लंकेसअतिवलगर्व॥किएवस्यसुरगंधर्व॥मुनिसिद्धन"
+        }
+      ]
+    },
+    "page_880_line_03": {
+      "line_id": "page_880_line_03",
+      "page": "page_880",
+      "transcription": "रषगनाग॥हठिपंथसवकेलाग॥परद्रोहरतअतिदुष्ट॥पायोसो",
+      "status": "verified",
+      "bbox": [
+        321,
+        416,
+        1541,
+        522
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.69,
+      "updated_at": "2026-12-31T19:35:25.840Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            416,
+            1541,
+            522
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.69,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:35:25.840Z",
+          "editor_name": "Vishagan",
+          "transcription": "रषगनाग॥हठिपंथसवकेलाग॥परद्रोहरतअतिदुष्ट॥पायोसो"
+        }
+      ]
+    },
+    "page_880_line_04": {
+      "line_id": "page_880_line_04",
+      "page": "page_880",
+      "transcription": "फलपापिष्ट॥अवसुनहुदीनदयाल॥राजीवनयनविसाल॥मोहि",
+      "status": "verified",
+      "bbox": [
+        321,
+        491,
+        1541,
+        597
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.72,
+      "updated_at": "2026-12-31T19:35:37.865Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            491,
+            1541,
+            597
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.72,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:35:37.865Z",
+          "editor_name": "Vishagan",
+          "transcription": "फलपापिष्ट॥अवसुनहुदीनदयाल॥राजीवनयनविसाल॥मोहि"
+        }
+      ]
+    },
+    "page_880_line_05": {
+      "line_id": "page_880_line_05",
+      "page": "page_880",
+      "transcription": "रहाअतिअभिमान॥नहिकोउमोहिसमान॥अवदेषिप्रभुपदकंज॥",
+      "status": "verified",
+      "bbox": [
+        321,
+        574,
+        1541,
+        680
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.71,
+      "updated_at": "2026-12-31T19:35:49.900Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            574,
+            1541,
+            680
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.71,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:35:49.900Z",
+          "editor_name": "Vishagan",
+          "transcription": "रहाअतिअभिमान॥नहिकोउमोहिसमान॥अवदेषिप्रभुपदकंज॥"
+        }
+      ]
+    },
+    "page_880_line_06": {
+      "line_id": "page_880_line_06",
+      "page": "page_880",
+      "transcription": "गतमानप्रददुषपुंज॥कोउब्रह्मनिर्गुनध्याव॥अव्यक्तजेहिंश्रुतिगाव",
+      "status": "verified",
+      "bbox": [
+        321,
+        654,
+        1541,
+        760
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 26.14,
+      "updated_at": "2026-12-31T19:36:16.344Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            654,
+            1541,
+            760
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 26.14,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:36:16.344Z",
+          "editor_name": "Vishagan",
+          "transcription": "गतमानप्रददुषपुंज॥कोउब्रह्मनिर्गुनध्याव॥अव्यक्तजेहिंश्रुतिगाव"
+        }
+      ]
+    },
+    "page_880_line_07": {
+      "line_id": "page_880_line_07",
+      "page": "page_880",
+      "transcription": "॥मोहिभावकोसलभूप॥श्रीरामसगुनसरूप॥वैदेहिंअनुजसमेत॥म",
+      "status": "verified",
+      "bbox": [
+        321,
+        742,
+        1541,
+        848
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.1,
+      "updated_at": "2026-12-31T19:36:28.732Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            742,
+            1541,
+            848
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.1,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:36:28.732Z",
+          "editor_name": "Vishagan",
+          "transcription": "॥मोहिभावकोसलभूप॥श्रीरामसगुनसरूप॥वैदेहिंअनुजसमेत॥म"
+        }
+      ]
+    },
+    "page_880_line_08": {
+      "line_id": "page_880_line_08",
+      "page": "page_880",
+      "transcription": "महृदयकरहुनिकेत॥मोहिजानिएनिजदास॥दैभक्तिरमानिवास॥छं",
+      "status": "verified",
+      "bbox": [
+        321,
+        814,
+        1541,
+        920
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.69,
+      "updated_at": "2026-12-31T19:36:40.714Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            814,
+            1541,
+            920
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.69,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:36:40.714Z",
+          "editor_name": "Vishagan",
+          "transcription": "महृदयकरहुनिकेत॥मोहिजानिएनिजदास॥दैभक्तिरमानिवास॥छं"
+        }
+      ]
+    },
+    "page_880_line_09": {
+      "line_id": "page_880_line_09",
+      "page": "page_880",
+      "transcription": "द॥देभक्तिरमानिवासत्रासहरनसरनसुषदायकं॥सुषधामरामनमा",
+      "status": "verified",
+      "bbox": [
+        321,
+        886,
+        1541,
+        992
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.51,
+      "updated_at": "2026-12-31T19:36:52.527Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            886,
+            1541,
+            992
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.51,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:36:52.527Z",
+          "editor_name": "Vishagan",
+          "transcription": "द॥देभक्तिरमानिवासत्रासहरनसरनसुषदायकं॥सुषधामरामनमा"
+        }
+      ]
+    },
+    "page_880_line_10": {
+      "line_id": "page_880_line_10",
+      "page": "page_880",
+      "transcription": "मिकामअनेकछविरघुनायकं॥सुरवृंदरंजनद्वंदभंजनमनुजतनअ",
+      "status": "verified",
+      "bbox": [
+        321,
+        952,
+        1541,
+        1058
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.68,
+      "updated_at": "2026-12-31T19:37:04.524Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            952,
+            1541,
+            1058
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.68,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:37:04.524Z",
+          "editor_name": "Vishagan",
+          "transcription": "मिकामअनेकछविरघुनायकं॥सुरवृंदरंजनद्वंदभंजनमनुजतनअ"
+        }
+      ]
+    },
+    "page_880_line_11": {
+      "line_id": "page_880_line_11",
+      "page": "page_880",
+      "transcription": "तुलितवलं॥ब्रह्मादिशंकरसेव्यरामनमामिकरुनाकोमलं॥दोहा",
+      "status": "verified",
+      "bbox": [
+        321,
+        1030,
+        1541,
+        1136
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.06,
+      "updated_at": "2026-12-31T19:37:16.894Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1030,
+            1541,
+            1136
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.06,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:37:16.894Z",
+          "editor_name": "Vishagan",
+          "transcription": "तुलितवलं॥ब्रह्मादिशंकरसेव्यरामनमामिकरुनाकोमलं॥दोहा"
+        }
+      ]
+    },
+    "page_880_line_12": {
+      "line_id": "page_880_line_12",
+      "page": "page_880",
+      "transcription": "॥अवकरिकृपाविलोकिमोहिआयसुदेहुँकृपाल॥काहकरौसु",
+      "status": "verified",
+      "bbox": [
+        321,
+        1112,
+        1541,
+        1218
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.73,
+      "updated_at": "2026-12-31T19:37:28.904Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1112,
+            1541,
+            1218
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.73,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:37:28.904Z",
+          "editor_name": "Vishagan",
+          "transcription": "॥अवकरिकृपाविलोकिमोहिआयसुदेहुँकृपाल॥काहकरौसु"
+        }
+      ]
+    },
+    "page_880_line_13": {
+      "line_id": "page_880_line_13",
+      "page": "page_880",
+      "transcription": "निप्रियवचनवोलेदीनदयाल॥११२॥चौपाइ॥सुनुसुरपतिकपिभा",
+      "status": "verified",
+      "bbox": [
+        321,
+        1194,
+        1541,
+        1300
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.85,
+      "updated_at": "2026-12-31T19:37:41.044Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1194,
+            1541,
+            1300
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.85,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:37:41.044Z",
+          "editor_name": "Vishagan",
+          "transcription": "निप्रियवचनवोलेदीनदयाल॥११२॥चौपाइ॥सुनुसुरपतिकपिभा"
+        }
+      ]
+    },
+    "page_880_line_14": {
+      "line_id": "page_880_line_14",
+      "page": "page_880",
+      "transcription": "लुहमारे॥परेभूमिनिसिचरन्हजेमारे॥ममहितलागितजेइन्हप्राना॥",
+      "status": "verified",
+      "bbox": [
+        321,
+        1272,
+        1541,
+        1378
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.35,
+      "updated_at": "2026-12-31T19:37:52.690Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1272,
+            1541,
+            1378
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.35,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:37:52.690Z",
+          "editor_name": "Vishagan",
+          "transcription": "लुहमारे॥परेभूमिनिसिचरन्हजेमारे॥ममहितलागितजेइन्हप्राना॥"
+        }
+      ]
+    },
+    "page_880_line_15": {
+      "line_id": "page_880_line_15",
+      "page": "page_880",
+      "transcription": "सकलजिआउसुरेससुजाना॥सुनुषगेशप्रभुकैयहवानी॥अतिअ",
+      "status": "verified",
+      "bbox": [
+        321,
+        1349,
+        1541,
+        1455
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.52,
+      "updated_at": "2026-12-31T19:38:04.527Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1349,
+            1541,
+            1455
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.52,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:38:04.527Z",
+          "editor_name": "Vishagan",
+          "transcription": "सकलजिआउसुरेससुजाना॥सुनुषगेशप्रभुकैयहवानी॥अतिअ"
+        }
+      ]
+    },
+    "page_880_line_16": {
+      "line_id": "page_880_line_16",
+      "page": "page_880",
+      "transcription": "गाधजानहिंमुनिज्ञानी॥प्रभुसकत्रिभुवनमारिजिआइ॥केवलसक्र",
+      "status": "verified",
+      "bbox": [
+        321,
+        1422,
+        1541,
+        1528
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.72,
+      "updated_at": "2026-12-31T19:38:16.561Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1422,
+            1541,
+            1528
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.72,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:38:16.561Z",
+          "editor_name": "Vishagan",
+          "transcription": "गाधजानहिंमुनिज्ञानी॥प्रभुसकत्रिभुवनमारिजिआइ॥केवलसक्र"
+        }
+      ]
+    },
+    "page_880_line_17": {
+      "line_id": "page_880_line_17",
+      "page": "page_880",
+      "transcription": "हिदीन्हवडाइ॥सुधावरषिकपिभालुजिआए॥हरषिउठेसवप्रभुप",
+      "status": "verified",
+      "bbox": [
+        321,
+        1494,
+        1541,
+        1600
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.02,
+      "updated_at": "2026-12-31T19:38:28.888Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1494,
+            1541,
+            1600
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.02,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:38:28.888Z",
+          "editor_name": "Vishagan",
+          "transcription": "हिदीन्हवडाइ॥सुधावरषिकपिभालुजिआए॥हरषिउठेसवप्रभुप"
+        }
+      ]
+    },
+    "page_880_line_18": {
+      "line_id": "page_880_line_18",
+      "page": "page_880",
+      "transcription": "हआए॥सुधावृष्टिभैदुहुदलउपर॥जियेभालुकपिनहिरजनीचर॥रा",
+      "status": "verified",
+      "bbox": [
+        321,
+        1576,
+        1541,
+        1682
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.54,
+      "updated_at": "2026-12-31T19:38:40.720Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1576,
+            1541,
+            1682
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.54,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:38:40.720Z",
+          "editor_name": "Vishagan",
+          "transcription": "हआए॥सुधावृष्टिभैदुहुदलउपर॥जियेभालुकपिनहिरजनीचर॥रा"
+        }
+      ]
+    },
+    "page_880_line_19": {
+      "line_id": "page_880_line_19",
+      "page": "page_880",
+      "transcription": "माकारभएतिन्हकेमन॥मुक्तभएछुटेभववेधन॥सुरअंसिकस",
+      "status": "verified",
+      "bbox": [
+        321,
+        1658,
+        1541,
+        1764
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.52,
+      "updated_at": "2026-12-31T19:38:52.537Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1658,
+            1541,
+            1764
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.52,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:38:52.537Z",
+          "editor_name": "Vishagan",
+          "transcription": "माकारभएतिन्हकेमन॥मुक्तभएछुटेभववेधन॥सुरअंसिकस"
+        }
+      ]
+    },
+    "page_880_line_20": {
+      "line_id": "page_880_line_20",
+      "page": "page_880",
+      "transcription": "वकपिअरुरीछा॥जिएसकलरघुपतिकीइछा॥रामसरिसकोदीनहि",
+      "status": "verified",
+      "bbox": [
+        321,
+        1734,
+        1541,
+        1840
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.05,
+      "updated_at": "2026-12-31T19:39:04.899Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1734,
+            1541,
+            1840
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.05,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:39:04.899Z",
+          "editor_name": "Vishagan",
+          "transcription": "वकपिअरुरीछा॥जिएसकलरघुपतिकीइछा॥रामसरिसकोदीनहि"
+        }
+      ]
+    },
+    "page_880_line_21": {
+      "line_id": "page_880_line_21",
+      "page": "page_880",
+      "transcription": "तकारी॥कीन्हमुक्तिनिसाचरझारी॥षलमलधामकामरतरावन॥गति",
+      "status": "verified",
+      "bbox": [
+        321,
+        1806,
+        1541,
+        1912
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.71,
+      "updated_at": "2026-12-31T19:39:16.916Z",
+      "history": [
+        {
+          "bbox": [
+            321,
+            1806,
+            1541,
+            1912
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.71,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:39:16.916Z",
+          "editor_name": "Vishagan",
+          "transcription": "तकारी॥कीन्हमुक्तिनिसाचरझारी॥षलमलधामकामरतरावन॥गति"
+        }
+      ]
+    },
     "page_894_line_01": {
       "line_id": "page_894_line_01",
       "page": "page_894",
@@ -8326,7 +10256,7 @@
     "page_898_line_01": {
       "line_id": "page_898_line_01",
       "page": "page_898",
-      "transcription": "नारन् किकुसलाता तोकहुदेउकाहसुनुभ्राता एहसंदेससरिसजग ",
+      "transcription": "वारवूझिकुसलाता॥तोकहुदेउकाहसुनुभ्राता॥एहसंदेससरिसजग।",
       "status": "verified",
       "bbox": [
         385,
@@ -8337,9 +10267,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 2,
-      "total_seconds": 302.17,
-      "updated_at": "2026-12-31T16:02:49.519Z",
+      "edit_count": 3,
+      "total_seconds": 320.75,
+      "updated_at": "2026-12-31T19:29:57.277Z",
       "history": [
         {
           "bbox": [
@@ -8370,13 +10300,28 @@
           "timestamp": "2026-12-31T16:02:49.519Z",
           "editor_name": "Vishagan",
           "transcription": "नारन् किकुसलाता तोकहुदेउकाहसुनुभ्राता एहसंदेससरिसजग "
+        },
+        {
+          "bbox": [
+            385,
+            295,
+            1537,
+            441
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 18.58,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:29:57.277Z",
+          "editor_name": "Vishagan",
+          "transcription": "वारवूझिकुसलाता॥तोकहुदेउकाहसुनुभ्राता॥एहसंदेससरिसजग।"
         }
       ]
     },
     "page_898_line_02": {
       "line_id": "page_898_line_02",
       "page": "page_898",
-      "transcription": "माही करिविजारदेषे कछुनाही नाहीनतातठरिैनमैतोही ᵓप्रनप्रभु   ",
+      "transcription": "माही॥करिविचारदेषेउकछुनाही॥नाहितातउरिनमैतोही॥अवप्रभु",
       "status": "verified",
       "bbox": [
         385,
@@ -8387,9 +10332,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 9.34,
-      "updated_at": "2026-12-31T15:35:38.933Z",
+      "edit_count": 2,
+      "total_seconds": 21.2,
+      "updated_at": "2026-12-31T19:30:09.433Z",
       "history": [
         {
           "bbox": [
@@ -8405,13 +10350,28 @@
           "timestamp": "2026-12-31T15:35:38.933Z",
           "editor_name": "Vishagan",
           "transcription": "माही करिविजारदेषे कछुनाही नाहीनतातठरिैनमैतोही ᵓप्रनप्रभु   "
+        },
+        {
+          "bbox": [
+            385,
+            399,
+            1537,
+            518
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.86,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:30:09.433Z",
+          "editor_name": "Vishagan",
+          "transcription": "माही॥करिविचारदेषेउकछुनाही॥नाहितातउरिनमैतोही॥अवप्रभु"
         }
       ]
     },
     "page_898_line_03": {
       "line_id": "page_898_line_03",
       "page": "page_898",
-      "transcription": "व२ितसुनावहमोही तवहनुमंतनादूपदमाथा कहेसृकलरधुपतिगुन",
+      "transcription": "चरितसुनावहुमोही॥तवहनुमंतनाइपदमाथा।कहेसकलरघुपतिगुन",
       "status": "verified",
       "bbox": [
         385,
@@ -8422,9 +10382,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 333.12,
-      "updated_at": "2026-12-31T16:22:00.609Z",
+      "edit_count": 2,
+      "total_seconds": 344.93,
+      "updated_at": "2026-12-31T19:30:21.578Z",
       "history": [
         {
           "bbox": [
@@ -8440,13 +10400,28 @@
           "timestamp": "2026-12-31T16:22:00.609Z",
           "editor_name": "Vishagan",
           "transcription": "व२ितसुनावहमोही तवहनुमंतनादूपदमाथा कहेसृकलरधुपतिगुन"
+        },
+        {
+          "bbox": [
+            385,
+            463,
+            1537,
+            582
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.81,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:30:21.578Z",
+          "editor_name": "Vishagan",
+          "transcription": "चरितसुनावहुमोही॥तवहनुमंतनाइपदमाथा।कहेसकलरघुपतिगुन"
         }
       ]
     },
     "page_898_line_04": {
       "line_id": "page_898_line_04",
       "page": "page_898",
-      "transcription": "गाथा कहुकपिकनहुकृपालगुसाद सुमिरहिमोहिदिसकीनाद  ंद      ",
+      "transcription": "गाथा।कहुकपिकवहुकृपालगुसाइ॥सुमिरहिमोहिदासकीनाइ॥छंद",
       "status": "verified",
       "bbox": [
         385,
@@ -8457,9 +10432,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 600,
-      "updated_at": "2026-12-31T15:49:56.218Z",
+      "edit_count": 2,
+      "total_seconds": 611.81,
+      "updated_at": "2026-12-31T19:30:33.738Z",
       "history": [
         {
           "bbox": [
@@ -8475,13 +10450,28 @@
           "timestamp": "2026-12-31T15:49:56.218Z",
           "editor_name": "Vishagan",
           "transcription": "गाथा कहुकपिकनहुकृपालगुसाद सुमिरहिमोहिदिसकीनाद  ंद      "
+        },
+        {
+          "bbox": [
+            385,
+            544,
+            1537,
+            652
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.81,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:30:33.738Z",
+          "editor_name": "Vishagan",
+          "transcription": "गाथा।कहुकपिकवहुकृपालगुसाइ॥सुमिरहिमोहिदासकीनाइ॥छंद"
         }
       ]
     },
     "page_898_line_05": {
       "line_id": "page_898_line_05",
       "page": "page_898",
-      "transcription": "निजदासथेारघुवंसमुषनकवहुममसुमिरनकर्यौ सुनिमरतनव ",
+      "transcription": "॥निजदासज्योरघुवंसभुषनकवहुममसुमिरनकर्यौ॥सुनिभरतवच",
       "status": "verified",
       "bbox": [
         385,
@@ -8492,9 +10482,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 600,
-      "updated_at": "2026-12-31T16:43:02.825Z",
+      "edit_count": 2,
+      "total_seconds": 611.8,
+      "updated_at": "2026-12-31T19:30:45.832Z",
       "history": [
         {
           "bbox": [
@@ -8510,13 +10500,28 @@
           "timestamp": "2026-12-31T16:43:02.825Z",
           "editor_name": "Vishagan",
           "transcription": "निजदासथेारघुवंसमुषनकवहुममसुमिरनकर्यौ सुनिमरतनव "
+        },
+        {
+          "bbox": [
+            385,
+            603,
+            1537,
+            705
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.8,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:30:45.832Z",
+          "editor_name": "Vishagan",
+          "transcription": "॥निजदासज्योरघुवंसभुषनकवहुममसुमिरनकर्यौ॥सुनिभरतवच"
         }
       ]
     },
     "page_898_line_06": {
       "line_id": "page_898_line_06",
       "page": "page_898",
-      "transcription": " नविनीतत्रतिकपिपुलकितनचरनन्ह पय्रौ ॥ रघुवीरनिजमुषजासु",
+      "transcription": "नविनीतअतिकपिपुलकिततनचरनन्हपर्यौ॥रघुवीरनिजमुषजासु।",
       "status": "verified",
       "bbox": [
         385,
@@ -8527,9 +10532,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 426.33,
-      "updated_at": "2026-12-31T17:04:29.413Z",
+      "edit_count": 2,
+      "total_seconds": 438.18,
+      "updated_at": "2026-12-31T19:30:57.994Z",
       "history": [
         {
           "bbox": [
@@ -8545,13 +10550,28 @@
           "timestamp": "2026-12-31T17:04:29.413Z",
           "editor_name": "Vishagan",
           "transcription": " नविनीतत्रतिकपिपुलकितनचरनन्ह पय्रौ ॥ रघुवीरनिजमुषजासु"
+        },
+        {
+          "bbox": [
+            385,
+            678,
+            1537,
+            808
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.85,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:30:57.994Z",
+          "editor_name": "Vishagan",
+          "transcription": "नविनीतअतिकपिपुलकिततनचरनन्हपर्यौ॥रघुवीरनिजमुषजासु।"
         }
       ]
     },
     "page_898_line_07": {
       "line_id": "page_898_line_07",
       "page": "page_898",
-      "transcription": "गुनगनकहत गजगनाथजो ॥ काहेनहोहुविनीतपरमपुनीतसद ",
+      "transcription": "गुनगनकहतअगजगनाथजो॥काहेनहोहुविनीतपरमपुनीतसद",
       "status": "verified",
       "bbox": [
         385,
@@ -8562,9 +10582,9 @@
       "notes": "",
       "last_editor_id": "M2",
       "last_editor_name": "Vishagan",
-      "edit_count": 1,
-      "total_seconds": 232.07,
-      "updated_at": "2026-12-31T17:09:20.080Z",
+      "edit_count": 2,
+      "total_seconds": 243.91,
+      "updated_at": "2026-12-31T19:31:10.116Z",
       "history": [
         {
           "bbox": [
@@ -8580,6 +10600,526 @@
           "timestamp": "2026-12-31T17:09:20.080Z",
           "editor_name": "Vishagan",
           "transcription": "गुनगनकहत गजगनाथजो ॥ काहेनहोहुविनीतपरमपुनीतसद "
+        },
+        {
+          "bbox": [
+            385,
+            757,
+            1537,
+            870
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.84,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:31:10.116Z",
+          "editor_name": "Vishagan",
+          "transcription": "गुनगनकहतअगजगनाथजो॥काहेनहोहुविनीतपरमपुनीतसद"
+        }
+      ]
+    },
+    "page_898_line_08": {
+      "line_id": "page_898_line_08",
+      "page": "page_898",
+      "transcription": "गुनसिवुजो॥दोहा॥रामप्रानप्रियनाथतुमसत्यवचनममतात॥पुनि",
+      "status": "verified",
+      "bbox": [
+        385,
+        828,
+        1537,
+        945
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 2,
+      "total_seconds": 205.97,
+      "updated_at": "2026-12-31T20:25:09.069Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            828,
+            1537,
+            945
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.86,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:31:22.273Z",
+          "editor_name": "Vishagan",
+          "transcription": "गुनसिधुजो॥दोहा॥रामप्रानप्रियनाथतुमसत्यवचनममतात॥पुनि"
+        },
+        {
+          "bbox": [
+            385,
+            828,
+            1537,
+            945
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 194.11,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T20:25:09.069Z",
+          "editor_name": "Vishagan",
+          "transcription": "गुनसिवुजो॥दोहा॥रामप्रानप्रियनाथतुमसत्यवचनममतात॥पुनि"
+        }
+      ]
+    },
+    "page_898_line_09": {
+      "line_id": "page_898_line_09",
+      "page": "page_898",
+      "transcription": "पुनिमिलतभरतसुनिहरषनहृदयसमात॥सोरठा॥भरतचरनसिरना",
+      "status": "verified",
+      "bbox": [
+        385,
+        905,
+        1537,
+        1011
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.86,
+      "updated_at": "2026-12-31T19:31:34.424Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            905,
+            1537,
+            1011
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.86,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:31:34.424Z",
+          "editor_name": "Vishagan",
+          "transcription": "पुनिमिलतभरतसुनिहरषनहृदयसमात॥सोरठा॥भरतचरनसिरना"
+        }
+      ]
+    },
+    "page_898_line_10": {
+      "line_id": "page_898_line_10",
+      "page": "page_898",
+      "transcription": "इतुरितगएउकपिरामपह॥कहीकुसलसिवजाइहरषिचलेप्रभुजा।",
+      "status": "verified",
+      "bbox": [
+        385,
+        975,
+        1537,
+        1077
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.87,
+      "updated_at": "2026-12-31T19:31:46.616Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            975,
+            1537,
+            1077
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.87,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:31:46.616Z",
+          "editor_name": "Vishagan",
+          "transcription": "इतुरितगएउकपिरामपह॥कहीकुसलसिवजाइहरषिचलेप्रभुजा।"
+        }
+      ]
+    },
+    "page_898_line_11": {
+      "line_id": "page_898_line_11",
+      "page": "page_898",
+      "transcription": "नचढि॥२॥चौपाइ॥हरषिभरतकोसलपुरआए॥समाचारसवगुरु",
+      "status": "verified",
+      "bbox": [
+        385,
+        1041,
+        1537,
+        1156
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.81,
+      "updated_at": "2026-12-31T19:31:58.735Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1041,
+            1537,
+            1156
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.81,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:31:58.735Z",
+          "editor_name": "Vishagan",
+          "transcription": "नचढि॥२॥चौपाइ॥हरषिभरतकोसलपुरआए॥समाचारसवगुरु"
+        }
+      ]
+    },
+    "page_898_line_12": {
+      "line_id": "page_898_line_12",
+      "page": "page_898",
+      "transcription": "हिसुनाए॥पुनिमंदिरमहवातजनाइ॥आवतनगरकुसलरघुराइ",
+      "status": "verified",
+      "bbox": [
+        385,
+        1109,
+        1537,
+        1226
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.87,
+      "updated_at": "2026-12-31T19:32:10.901Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1109,
+            1537,
+            1226
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.87,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:32:10.901Z",
+          "editor_name": "Vishagan",
+          "transcription": "हिसुनाए॥पुनिमंदिरमहवातजनाइ॥आवतनगरकुसलरघुराइ"
+        }
+      ]
+    },
+    "page_898_line_13": {
+      "line_id": "page_898_line_13",
+      "page": "page_898",
+      "transcription": "॥सुंनतसकलजननीउठिधाइ॥कहिप्रभुकुसलभरतसमुझाइ॥समा",
+      "status": "verified",
+      "bbox": [
+        385,
+        1180,
+        1537,
+        1292
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.85,
+      "updated_at": "2026-12-31T19:32:23.048Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1180,
+            1537,
+            1292
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.85,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:32:23.048Z",
+          "editor_name": "Vishagan",
+          "transcription": "॥सुंनतसकलजननीउठिधाइ॥कहिप्रभुकुसलभरतसमुझाइ॥समा"
+        }
+      ]
+    },
+    "page_898_line_14": {
+      "line_id": "page_898_line_14",
+      "page": "page_898",
+      "transcription": "चारपुरवासिनपाए॥नरअरुनारिहरषिसवधाए॥दधीदूर्वरोचनफ",
+      "status": "verified",
+      "bbox": [
+        385,
+        1246,
+        1537,
+        1360
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.88,
+      "updated_at": "2026-12-31T19:32:35.218Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1246,
+            1537,
+            1360
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.88,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:32:35.218Z",
+          "editor_name": "Vishagan",
+          "transcription": "चारपुरवासिनपाए॥नरअरुनारिहरषिसवधाए॥दधीदूर्वरोचनफ"
+        }
+      ]
+    },
+    "page_898_line_15": {
+      "line_id": "page_898_line_15",
+      "page": "page_898",
+      "transcription": "लफूला॥नवतुलसीदलमंगलमूला॥भरिभरिहेमथारभामिनी॥गाव",
+      "status": "verified",
+      "bbox": [
+        385,
+        1321,
+        1537,
+        1435
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 14.37,
+      "updated_at": "2026-12-31T19:32:49.898Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1321,
+            1537,
+            1435
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 14.37,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:32:49.898Z",
+          "editor_name": "Vishagan",
+          "transcription": "लफूला॥नवतुलसीदलमंगलमूला॥भरिभरिहेमथारभामिनी॥गाव"
+        }
+      ]
+    },
+    "page_898_line_16": {
+      "line_id": "page_898_line_16",
+      "page": "page_898",
+      "transcription": "तचलीसिंधुरगामिनी॥जेजैसेहितैसेहिउठिधावहि॥वालवृद्धकहसं",
+      "status": "verified",
+      "bbox": [
+        385,
+        1398,
+        1537,
+        1508
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 12.69,
+      "updated_at": "2026-12-31T19:33:02.871Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1398,
+            1537,
+            1508
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 12.69,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:33:02.871Z",
+          "editor_name": "Vishagan",
+          "transcription": "तचलीसिंधुरगामिनी॥जेजैसेहितैसेहिउठिधावहि॥वालवृद्धकहसं"
+        }
+      ]
+    },
+    "page_898_line_17": {
+      "line_id": "page_898_line_17",
+      "page": "page_898",
+      "transcription": "गनलावहि॥एकएकसनवूझहिभाइ॥तुमदेषेदआलरघुराइ॥अवध",
+      "status": "verified",
+      "bbox": [
+        385,
+        1468,
+        1537,
+        1589
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.53,
+      "updated_at": "2026-12-31T19:33:14.699Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1468,
+            1537,
+            1589
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.53,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:33:14.699Z",
+          "editor_name": "Vishagan",
+          "transcription": "गनलावहि॥एकएकसनवूझहिभाइ॥तुमदेषेदआलरघुराइ॥अवध"
+        }
+      ]
+    },
+    "page_898_line_18": {
+      "line_id": "page_898_line_18",
+      "page": "page_898",
+      "transcription": "पुरीप्रभुआवतजानी॥भइसकलसोभाकैषानी॥वहइसुहावनत्रिवि",
+      "status": "verified",
+      "bbox": [
+        385,
+        1532,
+        1537,
+        1651
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.87,
+      "updated_at": "2026-12-31T19:33:26.873Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1532,
+            1537,
+            1651
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.87,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:33:26.873Z",
+          "editor_name": "Vishagan",
+          "transcription": "पुरीप्रभुआवतजानी॥भइसकलसोभाकैषानी॥वहइसुहावनत्रिवि"
+        }
+      ]
+    },
+    "page_898_line_19": {
+      "line_id": "page_898_line_19",
+      "page": "page_898",
+      "transcription": "धसमीर॥भइसरजुअतिनिर्मलनीरदोहा॥हरषितगुरुपरिजनअनु",
+      "status": "verified",
+      "bbox": [
+        385,
+        1607,
+        1537,
+        1726
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.69,
+      "updated_at": "2026-12-31T19:33:38.880Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1607,
+            1537,
+            1726
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.69,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:33:38.880Z",
+          "editor_name": "Vishagan",
+          "transcription": "धसमीर॥भइसरजुअतिनिर्मलनीरदोहा॥हरषितगुरुपरिजनअनु"
+        }
+      ]
+    },
+    "page_898_line_20": {
+      "line_id": "page_898_line_20",
+      "page": "page_898",
+      "transcription": "जभूसुरवृंदसमेत॥चलेभरतमनप्रेमअतिसन्मुषकृपानिकेत।वहुत",
+      "status": "verified",
+      "bbox": [
+        385,
+        1684,
+        1537,
+        1794
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.52,
+      "updated_at": "2026-12-31T19:33:50.709Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1684,
+            1537,
+            1794
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.52,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:33:50.709Z",
+          "editor_name": "Vishagan",
+          "transcription": "जभूसुरवृंदसमेत॥चलेभरतमनप्रेमअतिसन्मुषकृपानिकेत।वहुत"
+        }
+      ]
+    },
+    "page_898_line_21": {
+      "line_id": "page_898_line_21",
+      "page": "page_898",
+      "transcription": "कचढीअटारिन्हनिरषहिगगनविमान॥देषिमधुरसुरहरषितकरहिसु",
+      "status": "verified",
+      "bbox": [
+        385,
+        1765,
+        1537,
+        1875
+      ],
+      "notes": "",
+      "last_editor_id": "M2",
+      "last_editor_name": "Vishagan",
+      "edit_count": 1,
+      "total_seconds": 11.5,
+      "updated_at": "2026-12-31T19:34:02.531Z",
+      "history": [
+        {
+          "bbox": [
+            385,
+            1765,
+            1537,
+            1875
+          ],
+          "notes": "",
+          "status": "verified",
+          "seconds": 11.5,
+          "editor_id": "M2",
+          "timestamp": "2026-12-31T19:34:02.531Z",
+          "editor_name": "Vishagan",
+          "transcription": "कचढीअटारिन्हनिरषहिगगनविमान॥देषिमधुरसुरहरषितकरहिसु"
         }
       ]
     },
@@ -10145,6 +12685,578 @@
     }
   },
   "box_ops": {
+    "page_1045": {
+      "page": "page_1045",
+      "op": "nudge",
+      "editor_id": "M2",
+      "editor_name": "Vishagan",
+      "updated_at": "2026-12-31T19:26:07.123Z",
+      "lines": [
+        {
+          "bbox": [
+            499,
+            73,
+            1229,
+            216
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                499,
+                73,
+                1229,
+                216
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 27.98,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T17:20:29.411Z",
+              "editor_name": "Vishagan",
+              "transcription": "त्रीजानकीवतज्ोविजयते"
+            },
+            {
+              "bbox": [
+                499,
+                73,
+                1229,
+                216
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 36.36,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:25:08.053Z",
+              "editor_name": "Vishagan",
+              "transcription": "श्रीजानकीवल्लभोविजय़ते"
+            }
+          ],
+          "line_id": "page_1045_line_01",
+          "edit_count": 2,
+          "line_index": 1,
+          "devactc_raw": "",
+          "transcription": "श्रीजानकीवल्लभोविजय़ते",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "त्रीजानकीयतज्ोविजयते"
+        },
+        {
+          "bbox": [
+            67,
+            166,
+            1614,
+            320
+          ],
+          "notes": "Damage across द्विरशर and श्रितान्. Check the opening cluster and final halant.",
+          "status": "uncertain",
+          "history": [
+            {
+              "bbox": [
+                67,
+                166,
+                1614,
+                320
+              ],
+              "notes": "Damage across द्विरशर and श्रितान्. Check the opening cluster and final halant.",
+              "status": "uncertain",
+              "seconds": 27.52,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:25:35.860Z",
+              "editor_name": "Vishagan",
+              "transcription": "द्विरशरनाभिसंधत्तेद्विस्थापय़तिनाश्रितान्।द्विर्ददातिन"
+            }
+          ],
+          "line_id": "page_1045_line_02",
+          "edit_count": 1,
+          "line_index": 2,
+          "devactc_raw": "",
+          "transcription": "द्विरशरनाभिसंधत्तेद्विस्थापय़तिनाश्रितान्।द्विर्ददातिन",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "्वनाजसधतेदिस्थापथताशितदि्पत"
+        },
+        {
+          "bbox": [
+            608,
+            273,
+            1608,
+            403
+          ],
+          "notes": "Right part of the same row as L4. Abrasion at दशरथ and the nasal sign above हि.",
+          "status": "uncertain",
+          "history": [
+            {
+              "bbox": [
+                620,
+                273,
+                1608,
+                403
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 37.88,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T17:36:15.480Z",
+              "editor_name": "Vishagan",
+              "transcription": "ताषते॥॥ततसीजान्योदशथदिप"
+            },
+            {
+              "bbox": [
+                620,
+                273,
+                1608,
+                403
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 6.66,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T17:37:07.677Z",
+              "editor_name": "Vishagan",
+              "transcription": "ताषते॥॥ततसीजान्योदशथदिप"
+            },
+            {
+              "bbox": [
+                608,
+                273,
+                1608,
+                403
+              ],
+              "notes": "Right part of the same row as L4. Abrasion at दशरथ and the nasal sign above हि.",
+              "status": "uncertain",
+              "seconds": 11.6,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:25:47.749Z",
+              "editor_name": "Vishagan",
+              "transcription": "भाषते॥१॥तुलसीजान्योदशरथहिँध"
+            }
+          ],
+          "line_id": "page_1045_line_03",
+          "edit_count": 3,
+          "line_index": 3,
+          "devactc_raw": "",
+          "transcription": "भाषते॥१॥तुलसीजान्योदशरथहिँध",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "ताषत॥॥ततसीजान्योदशथदिप"
+        },
+        {
+          "bbox": [
+            107,
+            281,
+            610,
+            392
+          ],
+          "notes": "Manually drawn",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                155,
+                305,
+                634,
+                392
+              ],
+              "notes": "Manually drawn",
+              "status": "verified",
+              "seconds": 4.09,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T17:37:12.091Z",
+              "editor_name": "Vishagan",
+              "transcription": ""
+            }
+          ],
+          "line_id": "page_1045_line_m1798651314242",
+          "edit_count": 1,
+          "line_index": 4,
+          "devactc_raw": "",
+          "transcription": "",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": ""
+        },
+        {
+          "bbox": [
+            91,
+            366,
+            1623,
+            485
+          ],
+          "notes": "Tear after समाना obscures the opening of मुतजे. Check the stroke after जे and the final numeral and bars.",
+          "status": "uncertain",
+          "history": [
+            {
+              "bbox": [
+                91,
+                366,
+                1623,
+                485
+              ],
+              "notes": "Tear after समाना obscures the opening of मुतजे. Check the stroke after जे and the final numeral and bars.",
+              "status": "uncertain",
+              "seconds": 125.62,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:23:02.748Z",
+              "editor_name": "Vishagan",
+              "transcription": "रमुनसत्यसमाना।मुतजे।तेहिलागिविनुरामपरिहरेप्रान॥१।"
+            }
+          ],
+          "line_id": "page_1045_line_04",
+          "edit_count": 1,
+          "line_index": 5,
+          "devactc_raw": "",
+          "transcription": "रमुनसत्यसमाना।मुतजे।तेहिलागिविनुरामपरिहरेप्रान॥१।",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "तमनसत्यसमाना"
+        },
+        {
+          "bbox": [
+            113,
+            445,
+            1612,
+            597
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                113,
+                445,
+                1612,
+                597
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 63.74,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:24:06.784Z",
+              "editor_name": "Vishagan",
+              "transcription": "धर्म्मोजय़तिनाधर्म्मस्सत्यंजयतिनानृतं॥क्षमाजय़तिनक्रोधो"
+            }
+          ],
+          "line_id": "page_1045_line_05",
+          "edit_count": 1,
+          "line_index": 6,
+          "devactc_raw": "",
+          "transcription": "धर्म्मोजय़तिनाधर्म्मस्सत्यंजयतिनानृतं॥क्षमाजय़तिनक्रोधो",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "शोदयतिनाचर्ममसरात्यजयिनादृतं।कषमाजतन्ोत्रे"
+        },
+        {
+          "bbox": [
+            107,
+            542,
+            740,
+            700
+          ],
+          "notes": "Torn left margin affects विष्णु and the dark patch touches सु.",
+          "status": "uncertain",
+          "history": [
+            {
+              "bbox": [
+                107,
+                542,
+                740,
+                700
+              ],
+              "notes": "Torn left margin affects विष्णु and the dark patch touches सु.",
+              "status": "uncertain",
+              "seconds": 17.74,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:24:24.801Z",
+              "editor_name": "Vishagan",
+              "transcription": "विष्णुर्जय़तिनासुराः॥१॥"
+            }
+          ],
+          "line_id": "page_1045_line_06",
+          "edit_count": 1,
+          "line_index": 7,
+          "devactc_raw": "",
+          "transcription": "विष्णुर्जय़तिनासुराः॥१॥",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "िनादरः॥।"
+        }
+      ]
+    },
+    "page_320": {
+      "page": "page_320",
+      "op": "nudge",
+      "editor_id": "M2",
+      "editor_name": "Vishagan",
+      "updated_at": "2026-12-31T19:29:22.625Z",
+      "lines": [
+        {
+          "bbox": [
+            356,
+            1373,
+            1586,
+            1490
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1373,
+                1490,
+                1490
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 77.55,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T17:40:18.447Z",
+              "editor_name": "Vishagan",
+              "transcription": "श्रीगणे१॥यनमःश्रीरामायनमः।वामांकिचविभातिभूधरसू"
+            },
+            {
+              "bbox": [
+                356,
+                1373,
+                1586,
+                1490
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 32.34,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:26:49.670Z",
+              "editor_name": "Vishagan",
+              "transcription": "श्रीगणेशायनमः॥श्रीरामायनमः॥वामांकेचविभातिभूधरसुतादे"
+            }
+          ],
+          "line_id": "page_320_line_01",
+          "edit_count": 2,
+          "line_index": 1,
+          "devactc_raw": "",
+          "transcription": "श्रीगणेशायनमः॥श्रीरामायनमः॥वामांकेचविभातिभूधरसुतादे",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "श्रीगणेषायनमःश्रीरामायनमः।वामांकिचविभातिभूधरसू"
+        },
+        {
+          "bbox": [
+            356,
+            1439,
+            1490,
+            1508
+          ],
+          "notes": "Overlapping interline strip only. L1 and L3 contain both text rows.",
+          "status": "excluded",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1439,
+                1490,
+                1508
+              ],
+              "notes": "Overlapping interline strip only. L1 and L3 contain both text rows.",
+              "status": "excluded",
+              "seconds": 10.7,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:27:07.943Z",
+              "editor_name": "Vishagan",
+              "transcription": ""
+            }
+          ],
+          "line_id": "page_320_line_02",
+          "edit_count": 1,
+          "line_index": 2,
+          "devactc_raw": "",
+          "transcription": "",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "कपकलक"
+        },
+        {
+          "bbox": [
+            356,
+            1464,
+            1586,
+            1580
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1464,
+                1586,
+                1580
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 22.27,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:27:30.499Z",
+              "editor_name": "Vishagan",
+              "transcription": "वापगा॥मस्तकेभालेवालविधुर्गलेचगरलंयस्योरसिव्यालराट्"
+            }
+          ],
+          "line_id": "page_320_line_03",
+          "edit_count": 1,
+          "line_index": 3,
+          "devactc_raw": "",
+          "transcription": "वापगा॥मस्तकेभालेवालविधुर्गलेचगरलंयस्योरसिव्यालराट्",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "वापगमस्तकिभातीवाहविधुगतिचगरतयहीरसिव्याल"
+        },
+        {
+          "bbox": [
+            356,
+            1527,
+            1586,
+            1644
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1527,
+                1586,
+                1644
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 22.16,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:27:52.945Z",
+              "editor_name": "Vishagan",
+              "transcription": "॥सोयंभूतिविभूषणाः॥सुरवरःसर्वाधिपःसर्वदासर्वःसर्वगतःशि"
+            }
+          ],
+          "line_id": "page_320_line_04",
+          "edit_count": 1,
+          "line_index": 4,
+          "devactc_raw": "",
+          "transcription": "॥सोयंभूतिविभूषणाः॥सुरवरःसर्वाधिपःसर्वदासर्वःसर्वगतःशि",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "तियभूतिविभूष्णःसरःसवधिपःसवदास्वस्वगत"
+        },
+        {
+          "bbox": [
+            356,
+            1598,
+            1586,
+            1723
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1598,
+                1586,
+                1723
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 22.45,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:28:15.704Z",
+              "editor_name": "Vishagan",
+              "transcription": "वःशशिनिभःश्रीशंकरःपातुमां॥१॥प्रसन्नतांयांनगताभिषेकत"
+            }
+          ],
+          "line_id": "page_320_line_05",
+          "edit_count": 1,
+          "line_index": 5,
+          "devactc_raw": "",
+          "transcription": "वःशशिनिभःश्रीशंकरःपातुमां॥१॥प्रसन्नतांयांनगताभिषेकत",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "शशनिभ्राककरपातमादप्रसनतायानगताि"
+        },
+        {
+          "bbox": [
+            356,
+            1701,
+            1586,
+            1808
+          ],
+          "notes": "Check the initial स्त, points after दु and the final स्त at the border. No clear lower vowel is visible at the end.",
+          "status": "uncertain",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1701,
+                1586,
+                1808
+              ],
+              "notes": "Check the initial स्त, points after दु and the final स्त at the border. No clear lower vowel is visible at the end.",
+              "status": "uncertain",
+              "seconds": 34.44,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:28:50.444Z",
+              "editor_name": "Vishagan",
+              "transcription": "स्तथानमम्लेवनवासदुःखतःमुखांवुजश्रीरघुनंदनस्यमेसदाऽस्त"
+            }
+          ],
+          "line_id": "page_320_line_06",
+          "edit_count": 1,
+          "line_index": 6,
+          "devactc_raw": "",
+          "transcription": "स्तथानमम्लेवनवासदुःखतःमुखांवुजश्रीरघुनंदनस्यमेसदाऽस्त",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "क"
+        },
+        {
+          "bbox": [
+            356,
+            1765,
+            1586,
+            1888
+          ],
+          "notes": "",
+          "status": "verified",
+          "history": [
+            {
+              "bbox": [
+                356,
+                1765,
+                1586,
+                1888
+              ],
+              "notes": "",
+              "status": "verified",
+              "seconds": 15.02,
+              "editor_id": "M2",
+              "timestamp": "2026-12-31T19:29:12.499Z",
+              "editor_name": "Vishagan",
+              "transcription": "सामंजुलमंगलप्रदा॥२॥नीलांवुजस्यामलकोमलांगंसीतासमारो"
+            }
+          ],
+          "line_id": "page_320_line_07",
+          "edit_count": 1,
+          "line_index": 7,
+          "devactc_raw": "",
+          "transcription": "सामंजुलमंगलप्रदा॥२॥नीलांवुजस्यामलकोमलांगंसीतासमारो",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "णेनुलमलप्दाटन्क्नुज्यामलकीमकगंसीताा"
+        },
+        {
+          "bbox": [
+            356,
+            1844,
+            1586,
+            1974
+          ],
+          "notes": "",
+          "status": "pending",
+          "history": [],
+          "line_id": "page_320_line_08",
+          "edit_count": 0,
+          "line_index": 8,
+          "devactc_raw": "",
+          "transcription": "पितवामभागपणमहासयकचपनमामिरामरघुवपना",
+          "devactc_spaced": "",
+          "ppocrv6_suggestion": "पितवामभागपणमहासयकचपनमामिरामरघुवपना"
+        }
+      ]
+    },
     "page_602": {
       "page": "page_602",
       "op": "add_line",
