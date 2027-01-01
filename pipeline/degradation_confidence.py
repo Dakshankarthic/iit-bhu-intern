@@ -139,7 +139,56 @@ def compute_fft_metrics(prof: np.ndarray) -> Tuple[float, float, int]:
     return band_21, peak_val, peak_freq
 
 
-def analyze_subwindow_text(prof: np.ndarray, full_h: int) -> Dict[str, float]:
+def compute_horiz_char_metrics(
+    gray_region: np.ndarray, peaks: Sequence[int], full_h: int
+) -> Tuple[float, float, float, int]:
+    if len(peaks) == 0 or gray_region.size == 0:
+        return 0.0, 0.0, 0.0, 0
+    gh, gw = gray_region.shape
+    dy = max(4, int(round(full_h * 0.016)))
+    xs = int(gw * 0.06)
+    xe = int(gw * 0.94)
+    span_w = max(1, xe - xs)
+    oscs: List[int] = []
+    dens_list: List[float] = []
+    contrasts: List[float] = []
+    valid = 0
+    for p in peaks:
+        y0 = max(0, int(p) - dy)
+        y1 = min(gh, int(p) + dy + 1)
+        band = gray_region[y0:y1, xs:xe]
+        if band.size < 20 or band.shape[1] < 20:
+            continue
+        col_gx = np.abs(np.diff(band, axis=1)).mean(axis=0)
+        sm = gaussian_smooth_1d(col_gx, 1.0)
+        mu = float(sm.mean())
+        sd = float(sm.std())
+        if sd < 0.8:
+            oscs.append(0)
+            dens_list.append(0.0)
+            contrasts.append(0.0)
+            continue
+        above = (sm > (mu + 0.35 * sd)).astype(np.int32)
+        rising = int(np.sum((above[1:] == 1) & (above[:-1] == 0)))
+        contrast = float(np.percentile(band, 85) - np.percentile(band, 10))
+        oscs.append(rising)
+        dens_list.append(rising / (span_w / 100.0))
+        contrasts.append(contrast)
+        if rising >= max(12, int(round(span_w * 0.03))) and contrast >= 40.0:
+            valid += 1
+    if not oscs:
+        return 0.0, 0.0, 0.0, 0
+    return (
+        float(np.median(oscs)),
+        float(np.median(dens_list)),
+        float(np.median(contrasts)),
+        valid,
+    )
+
+
+def analyze_subwindow_text(
+    prof: np.ndarray, inner_g: np.ndarray, full_h: int
+) -> Dict[str, float]:
     n = len(prof)
     best = {
         "has_text_band": 0.0,
@@ -149,22 +198,29 @@ def analyze_subwindow_text(prof: np.ndarray, full_h: int) -> Dict[str, float]:
         "band_cv": 1.0,
         "band_fft": 0.0,
         "band_vp": 1.0,
+        "band_dens": 0.0,
+        "band_contrast": 0.0,
         "blank_other_frac": 0.0,
     }
     if n < 80:
         return best
-    min_dist = max(6, int(round(full_h * 0.028)))
+    min_dist = max(5, int(round(full_h * 0.028)))
+    best_score = -999.0
     for frac_start, frac_end in (
-        (0.00, 0.55),
-        (0.00, 0.65),
-        (0.18, 0.78),
+        (0.00, 0.28),
+        (0.00, 0.36),
+        (0.00, 0.45),
+        (0.00, 0.58),
+        (0.00, 0.68),
+        (0.15, 0.85),
         (0.35, 1.00),
-        (0.45, 1.00),
+        (0.48, 1.00),
+        (0.58, 1.00),
     ):
         s = int(round(n * frac_start))
         e = int(round(n * frac_end))
         seg = prof[s:e]
-        if len(seg) < 60:
+        if len(seg) < 50:
             continue
         mu = float(seg.mean())
         sd = float(seg.std())
@@ -182,20 +238,23 @@ def analyze_subwindow_text(prof: np.ndarray, full_h: int) -> Dict[str, float]:
         pitch = float(np.median(diffs))
         pitch_ratio = pitch / float(full_h)
         cv = float(diffs.std() / (diffs.mean() + 1e-6))
-        if not (0.032 <= pitch_ratio <= 0.072) or cv > 0.30:
+        if not (0.030 <= pitch_ratio <= 0.072) or cv > 0.16:
             continue
         expected_in_win = len(seg) / pitch
         if len(peaks) < max(4.0, 0.55 * expected_in_win):
             continue
-        other = np.concatenate([prof[:s], prof[e:]]) if (s > 0 or e < n) else np.array([], dtype=np.float32)
-        other_fft = compute_fft_metrics(other)[0] if len(other) >= 48 else 0.0
+        abs_peaks = [p + s for p in peaks]
+        _, med_dens, med_contrast, _ = compute_horiz_char_metrics(inner_g, abs_peaks, full_h)
+        if med_dens < 6.0 or med_contrast < 55.0:
+            continue
         seg_fft_raw = np.abs(np.fft.rfft((seg - mu) / (sd + 1e-6))) / (len(seg) / 2.0)
-        lo_f = max(2, int(math.floor(expected_in_win * 0.8)))
-        hi_f = min(len(seg_fft_raw), int(math.ceil(expected_in_win * 1.2)) + 1)
+        lo_f = max(2, int(math.floor(expected_in_win * 0.78)))
+        hi_f = min(len(seg_fft_raw), int(math.ceil(expected_in_win * 1.22)) + 1)
         seg_fft = float(seg_fft_raw[lo_f:hi_f].max()) if hi_f > lo_f else 0.0
         vp = float(np.percentile(seg, 15) / (np.percentile(seg, 90) + 1e-6))
-        score = seg_fft - 0.5 * cv - 0.3 * other_fft
-        if seg_fft >= 0.40 and vp <= 0.55 and score > (best["band_fft"] - 0.5 * best["band_cv"]):
+        score = seg_fft + 0.08 * med_dens + 0.004 * med_contrast - 0.8 * cv - 0.5 * vp
+        if seg_fft >= 0.60 and vp <= 0.34 and score > best_score:
+            best_score = score
             best = {
                 "has_text_band": 1.0,
                 "band_start": frac_start,
@@ -204,6 +263,8 @@ def analyze_subwindow_text(prof: np.ndarray, full_h: int) -> Dict[str, float]:
                 "band_cv": cv,
                 "band_fft": seg_fft,
                 "band_vp": vp,
+                "band_dens": med_dens,
+                "band_contrast": med_contrast,
                 "blank_other_frac": 0.0,
             }
     return best
@@ -261,17 +322,83 @@ def analyze_image(image_path: Path, is_synthetic: bool = False) -> Dict[str, obj
         line_cv = 1.0
 
     vp_ratio = float(np.percentile(smooth_prof, 15) / (np.percentile(smooth_prof, 90) + 1e-6))
-    sub = analyze_subwindow_text(smooth_prof, ih)
+    peak_span = ((peaks[-1] - peaks[0]) / float(ih)) if len(peaks) >= 2 else 0.0
+    _, full_horiz_dens, _, valid_text_peaks = compute_horiz_char_metrics(inner_g, peaks, ih)
+    inner_p50 = float(np.percentile(inner_g, 50))
+    white_frac = float((inner_g > 225.0).mean())
+    is_modern_front_matter = (not is_synthetic) and (inner_p50 > 220.0) and (white_frac > 0.65)
+    sub = analyze_subwindow_text(smooth_prof, inner_g, ih)
+
+    is_full_text = (
+        not is_modern_front_matter
+        and ((fft_21 >= 0.45 and 17 <= fft_peak_freq <= 25) or fft_21 >= 0.30)
+        and len(peaks) >= 16
+        and peak_span >= 0.68
+        and full_horiz_dens >= 5.5
+    )
+    other_is_blank = False
+    if not is_synthetic and not is_modern_front_matter and not is_full_text and sub["has_text_band"] > 0.5:
+        s0 = int(round(ih * sub["band_start"]))
+        s1 = int(round(ih * sub["band_end"]))
+        other_parts = []
+        if s0 > 20:
+            other_parts.append(inner_g[:s0, :])
+        if ih - s1 > 20:
+            other_parts.append(inner_g[s1:, :])
+        if other_parts:
+            other_arr = np.concatenate([part.ravel() for part in other_parts])
+            other_std = float(other_arr.std())
+            other_mean = float(other_arr.mean())
+            other_is_blank = (other_std < 22.0 and other_mean > 155.0)
+
+    is_sparse_colophon = (
+        not is_synthetic
+        and not is_modern_front_matter
+        and not is_full_text
+        and sub["has_text_band"] <= 0.5
+        and valid_text_peaks >= 5
+        and fft_21 >= 0.18
+        and peak_span >= 0.45
+        and full_horiz_dens >= 4.5
+        and inner_p50 > 180.0
+    )
+
+    if is_synthetic:
+        layout_type = "Synthetic Benchmark"
+        detected_lines = len(peaks)
+    elif is_modern_front_matter:
+        layout_type = "Non-Text / Artwork"
+        detected_lines = 0
+    elif is_full_text:
+        layout_type = "Full-Text"
+        detected_lines = len(peaks)
+    elif sub["has_text_band"] > 0.5:
+        layout_type = "Sparse / Closing Text" if other_is_blank else "Mixed (Image + Text)"
+        detected_lines = int(round(sub["band_lines"]))
+    elif is_sparse_colophon or (
+        2 <= len(peaks) <= 8 and float(inner_g.std()) < 30.0 and vp_ratio < 0.35 and full_horiz_dens >= 4.5
+    ):
+        layout_type = "Sparse / Closing Text"
+        detected_lines = len(peaks)
+    else:
+        layout_type = "Non-Text / Artwork"
+        detected_lines = 0
 
     active_g = inner_g
     active_rgb = inner_rgb
     active_sat = sat
-    if not is_synthetic and fft_21 < 0.25 and sub["has_text_band"] > 0.5:
+    if layout_type in ("Mixed (Image + Text)", "Sparse / Closing Text") and sub["has_text_band"] > 0.5:
         as_y1 = int(round(ih * sub["band_start"]))
         as_y2 = int(round(ih * sub["band_end"]))
         active_g = inner_g[as_y1:as_y2, :]
         active_rgb = inner_rgb[as_y1:as_y2, :]
         active_sat = sat[as_y1:as_y2, :]
+
+    horiz_char_density = (
+        sub["band_dens"]
+        if (layout_type in ("Mixed (Image + Text)", "Sparse / Closing Text") and sub["has_text_band"] > 0.5)
+        else full_horiz_dens
+    )
 
     ah, aw = active_g.shape
     p05, p50, p85, p95 = np.percentile(active_g, [5, 50, 85, 95])
@@ -311,40 +438,10 @@ def analyze_image(image_path: Path, is_synthetic: bool = False) -> Dict[str, obj
     active_sat_gt20 = float((active_sat > 0.20).mean())
     active_warm_gold = float(((active_rgb[:, :, 0] - active_rgb[:, :, 2] > 25.0) & (active_sat > 0.18)).mean())
 
-    is_full_text = (fft_21 >= 0.45 and 17 <= fft_peak_freq <= 25) or (fft_21 >= 0.30 and len(peaks) >= 16)
-    other_is_blank = False
-    if not is_synthetic and not is_full_text and sub["has_text_band"] > 0.5:
-        s0 = int(round(ih * sub["band_start"]))
-        s1 = int(round(ih * sub["band_end"]))
-        other_parts = []
-        if s0 > 20:
-            other_parts.append(inner_g[:s0, :])
-        if ih - s1 > 20:
-            other_parts.append(inner_g[s1:, :])
-        if other_parts:
-            other_arr = np.concatenate([part.ravel() for part in other_parts])
-            other_std = float(other_arr.std())
-            other_mean = float(other_arr.mean())
-            other_is_blank = (other_std < 22.0 and other_mean > 155.0)
-
-    if is_synthetic:
-        layout_type = "Synthetic Benchmark"
-        detected_lines = len(peaks)
-    elif is_full_text:
-        layout_type = "Full-Text"
-        detected_lines = len(peaks)
-    elif sub["has_text_band"] > 0.5:
-        layout_type = "Sparse / Closing Text" if other_is_blank else "Mixed (Image + Text)"
-        detected_lines = int(round(sub["band_lines"]))
-    elif 2 <= len(peaks) <= 8 and float(inner_g.std()) < 30.0 and vp_ratio < 0.35:
-        layout_type = "Sparse / Closing Text"
-        detected_lines = len(peaks)
-    else:
-        layout_type = "Non-Text / Artwork"
-        detected_lines = 0
-
     tags: List[str] = []
-    if layout_type == "Non-Text / Artwork":
+    if is_modern_front_matter:
+        tags.extend(["Non-Text / Artwork", "Modern Front-Matter"])
+    elif layout_type == "Non-Text / Artwork":
         tags.append("Non-Text / Artwork")
     else:
         if layout_type == "Mixed (Image + Text)":
@@ -449,6 +546,7 @@ def analyze_image(image_path: Path, is_synthetic: bool = False) -> Dict[str, obj
         "line_cv": round(line_cv if layout_type != "Mixed (Image + Text)" else sub["band_cv"], 4),
         "pitch_ratio": round(pitch_ratio, 4),
         "valley_peak_ratio": round(vp_ratio, 4),
+        "horiz_char_density": round(horiz_char_density, 3),
         "sat_mean": round(active_sat_mean, 4),
         "sat_gt20_frac": round(active_sat_gt20, 4),
         "warm_gold_frac": round(active_warm_gold, 4),
@@ -764,6 +862,8 @@ def write_markdown_summary(
 
 def load_font(size: int) -> ImageFont.ImageFont:
     candidates = [
+        "C:/Windows/Fonts/arial.ttf",
+        "C:/Windows/Fonts/calibri.ttf",
         "/System/Library/Fonts/Supplemental/Arial.ttf",
         "/System/Library/Fonts/Helvetica.ttc",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -818,24 +918,24 @@ def render_dashboard_png(
         draw.line([x1 + 22, y1 + 48, x2 - 22, y1 + 48], fill=(230, 236, 245), width=2)
 
     panel(36, 118, 860, 540, "1. Category-Wise Page Count & Mean Confidence")
-    y = 186
-    for s in img_summary[:8]:
+    y = 176
+    for s in img_summary[:9]:
         cat = str(s["category"])
         pages = int(s["pages"])
         conf = s["mean_confidence"]
-        draw.text((58, y + 6), f"{cat} ({pages})", fill=(35, 48, 66), font=f_body)
+        draw.text((58, y + 4), f"{cat} ({pages})", fill=(35, 48, 66), font=f_body)
         bx1, bx2 = 365, 760
         bw = bx2 - bx1
-        draw.rounded_rectangle([bx1, y + 4, bx2, y + 30], radius=5, fill=(235, 240, 247))
+        draw.rounded_rectangle([bx1, y + 2, bx2, y + 24], radius=5, fill=(235, 240, 247))
         if conf is None:
-            draw.rounded_rectangle([bx1, y + 4, bx1 + int(bw * 0.12), y + 30], radius=5, fill=(138, 148, 165))
-            draw.text((bx2 + 12, y + 6), "N/A", fill=(95, 106, 122), font=f_body)
+            draw.rounded_rectangle([bx1, y + 2, bx1 + int(bw * 0.12), y + 24], radius=5, fill=(138, 148, 165))
+            draw.text((bx2 + 12, y + 4), "N/A", fill=(95, 106, 122), font=f_body)
         else:
             cval = float(conf)
             fill_w = max(8, int(bw * clamp(cval) / 100.0))
-            draw.rounded_rectangle([bx1, y + 4, bx1 + fill_w, y + 30], radius=5, fill=bar_color(cval))
-            draw.text((bx2 + 12, y + 6), f"{cval:.1f}%", fill=(25, 36, 52), font=f_body)
-        y += 42
+            draw.rounded_rectangle([bx1, y + 2, bx1 + fill_w, y + 24], radius=5, fill=bar_color(cval))
+            draw.text((bx2 + 12, y + 4), f"{cval:.1f}%", fill=(25, 36, 52), font=f_body)
+        y += 35
     draw.rectangle([58, 504, 74, 520], fill=(31, 138, 91))
     draw.text((82, 503), "High (>=80%)", fill=(50, 62, 78), font=f_small)
     draw.rectangle([200, 504, 216, 520], fill=(217, 145, 22))
@@ -1098,6 +1198,7 @@ def run_pipeline(args: argparse.Namespace) -> None:
         "bg_std",
         "sharpness",
         "valley_peak_ratio",
+        "horiz_char_density",
         "audit_flags",
     ]
 
