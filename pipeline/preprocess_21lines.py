@@ -74,52 +74,92 @@ def is_text_manuscript_page(inner_gray: np.ndarray) -> Tuple[bool, float]:
     return band_score >= 0.20, band_score
 
 
-def slice_21_lines(
+def detect_line_peaks(row_ink: np.ndarray, min_gap_frac: float = 0.025) -> List[int]:
+    h = len(row_ink)
+    if h == 0:
+        return []
+    lo, hi = float(row_ink.min()), float(row_ink.max())
+    if hi - lo < 1e-4:
+        return []
+    norm = (row_ink - lo) / (hi - lo)
+    thr = max(0.28, float(np.median(norm)) + 0.10)
+    min_gap = max(12, int(h * min_gap_frac))
+    peaks: List[int] = []
+    for y in range(2, h - 2):
+        val = norm[y]
+        if val >= thr and val >= norm[y - 1] and val >= norm[y + 1] and val >= norm[y - 2] and val >= norm[y + 2]:
+            if not peaks or y - peaks[-1] >= min_gap:
+                peaks.append(y)
+            elif val > norm[peaks[-1]]:
+                peaks[-1] = y
+    return peaks
+
+
+def slice_adaptive_lines(
     inner_bgr: np.ndarray,
-    expected_lines: int = 21,
-    pad_y_frac: float = 0.14,
-    pad_x_px: int = 12,
+    expected_lines: int = 0,
+    pad_y_frac: float = 0.16,
+    pad_x_px: int = 18,
 ) -> List[Tuple[int, int, np.ndarray]]:
-    """Extract padded line strips aligned to the 21 ruled bands."""
     h, w = inner_bgr.shape[:2]
     gray = to_normalized_gray(inner_bgr)
-
     ink = 255.0 - gray.astype(np.float32)
     row_ink = cv2.GaussianBlur(ink.mean(axis=1).reshape(-1, 1), (1, 15), 0).ravel()
 
-    step = h / float(expected_lines)
-    pad_y = int(step * pad_y_frac)
+    peaks = detect_line_peaks(row_ink) if expected_lines <= 0 else []
     crops: List[Tuple[int, int, np.ndarray]] = []
 
-    for idx in range(expected_lines):
+    if len(peaks) >= 3:
+        bounds = [0]
+        for a, b in zip(peaks[:-1], peaks[1:]):
+            mid_lo = min(h - 1, a + max(2, (b - a) // 4))
+            mid_hi = max(mid_lo + 1, b - max(2, (b - a) // 4))
+            v = mid_lo + int(np.argmin(row_ink[mid_lo:mid_hi]))
+            bounds.append(v)
+        bounds.append(h)
+        for i in range(len(peaks)):
+            y1, y2 = bounds[i], bounds[i + 1]
+            pad_y = max(4, int((y2 - y1) * pad_y_frac))
+            py1, py2 = max(0, y1 - pad_y), min(h, y2 + pad_y)
+            strip = inner_bgr[py1:py2, 0:w]
+            if pad_x_px > 0:
+                strip = cv2.copyMakeBorder(strip, 0, 0, pad_x_px, pad_x_px, cv2.BORDER_REPLICATE)
+            crops.append((py1, py2, strip))
+        return crops
+
+    n_lines = expected_lines if expected_lines > 0 else max(1, len(peaks) or 21)
+    step = h / float(n_lines)
+    pad_y = int(step * pad_y_frac)
+    for idx in range(n_lines):
         nom_y1 = int(round(idx * step))
         nom_y2 = int(round((idx + 1) * step))
-
         search_r = max(4, int(step * 0.18))
         if idx > 0:
             lo, hi = max(0, nom_y1 - search_r), min(h - 1, nom_y1 + search_r)
             y1 = lo + int(np.argmin(row_ink[lo : hi + 1]))
         else:
             y1 = 0
-
-        if idx < expected_lines - 1:
+        if idx < n_lines - 1:
             lo, hi = max(0, nom_y2 - search_r), min(h - 1, nom_y2 + search_r)
             y2 = lo + int(np.argmin(row_ink[lo : hi + 1]))
         else:
             y2 = h
-
         py1 = max(0, y1 - pad_y)
         py2 = min(h, y2 + pad_y)
-        px1 = max(0, 0)
-        px2 = min(w, w)
-        strip = inner_bgr[py1:py2, px1:px2]
+        strip = inner_bgr[py1:py2, 0:w]
         if pad_x_px > 0:
-            strip = cv2.copyMakeBorder(
-                strip, 0, 0, pad_x_px, pad_x_px, cv2.BORDER_REPLICATE
-            )
+            strip = cv2.copyMakeBorder(strip, 0, 0, pad_x_px, pad_x_px, cv2.BORDER_REPLICATE)
         crops.append((py1, py2, strip))
-
     return crops
+
+
+def slice_21_lines(
+    inner_bgr: np.ndarray,
+    expected_lines: int = 0,
+    pad_y_frac: float = 0.16,
+    pad_x_px: int = 18,
+) -> List[Tuple[int, int, np.ndarray]]:
+    return slice_adaptive_lines(inner_bgr, expected_lines=expected_lines, pad_y_frac=pad_y_frac, pad_x_px=pad_x_px)
 
 
 def process_folder(input_dir: Path, output_dir: Path, expected_lines: int) -> None:
@@ -151,7 +191,7 @@ def process_folder(input_dir: Path, output_dir: Path, expected_lines: int) -> No
             cv2.imwrite(str(page_out / f"{page_id}_inner.png"), inner_bgr)
 
             for i, (ly1, ly2, strip) in enumerate(
-                slice_21_lines(inner_bgr, expected_lines=expected_lines), start=1
+                slice_adaptive_lines(inner_bgr, expected_lines=expected_lines), start=1
             ):
                 line_file = page_out / f"{page_id}_line_{i:02d}.png"
                 cv2.imwrite(str(line_file), strip)
@@ -162,14 +202,14 @@ def process_folder(input_dir: Path, output_dir: Path, expected_lines: int) -> No
     with (output_dir / "manifest.json").open("w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
     text_pages = sum(1 for r in manifest if r["is_text_page"])
-    print(f"Processed {len(manifest)} pages: {text_pages} text pages sliced into {expected_lines} padded lines.")
+    print(f"Processed {len(manifest)} pages: {text_pages} text pages sliced adaptively (no fixed 21-line cap).")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Crop inner text box and extract 21 padded manuscript lines.")
+    parser = argparse.ArgumentParser(description="Crop inner text box and extract adaptive padded manuscript lines.")
     parser.add_argument("--input-dir", type=Path, required=True, help="Directory of raw page_*.jpg scans")
     parser.add_argument("--output-dir", type=Path, required=True, help="Directory for cropped pages and lines")
-    parser.add_argument("--lines", type=int, default=21, help="Expected ruled lines per page (default: 21)")
+    parser.add_argument("--lines", type=int, default=0, help="0 = adaptive auto-detect per page (default), or fixed count")
     args = parser.parse_args()
     process_folder(args.input_dir, args.output_dir, args.lines)
 

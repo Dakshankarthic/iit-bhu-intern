@@ -6,7 +6,7 @@ Converts raw unspaced OCR lines into clean, readable Devanagari text:
 2. Verse punctuation spacing (`।` and `॥` + verse numbers).
 3. Optional lexicon-guided dynamic-programming word segmentation built from verified
    reference vocabulary (plus Awadhi/Ramcharitmanas corpus) without altering recognized glyphs.
-4. Quality audit flags for line count mismatches (!= 21 lines) or truncated lines.
+4. Quality audit flags for fragmented/truncated lines (no fixed 21-line penalty).
 """
 
 from __future__ import annotations
@@ -105,8 +105,6 @@ def format_readable_page(raw_text: str, log_probs: Dict[str, float], max_len: in
         formatted_lines.append(cleaned)
 
     flags: List[str] = []
-    if len(raw_lines) != 21:
-        flags.append(f"line_count={len(raw_lines)} (expected 21)")
     if short_lines >= 3:
         flags.append(f"fragmented_lines={short_lines}")
 

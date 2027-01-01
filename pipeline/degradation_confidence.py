@@ -514,8 +514,6 @@ def analyze_image(image_path: Path, is_synthetic: bool = False) -> Dict[str, obj
             if layout_type == "Full-Text":
                 l_pen = 0.0
                 l_pen += clamp(line_cv * 120.0, 0.0, 30.0)
-                if detected_lines != 21:
-                    l_pen += clamp(abs(detected_lines - 21) * 4.0, 0.0, 25.0)
                 if fft_21 < 0.70:
                     l_pen += clamp((0.70 - fft_21) * 40.0, 0.0, 20.0)
                 layout_score = round(clamp(100.0 - l_pen), 2)
@@ -637,8 +635,7 @@ def analyze_ocr_text(text: str, layout_type: Optional[str] = None, audit_entry: 
         if layout_type in ("Mixed (Image + Text)", "Sparse / Closing Text"):
             audit_layout_score = round(clamp(100.0 - sl * 6.0), 2)
         else:
-            dev = abs(lc - 21)
-            audit_layout_score = round(clamp(100.0 - dev * 4.5 - sl * 3.0), 2)
+            audit_layout_score = round(clamp(100.0 - sl * 3.0), 2)
 
     return {
         "ocr_lines": n_lines,
@@ -1120,12 +1117,12 @@ def run_pipeline(args: argparse.Namespace) -> None:
         if lc <= 8:
             layout_label = "Sparse / Closing Text (Text-Only)"
             ocr_info = analyze_ocr_text(primary_ocr[pg], layout_type="Sparse / Closing Text", audit_entry=aud)
-        elif lc == 21 and int(ocr_info["ocr_short_lines"]) == 0:
-            layout_label = "21-Line Clean (Text-Only)"
-        elif 20 <= lc <= 26:
-            layout_label = "Line-Split / Flagged (Text-Only)"
+        elif int(ocr_info["ocr_short_lines"]) == 0:
+            layout_label = "Multi-Line Clean (Text-Only)"
+        elif int(ocr_info["ocr_short_lines"]) <= 2:
+            layout_label = "Minor Short Lines (Text-Only)"
         else:
-            layout_label = "Outlier Line Count (Text-Only)"
+            layout_label = "Fragmented Lines (Text-Only)"
         row: Dict[str, object] = {
             "page": pg,
             "file": f"{pg}.txt",
