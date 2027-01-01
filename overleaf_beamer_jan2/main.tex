@@ -36,15 +36,15 @@
 \usepackage{array}
 \usepackage{multirow}
 
-% --- Custom Footline Page Numbers (Exact Match to Dec 7 Deck) ---
+% --- High-Contrast Bold Footline Page Numbers ---
 \setbeamertemplate{footline}{
   \leavevmode%
   \hbox{%
-  \begin{beamercolorbox}[wd=.8\paperwidth,ht=2.25ex,dp=1ex,left]{author in head/foot}%
+  \begin{beamercolorbox}[wd=.82\paperwidth,ht=2.45ex,dp=1.1ex,left]{author in head/foot}%
     \hspace*{2ex}\insertshorttitle
   \end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
-    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}
+  \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.45ex,dp=1.1ex,right]{date in head/foot}%
+    \textbf{\insertframenumber{} / \inserttotalframenumber}\hspace*{2ex}
   \end{beamercolorbox}}%
   \vskip0pt%
 }
@@ -52,8 +52,8 @@
 
 \graphicspath{{images/}}
 
-\title[Kanchana Chitra Ramayana OCR --- DevaCTC-HTR (Jan 2, 2027)]{Kanchana Chitra Ramayana Manuscript OCR}
-\subtitle{DevaCTC-HTR Architecture, Degradation Categorization, Calibrated Confidence \& Path to 91.14\%\\1,046 Restored Folios $\mid$ 335 Verified GT Lines $\mid$ First Paper Draft (Methodology + Results)}
+\title[Kanchana Chitra Ramayana OCR --- DevaCTC-HTR (Jan 2, 2027)]{Page-Specific Degradation Categorization \& Calibrated Confidence}
+\subtitle{Kanchana Chitra Ramayana Manuscript OCR --- Pure \texttt{DevaCTC-HTR} Results \& First Paper Draft\\1,046 Restored Folios $\mid$ 335 Verified GT Lines $\mid$ Methodology + Experimental Results}
 \author[Dakshan Karthic]{Dakshan Karthic\\Mentored by Dr.\ Indra Deep Mastan --- IIT (BHU) Varanasi}
 \date{January 2, 2027}
 
@@ -65,28 +65,28 @@
 \end{frame}
 
 % ==================== SLIDE 2: OUTLINE ====================
-\begin{frame}{Outline}{Pure DevaCTC-HTR Flow, Math, Deliverable 1, Deliverable 2 \& Visual Outputs}
+\begin{frame}{Outline}{Main Focus First: Degradation Categorization \& Category-Wise Confidence}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \textbf{\color{NavyBlue}Context, Math \& Model Flow (Slides 3--8)}
+      \textbf{\color{NavyBlue}Main Focus: Categorization \& Confidence (Slides 3--9)}
       \begin{enumerate}
         \item What is updated (Dec 7 $\rightarrow$ Jan 2, 2027)
-        \item Mathematical problem formulation
-        \item Models used \& external baselines
-        \item End-to-end \texttt{DevaCTC-HTR} architecture
-        \item Layer-by-layer tensor output shapes
-        \item Core math: DW/PW conv, SVTR, CTC, Viterbi
-      \end{enumerate}
-      \vspace{0.3cm}
-      \textbf{\color{NavyBlue}Deliverable 1: Categorization \& Confidence (Slides 9--14)}
-      \begin{enumerate}
-        \setcounter{enumi}{6}
         \item 3-stage layout-first categorization
         \item Physical thresholds \& 1,046-folio counts
         \item Corpus coverage \& visual folio examples
         \item Heuristic audit \& miscalibration proof
         \item Empirical Bayes calibration \& LOPO CV
         \item Master category-wise confidence table
+      \end{enumerate}
+      \vspace{0.25cm}
+      \textbf{\color{NavyBlue}Pure \texttt{DevaCTC-HTR} Model \& Math (Slides 10--14)}
+      \begin{enumerate}
+        \setcounter{enumi}{7}
+        \item Mathematical problem formulation
+        \item Models used \& external baselines
+        \item \texttt{DevaCTC-HTR} flow \& Monotonic CTC
+        \item Layer-by-layer tensor output shapes
+        \item Core math: DW/PW conv, SVTR, CTC, Viterbi
       \end{enumerate}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -99,16 +99,17 @@
         \item SOTA leaderboard \& post-proc.\ ablation
         \item Unpadded \texttt{R2} vs.\ Padded + \texttt{R3} (91.14\% ceiling)
       \end{enumerate}
-      \vspace{0.3cm}
-      \textbf{\color{NavyBlue}Visual Outputs \& Closing (Slides 20--26)}
+      \vspace{0.25cm}
+      \textbf{\color{NavyBlue}Diverse Visual Outputs \& Closing (Slides 20--28)}
       \begin{enumerate}
         \setcounter{enumi}{17}
-        \item Preprocessed padded line strips (\texttt{p010}, \texttt{p012})
-        \item Input vs.\ \texttt{DevaCTC-HTR} output (\texttt{p010}, \texttt{p012})
-        \item Line-band overlay gallery (\texttt{p010, p012, p024})
-        \item 4-way model diff \& readability before/after
-        \item Paper draft status \& 3 decisions
-        \item References \& Thank You
+        \item Padded line strips (\texttt{p010}, \texttt{p012})
+        \item Input vs.\ Output (\texttt{p010}, \texttt{p012})
+        \item Input vs.\ Output (\texttt{p016}, \texttt{p020})
+        \item Line-band overlays (\texttt{p010, p012, p024})
+        \item 4-way model diffs (\texttt{p010, p024})
+        \item Corpus progression (\texttt{p300}--\texttt{p1036}) \& Viterbi
+        \item Paper draft status, 3 decisions \& References
       \end{enumerate}
     \end{column}
   \end{columns}
@@ -122,13 +123,13 @@
     \toprule
     \textbf{Area} & \textbf{Old Deck (Dec 7, 2026)} & \textbf{New Update (Jan 2, 2027)} \\
     \midrule
+    \textbf{Main Focus} & General OCR audit \& synthetic curve & \textbf{Page-specific degradation categorization + calibrated category confidence} \\
+    \rowcolor{LightBG}
     \textbf{Ground Truth} & 4 Balakanda pages (84 lines, training pool) & \textbf{\textsc{KCR-Eval-20}: 20 pgs, 335 lines, 15,990 ch}, 7 Kandas, 5 annotators (99.7\% edited) \\
+    \textbf{Proposed Model} & Listed CNN-BiLSTM inside \texttt{ppocrv6} recog. & \textbf{Pure \texttt{DevaCTC-HTR}:} \texttt{BLLA} 1.26M (BiLSTM) + \texttt{LCNetV4+LightSVTR+CTC} 3.06M \\
     \rowcolor{LightBG}
-    \textbf{Proposed Model} & Listed CNN-BiLSTM inside \texttt{ppocrv6} recog. & \textbf{Corrected pure \texttt{DevaCTC-HTR}:} \texttt{BLLA} 1.26M (BiLSTM) + \texttt{LCNetV4+LightSVTR+CTC} 3.06M (no BiLSTM in recog.) \\
     \textbf{Best Score} & \texttt{DevaCTC-R2}: 83.21\% (4-pg pool only) & \textbf{80.13\% Dip $\rightarrow$ 83.75\% Scribe-Post} (7 T2); \textbf{82.60\%} full 8 T2 (+6.20 pts, 0 loops) \\
-    \rowcolor{LightBG}
     \textbf{External Baselines} & \texttt{Qwen2.5-VL-3B} only (\texttt{IndicOCR} gated) & \textbf{5 models on L4 \texttt{bf16}:} \texttt{IndicOCR} (48.77\% on 20/20, 2 loops), \texttt{Mitra}, \texttt{Qwen2.5-VL-S}, \texttt{Gemma-3-4B-S}, \texttt{Tesseract 5} \\
-    \textbf{Categorization} & Qualitative 4-row page description & \textbf{Automated 1,046-scan audit} (39 metrics/folio, 20/20 = 100\% human match) \\
     \rowcolor{LightBG}
     \textbf{21-Line Penalty} & Fixed 21-line cap \& $<21$-line flags & \textbf{All fixed 21-line penalties removed} (adaptive peak slicer + layout-first routing) \\
     \textbf{Confidence} & Uncalibrated heuristic weights & \textbf{Empirical Bayes ($\lambda=2.0$):} \texttt{DevaCTC-R2} MAE \textbf{9.92 $\rightarrow$ 2.48 pts ($-75.0\%$)} \\
@@ -138,152 +139,8 @@
   \end{tabular}}
 \end{frame}
 
-% ==================== SLIDE 4: MATHEMATICAL PROBLEM FORMULATION ====================
-\begin{frame}{Mathematical Problem Formulation}{Hierarchical Folio Decomposition With Zero Fixed 21-Line Cap}
-  Given a raw scanned manuscript capture $I \in \mathbb{R}^{H \times W \times 3}$ (${\sim}1700 \times 2200$\,px), determine its hierarchical decomposition $\mathcal{T}(I)$:
-  \[
-    \mathcal{T}(I) = \Big\{ \mathcal{R}_{\text{border}},\; \mathcal{R}_{\text{stamp}},\; \mathcal{R}_{\text{inner}},\; \left\{\mathcal{L}_{j}\right\}_{j=1}^{M(I)},\; \left\{\mathcal{W}_{j,p}\right\},\; \left\{\mathcal{G}_{j,p,q}\right\} \Big\}
-  \]
-  \vspace{-0.1cm}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \textbf{\color{NavyBlue}Adaptive Inner Frame \& Line Strips}
-      \begin{itemize}
-        \item \textbf{Inner text box:} $\mathcal{R}_{\text{inner}} = [x_1, x_2] \times [y_1, y_2]$ strips ornate borders $\mathcal{R}_{\text{border}}$ and margin stamps $\mathcal{R}_{\text{stamp}}$.
-        \item \textbf{Page-level safe pad:} $+26$\,px outside ruling box.
-        \item \textbf{Variable line count $M(I)$:} detected adaptively per page (zero $M \neq 21$ penalty on \textit{Mixed} or \textit{Sparse}).
-        \item \textbf{Padded line strip:}
-          \[
-            \mathcal{L}_j = \mathcal{R}_{\text{inner}}[y_j^{\text{top}} - \Delta_y : y_j^{\text{bot}} + \Delta_y,\; x_1 - \Delta_x : x_2 + \Delta_x]
-          \]
-          with $\Delta_y = 0.16\,h_j$ and $\Delta_x = 18$\,px replicate padding.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \textbf{\color{NavyBlue}Spectral-Geometric Routing Signals}
-      \begin{itemize}
-        \item Horizontal Sobel-X gradient row projection profile:
-          \[
-            p(y) = \frac{1}{W_{\text{in}}} \sum_{x=x_1}^{x_2} \left|\frac{\partial I_{\text{gray}}}{\partial x}(x,y)\right|
-          \]
-        \item Periodic line-band energy ($f \in [18, 24]$):
-          \[
-            F_{21} = \max_{f \in [18,24]} \frac{|\mathcal{F}\{\tilde{p}\}(f)|}{N_y / 2}
-          \]
-        \item Interline ink overlap (valley-to-peak ratio):
-          \[
-            v_p = \frac{P_{15}(\hat{p})}{P_{90}(\hat{p}) + \epsilon}
-          \]
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ==================== SLIDE 5: MODELS USED & BENCHMARKED ====================
-\begin{frame}{Models Used \& External Baselines Benchmarked}{Pure \texttt{DevaCTC-HTR} Proposed System vs.\ 7 Independent Baselines}
-  \centering
-  \resizebox{0.98\textwidth}{!}{%
-  \begin{tabular}{lllrll}
-    \toprule
-    \textbf{Role} & \textbf{Model} & \textbf{Core Architecture} & \textbf{Params} & \textbf{Decoding} & \textbf{Loop Risk?} \\
-    \midrule
-    \textbf{\color{AccentTeal}Ours (Stage 1)} & \texttt{BLLA} + Adaptive Slicer & CNN + GroupNorm + 2D BiLSTM & 1.26M & Heatmap / Valley & \textbf{\color{AccentTeal}None} \\
-    \textbf{\color{AccentTeal}Ours (Stage 2)} & \textbf{\texttt{DevaCTC-HTR R2}} & \texttt{LCNetV4 + LightSVTR + CTC} & \textbf{3.06M} & \textbf{Monotonic CTC} & \textbf{\color{AccentTeal}None (0\%)} \\
-    \rowcolor{LightBG}
-    Ext.\ Baseline & \texttt{PP-OCRv6 small} (0-shot) & Same backbone, unadapted 81-ch & 3.06M & Monotonic CTC & None (0\%) \\
-    Ext.\ Baseline & \texttt{bodhan-ai/indic-ocr} & \texttt{IndicDocLayout} + \texttt{Qwen3.5} VLM & Multi-B & Autoregressive & \textcolor{AccentRed}{\textbf{Yes (2/20 pgs)}} \\
-    \rowcolor{LightBG}
-    Ext.\ Baseline & \texttt{Surya Random-50} & Layout + Vision Encoder-Decoder & ${\sim}$400M+ & Autoregressive & Moderate \\
-    Ext.\ Baseline & \texttt{Tesseract 5} (\texttt{hin+san}) & Classical Line Finder + 1D LSTM & ${\sim}$15M & CTC & None \\
-    \rowcolor{LightBG}
-    Ext.\ Baseline & \texttt{Mitra-Sanskrit-OCR-HTR} & Historical Sanskrit VLM / LoRA & Multi-B & Autoregressive & EOS bug (14/20 empty) \\
-    Ext.\ Baseline & \texttt{Qwen2.5-VL-Sanskrit} & ViT + \texttt{Qwen2.5} Decoder (\texttt{bf16}) & ${\sim}$7B & Autoregressive & Yes \\
-    \rowcolor{LightBG}
-    Ext.\ Baseline & \texttt{Gemma-3-4B-Sanskrit} & SigLIP + \texttt{Gemma-3} (\texttt{bf16}) & ${\sim}$4B & Autoregressive & \textcolor{AccentRed}{\textbf{Severe loops}} \\
-    \bottomrule
-  \end{tabular}}
-  \vspace{0.28cm}
-  \footnotesize \textbf{\color{NavyBlue}Key Positioning:} External VLMs (\texttt{IndicOCR}, \texttt{Qwen2.5-VL}, \texttt{Gemma-3-4B}) are strictly \textbf{comparison baselines}, never merged into our model. Our proposed system is pure \textbf{\texttt{DevaCTC-HTR}} ($\mathbf{4.32\text{M}}$ total inference parameters).
-\end{frame}
-
-% ==================== SLIDE 6: END-TO-END FLOWCHART ====================
-\begin{frame}{End-to-End Flow of Our Proposed \texttt{DevaCTC-HTR} Pipeline}{From Raw RGB Manuscript Scan to Word-Spaced Text \& Calibrated Confidence}
-  \centering
-  \includegraphics[width=0.98\textwidth,height=0.73\textheight,keepaspectratio]{fig5_architecture_flowchart.png}
-  \vspace{0.1cm}
-  \footnotesize Proposed model-only flow: Adaptive Layout Routing $\rightarrow$ Padded Line Extraction $\rightarrow$ \texttt{LCNetV4 + LightSVTR + CTC} (3.06M, no BiLSTM in recog.) $\rightarrow$ Diplomatic Post-Processing + \texttt{U+094D} Viterbi Spacing + Calibrated Confidence.
-\end{frame}
-
-% ==================== SLIDE 7: EXACT LAYER & TENSOR OUTPUT SHAPES ====================
-\begin{frame}{\texttt{DevaCTC-HTR}: Layer-by-Layer Tensor Output Shapes}{Exact Weights Verified From \texttt{model.safetensors} (Kraken 7.2 \texttt{BLLA} + \texttt{PP-OCRv6 small})}
-  \centering
-  \resizebox{0.98\textwidth}{!}{%
-  \begin{tabular}{lllr}
-    \toprule
-    \textbf{Network / Stage} & \textbf{Exact Operations} & \textbf{Output Tensor Shape} & \textbf{Params} \\
-    \midrule
-    \multicolumn{4}{l}{\textbf{\color{NavyBlue}Network A --- \texttt{BLLA} Line Segmenter (Total: 1,261,605 params, 5.05\,MB)}} \\
-    \midrule
-    Input Page & RGB manuscript scan (height-normalized) & $(3,\; 1800,\; W)$ & --- \\
-    CNN + GroupNorm & $C_0$ ($7{\times}7, s{=}2$) $\rightarrow$ $C_2$ ($3{\times}3, s{=}2$) $\rightarrow$ $C_4, C_6, C_8$ & $(256,\; H/4,\; W/4)$ & $\sim$0.5M \\
-    2D BiLSTM Stack & \texttt{Lbx}$(L_{10})$ $\rightarrow$ \texttt{Lby}$(L_{11})$ $\rightarrow$ $C_{12}(1{\times}1)$ $\rightarrow$ \texttt{Lby}$(L_{14})$ $\rightarrow$ \texttt{Lbx}$(L_{15})$ & $(32,\; H/4,\; W/4)$ & $\sim$0.76M \\
-    Heatmap Head ($l_{16}$) & 5 maps: start, end, topline, text, paragraph & $(5,\; H/4,\; W/4)$ & 325 \\
-    \midrule
-    \multicolumn{4}{l}{\textbf{\color{AccentTeal}Network B --- \texttt{PP-OCRv6 small} Recognizer (Total: 3,056,348 inference params, 12.29\,MB)}} \\
-    \midrule
-    Input Line Strip & Padded Devanagari line strip (height 96\,px) & $(3,\; 96,\; W)$ & --- \\
-    \texttt{conv1} Stem & \texttt{stem1} $\rightarrow$ \texttt{stem2a/2b} $\rightarrow$ \texttt{stem3} $\rightarrow$ \texttt{stem4} & $(48, 48, W/2) \rightarrow (96, 24, W/4)$ & 57,653 \\
-    \texttt{blocks2--3} & MetaFormer: DW $3{\times}3$ + PW $1{\times}1$ + SE attn & $(96,\; 12,\; W/4)$ & 123,972 \\
-    \texttt{blocks4} (7 blks) & Downsample + rep\_dw $3{\times}3$ + $1{\times}1$ expand/compress & $(192,\; 6,\; W/4)$ & 1,033,411 \\
-    \texttt{blocks5} (3 blks) & Downsample + rep\_dw $3{\times}3$ + $1{\times}1$ expand/compress & $(384,\; 3,\; W/4)$ & 1,503,659 \\
-    Neck: \texttt{LightSVTR} & \texttt{conv\_reduce} + \texttt{skip\_conv} + DW $1{\times}7$ + 2$\times$ SVTR Attn & $(W/4,\; 120)$ & 327,723 \\
-    Inference Head: CTC & Linear \texttt{head.fc}: $120 \rightarrow C$ ($81$+blank base; union R2) & $(W/4,\; C)$ & 9,922 \\
-    \textit{Aux.\ NRTR (train only)} & \textit{Autoregressive Transformer regularizer (discarded at inf.)} & \textit{dropped} & \textit{$\sim$9.7M} \\
-    \bottomrule
-  \end{tabular}}
-\end{frame}
-
-% ==================== SLIDE 8: CORE MATHEMATICAL OPERATIONS ====================
-\begin{frame}{Core Mathematical Operations Inside \texttt{DevaCTC-HTR}}{Why Compact Convolutions, Self-Attention, CTC \& Viterbi Work Together}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \textbf{\color{NavyBlue}1.\ Depthwise ($3{\times}3$) + Pointwise ($1{\times}1$) Conv}
-      \[
-        Y_c^{\text{DW}}(i,j) = \sum_{u,v=-1}^{1} K_c(u,v)\,X_c(i+u, j+v)
-      \]
-      \[
-        Y_o^{\text{PW}}(i,j) = \sum_{c=1}^{C_{\text{in}}} W_{o,c}\,Y_c^{\text{DW}}(i,j)
-      \]
-      \footnotesize Separates spatial stroke detection from channel mixing; cuts FLOPs by $\sim 8\times$ vs.\ standard $3{\times}3$ conv.
-
-      \vspace{0.28cm}
-      \textbf{\color{NavyBlue}2.\ \texttt{LightSVTR} Self-Attention Neck}
-      \[
-        \text{Attn}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
-      \]
-      \footnotesize With DW $1{\times}7$ local conv before 2 Transformer blocks ($d{=}120$, MLP $120{\rightarrow}240{\rightarrow}120$), every slice attends to thin matras and full-line context.
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \textbf{\color{AccentTeal}3.\ Monotonic CTC Alignment \& Loss}
-      \[
-        P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^{t},
-        \qquad
-        \mathcal{L}_{\text{CTC}} = -\ln P(Y^* \mid X)
-      \]
-      \footnotesize Collapses repeated tokens and removes blanks $\varnothing$ (e.g., $b\text{-}b\text{-}\varnothing\text{-}a\text{-}r \rightarrow bar$); guarantees left-to-right monotonic output (\textbf{0\% loops}).
-
-      \vspace{0.28cm}
-      \textbf{\color{AccentTeal}4.\ Virama-Safe (\texttt{U+094D}) Viterbi DP}
-      \[
-        V[i] = \max_{\substack{j \in [i-L,\, i-1] \\ (j,i)\text{ valid}}} \Big( V[j] + \ln P(s_{j:i}) \Big)
-      \]
-      \footnotesize Forbids splits after halant (\texttt{U+094D}) or before matras (\texttt{U+093E--094D}), achieving \textbf{0.00\% character loss} on \textit{scriptio continua}.
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ==================== SLIDE 9: DELIVERABLE 1 - 3-STAGE CATEGORIZATION ====================
-\begin{frame}{Deliverable 1: 3-Stage Layout-First Categorization}{Deterministic Audit With Zero $<$21-Line Penalties (\texttt{degradation\_confidence.py})}
+% ==================== SLIDE 4: MAIN FOCUS 1 - 3-STAGE CATEGORIZATION ====================
+\begin{frame}{Main Focus (1/6): 3-Stage Layout-First Categorization}{Deterministic Audit With Zero $<$21-Line Penalties (\texttt{degradation\_confidence.py})}
   \centering
   \resizebox{0.96\textwidth}{!}{%
   \begin{tikzpicture}[
@@ -323,8 +180,8 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 10: EXACT THRESHOLDS (DEDICATED FULL-WIDTH TABLE) ====================
-\begin{frame}{Deliverable 1: Physical Degradation Thresholds \& 1,046-Folio Counts}{Dedicated Full-Width Priority Table (Multi-Label Tags $\rightarrow$ 1 Primary Category)}
+% ==================== SLIDE 5: MAIN FOCUS 2 - EXACT THRESHOLDS ====================
+\begin{frame}{Main Focus (2/6): Physical Degradation Thresholds \& 1,046-Folio Counts}{Dedicated Full-Width Priority Table (Multi-Label Tags $\rightarrow$ 1 Primary Category)}
   \centering
   \resizebox{0.97\textwidth}{!}{%
   \begin{tabular}{cllrr}
@@ -350,8 +207,8 @@
   \end{tabular}}
 \end{frame}
 
-% ==================== SLIDE 11: CORPUS COVERAGE & FOLIO EXAMPLES ====================
-\begin{frame}{Deliverable 1: Corpus Coverage \& Visual Folio Separation}{521 Text-Bearing Folios Audited Across 8 Categories (+525 Artwork Skipped)}
+% ==================== SLIDE 6: MAIN FOCUS 3 - CORPUS COVERAGE ====================
+\begin{frame}{Main Focus (3/6): Corpus Coverage \& Visual Folio Separation}{521 Text-Bearing Folios Audited Across 8 Categories (+525 Artwork Skipped)}
   \begin{columns}[T]
     \begin{column}{0.59\textwidth}
       \centering
@@ -371,8 +228,8 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 12: HEURISTIC CONFIDENCE AUDIT ====================
-\begin{frame}{Deliverable 1: Heuristic Confidence Audit \& Miscalibration}{Legacy Hand-Picked Weights Invert True \texttt{DevaCTC-HTR} Accuracy ($r = -0.444$)}
+% ==================== SLIDE 7: MAIN FOCUS 4 - HEURISTIC AUDIT ====================
+\begin{frame}{Main Focus (4/6): Heuristic Confidence Audit \& Miscalibration}{Legacy Hand-Picked Weights Invert True \texttt{DevaCTC-HTR} Accuracy ($r = -0.444$)}
   \begin{columns}[T]
     \begin{column}{0.47\textwidth}
       \textbf{\color{NavyBlue}Legacy 3-Signal Formula (Zero $<$21-Line Penalty)}
@@ -409,8 +266,8 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 13: EMPIRICAL BAYES CALIBRATION ====================
-\begin{frame}{Deliverable 1: Empirical Bayes Calibration \& LOPO Validation}{Shrinkage Cuts \texttt{DevaCTC-HTR R2} Confidence MAE From 9.92 to 2.48 pts ($-75.0\%$)}
+% ==================== SLIDE 8: MAIN FOCUS 5 - EMPIRICAL BAYES ====================
+\begin{frame}{Main Focus (5/6): Empirical Bayes Calibration \& LOPO Validation}{Shrinkage Cuts \texttt{DevaCTC-HTR R2} Confidence MAE From 9.92 to 2.48 pts ($-75.0\%$)}
   \[
     \hat{c}_k = \frac{n_k \cdot \bar{y}_k + \lambda \cdot \bar{y}_g}{n_k + \lambda}
     \qquad (\lambda = 2.0 \text{ shrinkage toward global corpus mean } \bar{y}_g)
@@ -437,8 +294,8 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 14: MASTER CATEGORY TABLE ====================
-\begin{frame}{Deliverable 1: Master Category-Wise Table (1,046 Folios + Shrunk $\hat{c}_k$)}{Dedicated Full-Width Table Pairing Real \textsc{KCR-Eval-20} Accuracy With Calibrated \texttt{DevaCTC-HTR}}
+% ==================== SLIDE 9: MAIN FOCUS 6 - MASTER CATEGORY TABLE ====================
+\begin{frame}{Main Focus (6/6): Master Category-Wise Table (1,046 Folios + Shrunk $\hat{c}_k$)}{Dedicated Full-Width Table Pairing Real \textsc{KCR-Eval-20} Accuracy With Calibrated \texttt{DevaCTC-HTR}}
   \centering
   \resizebox{0.98\textwidth}{!}{%
   \begin{tabular}{lrrrrrrrr}
@@ -464,6 +321,157 @@
   \end{tabular}}
   \vspace{0.22cm}
   \footnotesize *Excludes \texttt{page\_004} loop collapse ($-737.2\%$). \texttt{DevaCTC-HTR R2} padded inference on the 12 unseen Tier-1 pages (\textit{Mixed} incl.) and 84 missing corpus folios is the top remaining run.
+\end{frame}
+
+% ==================== SLIDE 10: MATHEMATICAL PROBLEM FORMULATION ====================
+\begin{frame}{Mathematical Problem Formulation}{Hierarchical Folio Decomposition With Zero Fixed 21-Line Cap}
+  Given a raw scanned manuscript capture $I \in \mathbb{R}^{H \times W \times 3}$ (${\sim}1700 \times 2200$\,px), determine its hierarchical decomposition $\mathcal{T}(I)$:
+  \[
+    \mathcal{T}(I) = \Big\{ \mathcal{R}_{\text{border}},\; \mathcal{R}_{\text{stamp}},\; \mathcal{R}_{\text{inner}},\; \left\{\mathcal{L}_{j}\right\}_{j=1}^{M(I)},\; \left\{\mathcal{W}_{j,p}\right\},\; \left\{\mathcal{G}_{j,p,q}\right\} \Big\}
+  \]
+  \vspace{-0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}Adaptive Inner Frame \& Line Strips}
+      \begin{itemize}
+        \item \textbf{Inner text box:} $\mathcal{R}_{\text{inner}} = [x_1, x_2] \times [y_1, y_2]$ strips ornate borders $\mathcal{R}_{\text{border}}$ and margin stamps $\mathcal{R}_{\text{stamp}}$.
+        \item \textbf{Page-level safe pad:} $+26$\,px outside ruling box.
+        \item \textbf{Variable line count $M(I)$:} detected adaptively per page (zero $M \neq 21$ penalty).
+        \item \textbf{Padded line strip:}
+          \[
+            \mathcal{L}_j = \mathcal{R}_{\text{inner}}[y_j^{\text{top}} - \Delta_y : y_j^{\text{bot}} + \Delta_y,\; x_1 - \Delta_x : x_2 + \Delta_x]
+          \]
+          with $\Delta_y = 0.16\,h_j$ and $\Delta_x = 18$\,px replicate padding.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}Spectral-Geometric Routing Signals}
+      \begin{itemize}
+        \item Horizontal Sobel-X gradient row projection profile:
+          \[
+            p(y) = \frac{1}{W_{\text{in}}} \sum_{x=x_1}^{x_2} \left|\frac{\partial I_{\text{gray}}}{\partial x}(x,y)\right|
+          \]
+        \item Periodic line-band energy ($f \in [18, 24]$):
+          \[
+            F_{21} = \max_{f \in [18,24]} \frac{|\mathcal{F}\{\tilde{p}\}(f)|}{N_y / 2}
+          \]
+        \item Interline ink overlap (valley-to-peak ratio):
+          \[
+            v_p = \frac{P_{15}(\hat{p})}{P_{90}(\hat{p}) + \epsilon}
+          \]
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 11: MODELS USED & BENCHMARKED ====================
+\begin{frame}{Models Used \& External Baselines Benchmarked}{Pure \texttt{DevaCTC-HTR} Proposed System vs.\ 7 Independent Baselines}
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tabular}{lllrll}
+    \toprule
+    \textbf{Role} & \textbf{Model} & \textbf{Core Architecture} & \textbf{Params} & \textbf{Decoding} & \textbf{Loop Risk?} \\
+    \midrule
+    \textbf{\color{AccentTeal}Ours (Stage 1)} & \texttt{BLLA} + Adaptive Slicer & CNN + GroupNorm + 2D BiLSTM & 1.26M & Heatmap / Valley & \textbf{\color{AccentTeal}None} \\
+    \textbf{\color{AccentTeal}Ours (Stage 2)} & \textbf{\texttt{DevaCTC-HTR R2}} & \texttt{LCNetV4 + LightSVTR + CTC} & \textbf{3.06M} & \textbf{Monotonic CTC} & \textbf{\color{AccentTeal}None (0\%)} \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{PP-OCRv6 small} (0-shot) & Same backbone, unadapted 81-ch & 3.06M & Monotonic CTC & None (0\%) \\
+    Ext.\ Baseline & \texttt{bodhan-ai/indic-ocr} & \texttt{IndicDocLayout} + \texttt{Qwen3.5} VLM & Multi-B & Autoregressive & \textcolor{AccentRed}{\textbf{Yes (2/20 pgs)}} \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{Surya Random-50} & Layout + Vision Encoder-Decoder & ${\sim}$400M+ & Autoregressive & Moderate \\
+    Ext.\ Baseline & \texttt{Tesseract 5} (\texttt{hin+san}) & Classical Line Finder + 1D LSTM & ${\sim}$15M & CTC & None \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{Mitra-Sanskrit-OCR-HTR} & Historical Sanskrit VLM / LoRA & Multi-B & Autoregressive & EOS bug (14/20 empty) \\
+    Ext.\ Baseline & \texttt{Qwen2.5-VL-Sanskrit} & ViT + \texttt{Qwen2.5} Decoder (\texttt{bf16}) & ${\sim}$7B & Autoregressive & Yes \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{Gemma-3-4B-Sanskrit} & SigLIP + \texttt{Gemma-3} (\texttt{bf16}) & ${\sim}$4B & Autoregressive & \textcolor{AccentRed}{\textbf{Severe loops}} \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{0.25cm}
+  \footnotesize \textbf{\color{NavyBlue}Key Positioning:} External VLMs (\texttt{IndicOCR}, \texttt{Qwen2.5-VL}, \texttt{Gemma-3-4B}) are strictly \textbf{comparison baselines}. Our proposed system is pure \textbf{\texttt{DevaCTC-HTR}} ($\mathbf{4.32\text{M}}$ total inference parameters).
+\end{frame}
+
+% ==================== SLIDE 12: END-TO-END FLOW & MONOTONIC CTC ====================
+\begin{frame}{End-to-End \texttt{DevaCTC-HTR} Flow \& What Monotonic CTC Means}{From Raw RGB Scan to Loop-Free Word-Spaced Devanagari}
+  \centering
+  \includegraphics[width=0.97\textwidth,height=0.62\textheight,keepaspectratio]{fig5_architecture_flowchart.png}
+  \vspace{0.22cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \footnotesize \textbf{\color{NavyBlue}What is \texttt{DevaCTC-HTR}?} HTR = \textit{Handwritten Text Recognition}. \texttt{DevaCTC-HTR} is our Devanagari CTC-based HTR pipeline (1.26M slicer + 3.06M \texttt{LCNetV4+LightSVTR+CTC}).
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \footnotesize \textbf{\color{AccentTeal}What is Monotonic CTC?} Reads strictly left-to-right in ONE forward pass (never jumps back to repeat text), collapsing repeats/blanks ($b\text{-}b\text{-}\varnothing\text{-}a\text{-}r \rightarrow bar$). \textbf{0\% loops!}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 13: EXACT LAYER & TENSOR OUTPUT SHAPES ====================
+\begin{frame}{\texttt{DevaCTC-HTR}: Layer-by-Layer Tensor Output Shapes}{Exact Weights Verified From \texttt{model.safetensors} (Kraken 7.2 \texttt{BLLA} + \texttt{PP-OCRv6 small})}
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tabular}{lllr}
+    \toprule
+    \textbf{Network / Stage} & \textbf{Exact Operations} & \textbf{Output Tensor Shape} & \textbf{Params} \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{\color{NavyBlue}Network A --- \texttt{BLLA} Line Segmenter (Total: 1,261,605 params, 5.05\,MB)}} \\
+    \midrule
+    Input Page & RGB manuscript scan (height-normalized) & $(3,\; 1800,\; W)$ & --- \\
+    CNN + GroupNorm & $C_0$ ($7{\times}7, s{=}2$) $\rightarrow$ $C_2$ ($3{\times}3, s{=}2$) $\rightarrow$ $C_4, C_6, C_8$ & $(256,\; H/4,\; W/4)$ & $\sim$0.5M \\
+    2D BiLSTM Stack & \texttt{Lbx}$(L_{10})$ $\rightarrow$ \texttt{Lby}$(L_{11})$ $\rightarrow$ $C_{12}(1{\times}1)$ $\rightarrow$ \texttt{Lby}$(L_{14})$ $\rightarrow$ \texttt{Lbx}$(L_{15})$ & $(32,\; H/4,\; W/4)$ & $\sim$0.76M \\
+    Heatmap Head ($l_{16}$) & 5 maps: start, end, topline, text, paragraph & $(5,\; H/4,\; W/4)$ & 325 \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{\color{AccentTeal}Network B --- \texttt{PP-OCRv6 small} Recognizer (Total: 3,056,348 inference params, 12.29\,MB)}} \\
+    \midrule
+    Input Line Strip & Padded Devanagari line strip (height 96\,px) & $(3,\; 96,\; W)$ & --- \\
+    \texttt{conv1} Stem & \texttt{stem1} $\rightarrow$ \texttt{stem2a/2b} $\rightarrow$ \texttt{stem3} $\rightarrow$ \texttt{stem4} & $(48, 48, W/2) \rightarrow (96, 24, W/4)$ & 57,653 \\
+    \texttt{blocks2--3} & MetaFormer: DW $3{\times}3$ + PW $1{\times}1$ + SE attn & $(96,\; 12,\; W/4)$ & 123,972 \\
+    \texttt{blocks4} (7 blks) & Downsample + rep\_dw $3{\times}3$ + $1{\times}1$ expand/compress & $(192,\; 6,\; W/4)$ & 1,033,411 \\
+    \texttt{blocks5} (3 blks) & Downsample + rep\_dw $3{\times}3$ + $1{\times}1$ expand/compress & $(384,\; 3,\; W/4)$ & 1,503,659 \\
+    Neck: \texttt{LightSVTR} & \texttt{conv\_reduce} + \texttt{skip\_conv} + DW $1{\times}7$ + 2$\times$ SVTR Attn & $(W/4,\; 120)$ & 327,723 \\
+    Inference Head: CTC & Linear \texttt{head.fc}: $120 \rightarrow C$ ($81$+blank base; union R2) & $(W/4,\; C)$ & 9,922 \\
+    \textit{Aux.\ NRTR (train only)} & \textit{Autoregressive Transformer regularizer (discarded at inf.)} & \textit{dropped} & \textit{$\sim$9.7M} \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% ==================== SLIDE 14: CORE MATHEMATICAL OPERATIONS ====================
+\begin{frame}{Core Mathematical Operations Inside \texttt{DevaCTC-HTR}}{Why Compact Convolutions, Self-Attention, CTC \& Viterbi Work Together}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}1.\ Depthwise ($3{\times}3$) + Pointwise ($1{\times}1$) Conv}
+      \[
+        Y_c^{\text{DW}}(i,j) = \sum_{u,v=-1}^{1} K_c(u,v)\,X_c(i+u, j+v)
+      \]
+      \[
+        Y_o^{\text{PW}}(i,j) = \sum_{c=1}^{C_{\text{in}}} W_{o,c}\,Y_c^{\text{DW}}(i,j)
+      \]
+      \footnotesize Separates spatial stroke detection from channel mixing; cuts FLOPs by $\sim 8\times$.
+
+      \vspace{0.28cm}
+      \textbf{\color{NavyBlue}2.\ \texttt{LightSVTR} Self-Attention Neck}
+      \[
+        \text{Attn}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+      \]
+      \footnotesize With DW $1{\times}7$ local conv before 2 Transformer blocks ($d{=}120$, MLP $120{\rightarrow}240{\rightarrow}120$).
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{AccentTeal}3.\ Monotonic CTC Alignment \& Loss}
+      \[
+        P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^{t},
+        \qquad
+        \mathcal{L}_{\text{CTC}} = -\ln P(Y^* \mid X)
+      \]
+      \footnotesize Collapses repeated tokens and removes blanks $\varnothing$; guarantees left-to-right monotonic output (\textbf{0\% loops}).
+
+      \vspace{0.28cm}
+      \textbf{\color{AccentTeal}4.\ Virama-Safe (\texttt{U+094D}) Viterbi DP}
+      \[
+        V[i] = \max_{\substack{j \in [i-L,\, i-1] \\ (j,i)\text{ valid}}} \Big( V[j] + \ln P(s_{j:i}) \Big)
+      \]
+      \footnotesize Forbids splits after halant (\texttt{U+094D}) or before matras (\texttt{U+093E--094D}); \textbf{0.00\% character loss}.
+    \end{column}
+  \end{columns}
 \end{frame}
 
 % ==================== SLIDE 15: SYNTHETIC AGING ====================
@@ -541,8 +549,6 @@
     Ext.\ \texttt{Gemma-3-4B-Sanskrit} & All 20/20 (15,990) & $-$6.44\% (106.44\%) & $-$6.29\% & $-$5.94\% & Hallucinated repetition loops \\
     \bottomrule
   \end{tabular}}
-  \vspace{0.2cm}
-  \footnotesize \textbf{Note:} External \texttt{IndicOCR} drops to \textbf{48.77\%} across all 20/20 pages due to 2 repetition loops, while \textbf{\texttt{DevaCTC-HTR R2}} achieves \textbf{83.75\%} (+17.38 pts over unadapted \texttt{PP-OCRv6}) with 0 loops at 3.06M params.
 \end{frame}
 
 % ==================== SLIDE 18: SOTA LEADERBOARD & POST-PROC ====================
@@ -566,7 +572,7 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 19: UNPADDED R2 VS PADDED + R3 CER ROADMAP ====================
+% ==================== SLIDE 19: UNPADDED R2 VS PADDED + R3 ====================
 \begin{frame}{Unpadded \texttt{R2} (19.87\% CER) vs.\ Padded Layout + \texttt{R3} ($\le$8.86\% CER)}{Padded Cropping = Preprocessing; \texttt{L1--L2} Synthetic Aging = Data Augmentation}
   \begin{columns}[T]
     \begin{column}{0.52\textwidth}
@@ -604,8 +610,8 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 20: VISUAL OUTPUT BEHIND - PADDED STRIPS ====================
-\begin{frame}{Visual Output: Adaptive Padded Line Strips (\texttt{page\_010} \& \texttt{page\_012})}{Deterministic Inner-Frame Crop + LAB-CLAHE + Safe Margins (Zero Edge Clipping)}
+% ==================== SLIDE 20: VISUAL OUTPUTS - PADDED STRIPS ====================
+\begin{frame}{Visual Output: Adaptive Padded Line Strips (\texttt{page\_010} \& \texttt{page\_012})}{Deterministic Inner-Frame Crop + LAB-CLAHE + Safe Margins}
   \centering
   \textbf{\color{NavyBlue}Grayscale Clean Crop --- \texttt{page\_010} (Lines 1--3, No Margin Stamp)}\\[0.2em]
   \includegraphics[width=0.95\textwidth,height=0.29\textheight,keepaspectratio]{page_010_lines_1_3.png}
@@ -615,84 +621,121 @@
   \includegraphics[width=0.95\textwidth,height=0.29\textheight,keepaspectratio]{page_012_lines_1_3.png}
 \end{frame}
 
-% ==================== SLIDE 21: VISUAL OUTPUT BEHIND - INPUT VS OUTPUT ====================
-\begin{frame}{Visual Output: Input Scan vs.\ Formatted \texttt{DevaCTC-HTR} Output}{Side-by-Side Results for Grayscale \texttt{page\_010} \& Color-Ruled \texttt{page\_012}}
+% ==================== SLIDE 21: VISUAL OUTPUTS - p010 & p012 ====================
+\begin{frame}{Visual Output: Input vs.\ Formatted \texttt{DevaCTC-HTR} Output (\texttt{page\_010}, \texttt{012})}{Side-by-Side Results for Grayscale \& Color-Ruled Folios}
   \centering
   \begin{columns}[T]
     \begin{column}{0.23\textwidth}
-      \centering
-      \textbf{\scriptsize Input \texttt{page\_010}}\\[0.15em]
+      \centering \textbf{\scriptsize Input \texttt{page\_010}}\\[0.15em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{page_010.jpg}
     \end{column}
     \begin{column}{0.23\textwidth}
-      \centering
-      \textbf{\scriptsize Output \texttt{page\_010}}\\[0.15em]
+      \centering \textbf{\scriptsize Output \texttt{page\_010}}\\[0.15em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{op_010.png}
     \end{column}
     \begin{column}{0.23\textwidth}
-      \centering
-      \textbf{\scriptsize Input \texttt{page\_012}}\\[0.15em]
+      \centering \textbf{\scriptsize Input \texttt{page\_012}}\\[0.15em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{page_012.jpg}
     \end{column}
     \begin{column}{0.23\textwidth}
-      \centering
-      \textbf{\scriptsize Output \texttt{page\_012}}\\[0.15em]
+      \centering \textbf{\scriptsize Output \texttt{page\_012}}\\[0.15em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{op_012.png}
     \end{column}
   \end{columns}
-  \vspace{0.2cm}
-  \footnotesize All 437 transcribed folios (\texttt{page\_006} to \texttt{page\_1045}) are browsable in \texttt{readable\_output\_v2/}.
 \end{frame}
 
-% ==================== SLIDE 22: VISUAL OUTPUT BEHIND - LINE-BAND OVERLAYS ====================
+% ==================== SLIDE 22: VISUAL OUTPUTS - p016 & p020 ====================
+\begin{frame}{Visual Output: Diverse Categories --- Standard (\texttt{page\_016}) \& Golden (\texttt{page\_020})}{Loop-Free \texttt{DevaCTC-HTR R2} Outputs Across Distinct Page Types}
+  \centering
+  \begin{columns}[T]
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize Input \texttt{page\_016} (Std)}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{page_016.jpg}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize Output \texttt{page\_016} (83.6\%)}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{op_016.png}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize Input \texttt{page\_020} (Gold)}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{page_020.jpg}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize Output \texttt{page\_020} (83.4\%)}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{op_020.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 23: VISUAL OUTPUTS - OVERLAYS ====================
 \begin{frame}{Visual Output: Line-Band Overlay Gallery (\texttt{page\_010}, \texttt{012}, \texttt{024})}{Side-by-Side Geometry Overlay vs.\ Formatted Devanagari Output}
   \begin{columns}[T]
     \begin{column}{0.32\textwidth}
-      \centering
-      \textbf{\texttt{page\_010} (Grayscale)}\\[0.2em]
+      \centering \textbf{\texttt{page\_010} (Grayscale)}\\[0.2em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{comp_010.png}
     \end{column}
     \begin{column}{0.32\textwidth}
-      \centering
-      \textbf{\texttt{page\_012} (Color, 26 BLLA splits)}\\[0.2em]
+      \centering \textbf{\texttt{page\_012} (Color, 26 splits)}\\[0.2em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{comp_012.png}
     \end{column}
     \begin{column}{0.32\textwidth}
-      \centering
-      \textbf{\texttt{page\_024} (Dense / Tight)}\\[0.2em]
+      \centering \textbf{\texttt{page\_024} (Dense / Tight)}\\[0.2em]
       \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{comp_024.png}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 23: VISUAL OUTPUT BEHIND - 4-WAY DIFF & READABILITY ====================
-\begin{frame}{Visual Output: 4-Way Model Comparison \& Halant-Safe Readability}{Qualitative Proof of Clean Devanagari Output Without Conjunct Breakage}
+% ==================== SLIDE 24: VISUAL OUTPUTS - 4-WAY DIFFS ====================
+\begin{frame}{Visual Output: 4-Way Model Output Comparisons (\texttt{page\_010} \& \texttt{page\_024})}{Ground Truth vs.\ Surya vs.\ Raw Kraken vs.\ Halant-Safe Readable Output}
   \begin{columns}[T]
-    \begin{column}{0.53\textwidth}
-      \centering
-      \textbf{\footnotesize 4-Way Comparison (\texttt{page\_010})}\\[0.15em]
-      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{model_diff_010.png}
+    \begin{column}{0.48\textwidth}
+      \centering \textbf{\footnotesize \texttt{page\_010} (4-Way Diff)}\\[0.15em]
+      \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{model_diff_010.png}
     \end{column}
-    \begin{column}{0.44\textwidth}
-      \centering
-      \textbf{\footnotesize Before vs.\ After Viterbi Word Spacing}\\[0.15em]
-      \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{before_after_readable.png}\\[0.25em]
-      \scriptsize \texttt{U+094D} halant-safe DP preserves \textbf{100\% of characters} (79.30\% $\rightarrow$ 79.30\%).
+    \begin{column}{0.48\textwidth}
+      \centering \textbf{\footnotesize \texttt{page\_024} (4-Way Diff)}\\[0.15em]
+      \includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{model_diff_024.png}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 24: PAPER DRAFT STATUS & 3 DECISIONS ====================
+% ==================== SLIDE 25: VISUAL OUTPUTS - FULL CORPUS & VITERBI ====================
+\begin{frame}{Visual Output: Full-Corpus Progression \& Halant-Safe Readability}{Consistent Output Across \texttt{page\_300} to \texttt{page\_1036} (437 Formatted Folios)}
+  \begin{columns}[T]
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize \texttt{page\_300} (21L)}\\[0.1em]
+      \includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{op_300.png}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize \texttt{page\_500} (21L)}\\[0.1em]
+      \includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{op_500.png}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize \texttt{page\_854} (21L)}\\[0.1em]
+      \includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{op_854.png}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering \textbf{\scriptsize \texttt{page\_1036} (21L)}\\[0.1em]
+      \includegraphics[width=0.96\linewidth,height=0.38\textheight,keepaspectratio]{op_1036.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.22cm}
+  \centering
+  \includegraphics[width=0.80\textwidth,height=0.22\textheight,keepaspectratio]{before_after_readable.png}\\[0.1em]
+  \scriptsize \texttt{U+094D} halant-safe Viterbi DP preserves \textbf{100\% of characters} (79.30\% $\rightarrow$ 79.30\%, 0.00\% loss).
+\end{frame}
+
+% ==================== SLIDE 26: PAPER DRAFT STATUS & 3 DECISIONS ====================
 \begin{frame}{First Paper Draft Status \& 3 Decisions for Dr.\ Mastan}{Target: IGCNN / IJCNN 2027 (January 31, 2027 Submission Deadline)}
   \begin{columns}[T]
     \begin{column}{0.47\textwidth}
       \textbf{\color{AccentTeal}Completed for Jan 2 Meeting}
       \begin{itemize}
-        \item \textbf{\texttt{methodology\_and\_results.tex}:} strictly Methodology + Results (5 \texttt{booktabs} tables; Abstract/Intro/RW/Disc./Conc.\ deferred).
-        \item \textbf{\texttt{DEGRADATION\_CATEGORIZATION\_AND\_CONFIDENCE.md}:} 1,046-folio audit + LOPO calibration.
+        \item \textbf{Category Confidence Brief:} 1,046-folio audit + LOPO calibration (MAE $9.92 \rightarrow 2.48$).
+        \item \textbf{\texttt{methodology\_and\_results.tex}:} strictly Methodology + Results (5 \texttt{booktabs} tables; Intro/RW/Disc./Conc.\ deferred).
         \item \textbf{Pure \texttt{DevaCTC-HTR} framing:} external VLMs kept strictly as baselines.
       \end{itemize}
-      \vspace{0.25cm}
+      \vspace{0.22cm}
       \textbf{\color{AccentRed}Pending Runs}
       \begin{itemize}
         \item Padded \texttt{DevaCTC-R2} on 12 T1 unseen + 84 missing folios.
@@ -706,10 +749,10 @@
       \begin{enumerate}
         \item \textbf{Confidence Output Format:}\\
         Report Expected Dip.\ Acc ($\hat{c}_k$), \textit{or} Expected CER + High/Med/Low human-QA review tiers?
-        \vspace{0.25cm}
+        \vspace{0.22cm}
         \item \textbf{Padded \texttt{DevaCTC-R2} + \texttt{R3} Priority:}\\
-        Approve running padded \texttt{DevaCTC-R2} on all 20 GT pgs + 84 missing folios first, then Round-3 fine-tuning (targeting $\le 8.86\%$ CER / $\ge 91.14\%$ Acc)?
-        \vspace{0.25cm}
+        Approve running padded \texttt{DevaCTC-R2} on all 20 GT pgs + 84 missing folios first, then Round-3 fine-tuning ($\le 8.86\%$ CER / $\ge 91.14\%$ Acc)?
+        \vspace{0.22cm}
         \item \textbf{Target Venue \& Compiler:}\\
         Confirm \textbf{IJCNN 2027} (\texttt{IEEEtran}) vs.\ \textbf{IGCNN 2027}, and \textit{XeLaTeX} Devanagari vs.\ \textit{pdfLaTeX} IAST.
       \end{enumerate}
@@ -717,7 +760,7 @@
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 25: REFERENCES ====================
+% ==================== SLIDE 27: REFERENCES ====================
 \begin{frame}{References}
   \small
   \begin{enumerate}
@@ -731,7 +774,7 @@
   \end{enumerate}
 \end{frame}
 
-% ==================== SLIDE 26: THANK YOU ====================
+% ==================== SLIDE 28: THANK YOU ====================
 \begin{frame}
   \centering
   \vspace{1.25cm}
@@ -744,7 +787,7 @@
   \normalsize
   \textbf{Dakshan Karthic}\\
   Mentored by \textbf{Dr.\ Indra Deep Mastan} --- IIT (BHU) Varanasi\\[0.3cm]
-  \textit{Pure \texttt{DevaCTC-HTR} (4.32M) $\mid$ 1,046 Folios Audited $\mid$ 335 Verified GT Lines $\mid$ Path to 91.14\% Acc ($\le$8.86\% CER)}
+  \textit{Pure \texttt{DevaCTC-HTR} (4.32M) $\mid$ 1,046 Folios Audited $\mid$ MAE $9.92 \rightarrow 2.48$ pts $\mid$ Path to 91.14\% Acc ($\le$8.86\% CER)}
 \end{frame}
 
 \end{document}
