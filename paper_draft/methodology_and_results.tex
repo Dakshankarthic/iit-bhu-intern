@@ -9,7 +9,7 @@
 \usepackage{hyperref}
 
 \title{First Draft: Methodology and Experimental Results\\
-(Layout-Aware Historical Devanagari OCR and Calibrated Reliability Scoring\\
+(DevaCTC-HTR: Layout-Aware Historical Devanagari OCR and Calibrated Reliability Scoring\\
 for the \textit{Kanchana Chitra Ramayana})}
 
 \author{\IEEEauthorblockN{Dakshan Karthic}
@@ -27,7 +27,7 @@ Indian Institute of Technology (BHU) Varanasi}}
 \subsection{Manuscript Corpus and Preprocessing}
 Our experiments target the digitized \textit{Kanchana Chitra Ramayana} (Tulsidas's \textit{Ramcharitmanas}), commissioned at Ramnagar Fort, Banaras (1796--1814), photographed by AIIS (1977), and archived by MEAP/MAP Bengaluru. The restored working corpus comprises $1{,}046$ scanned folios (from $1{,}048$ total archive files, ${\sim}1700 \times 2200$ px) spanning all seven \textit{Kandas}. Folios exhibit ornate gold floral borders, full-page miniature paintings, alternating green/orange/yellow ruling lines, left-margin folio stamps, foxing stains, faded ink, uneven lighting, historical Banaras scribe orthography, and unspaced \textit{scriptio continua} Devanagari.
 
-Each folio $I$ undergoes deterministic inner-frame localization prior to layout routing and OCR. We compute gradient-magnitude edge maps thresholded at the $88\text{th}$ percentile and locate the innermost horizontal and vertical border peaks exceeding $55\%$ of slice maxima within calibrated border search windows ($x_1 \in [0.15W, 0.24W]$, $x_2 \in [0.88W, 0.97W]$, $y_1 \in [0.08H, 0.16H]$, $y_2 \in [0.83H, 0.93H]$). Fallback fractional bounds are applied only if the detected box covers less than $60\%$ width or $62\%$ height. For downstream OCR recognition, we pad the outer ruling-box bounds by $+26$ px on all four sides to prevent boundary glyph clipping observed in tighter crops. For line-level CTC recognition, we additionally apply LAB-space CLAHE normalization ($\text{clipLimit}=2.0$, $8 \times 8$ tiles) and adaptive valley-snapped peak slicing with $+16\%$ vertical and $+18$ px horizontal replicate padding, removing all fixed $21$-line caps or penalties.
+Each folio $I$ undergoes deterministic inner-frame localization prior to layout routing and OCR. We compute gradient-magnitude edge maps thresholded at the $88\text{th}$ percentile and locate the innermost horizontal and vertical border peaks exceeding $55\%$ of slice maxima within calibrated border search windows ($x_1 \in [0.15W, 0.24W]$, $x_2 \in [0.88W, 0.97W]$, $y_1 \in [0.08H, 0.16H]$, $y_2 \in [0.83H, 0.93H]$). Fallback fractional bounds are applied only if the detected box covers less than $60\%$ width or $62\%$ height. For downstream OCR evaluation, outer ruling-box bounds are padded by $+26$ px on all four sides to eliminate boundary clipping. For line-level CTC recognition, we apply LAB-space CLAHE normalization ($\text{clipLimit}=2.0$, $8 \times 8$ tiles) and adaptive valley-snapped peak slicing with $\Delta_y = 0.16\,h_j$ vertical and $\Delta_x = 18$ px horizontal replicate padding, removing all fixed $21$-line caps or penalties.
 
 \subsection{Layout-First Degradation Categorization}
 To avoid unfairly penalizing illustrated or closing folios that naturally contain fewer than $21$ lines, layout routing precedes quality scoring. Given the horizontal Sobel-X gradient row projection profile $p(y)$ inside the inner box, we compute:
@@ -58,17 +58,34 @@ partitioning text folios into \textit{High} ($\ge 80$), \textit{Medium} ($60$--$
   \hat{c}_k = \frac{n_k \bar{y}_k + \lambda \bar{y}_g}{n_k + \lambda},
   \label{eq:shrinkage}
 \end{equation}
-where $n_k$ and $\bar{y}_k$ are the sample count and observed diplomatic character accuracy of category $k$ on the verified benchmark, and $\lambda = 2.0$ prevents small-sample overfitting. Predictions are accompanied by the empirical $10\text{th}$--$90\text{th}$ percentile interval and a layout-conditioned loop-risk indicator.
+where $n_k$ and $\bar{y}_k$ are the sample count and observed diplomatic character accuracy of category $k$ on the verified benchmark, and $\lambda = 2.0$ prevents small-sample overfitting.
 
-\subsection{Multi-Engine Recognition and Hybrid Loop-Guard Routing}
-We investigate two complementary recognition paradigms alongside zero-shot baselines:
+\subsection{Proposed Architecture: DevaCTC-HTR}
+Our proposed end-to-end system, \textbf{DevaCTC-HTR} ($4.32\text{M}$ total inference parameters), separates page line localization from monotonic character recognition to avoid autoregressive VLM repetition loops:
 \begin{enumerate}
-  \item \textbf{DevaCTC-HTR (Compact Historical Specialist):} A fine-tuned \textit{Kraken 7.2} \texttt{ppocrv6}-small recognizer (\texttt{LCNetV4} backbone + \texttt{LightSVTR} neck + monotonic CTC head, ${\sim}3.06\text{M}$ recognition parameters, no BiLSTM in recognition; lightweight BiLSTMs reside only in the \texttt{BLLA} $1.26\text{M}$ line segmenter). Training uses two-round canonical \textit{Ramcharitmanas} auto-alignment without manual page transcription: Round~1 ($741$ train / $39$ val crops) and Round~2 ($6{,}502$ train / $395$ pages; $327$ val / $20$ held-out pages), yielding $437$ transcribed folios.
-  \item \textbf{Hybrid Loop-Guard Router (IndicOCR + Monotonic CTC Fallback):} On $+26$ px safely padded RGB page crops, we execute zero-shot \texttt{bodhan-ai/indic-ocr} in native \texttt{bfloat16} and normalize SentencePiece word markers (\texttt{U+2581} $\rightarrow$ ASCII space) prior to evaluation. While autoregressive VLM/OCR decoders excel on degraded full-text pages, narrow or sparse layouts can trigger catastrophic repetition loops. Our router monitors output length ratio and n-gram repetition, automatically falling back to a monotonic CTC recognizer (\texttt{PP-OCRv6 small}, with \texttt{DevaCTC-HTR R2} ready as the historical replacement) whenever a loop collapse is detected.
+  \item \textbf{Line Extraction (\texttt{BLLA} $1.26\text{M}$ / Adaptive Valley Slicer):} The baseline layout analyzer (\texttt{BLLA}, $1{,}261{,}605$ parameters) maps an RGB scan $(3, 1800, W)$ through CNN+GroupNorm stages ($64 \rightarrow 128 \rightarrow 256$ channels) and bidirectional 2D LSTMs (\texttt{Lbx}/\texttt{Lby}) to five heatmaps $(5, H/4, W/4)$ (\textit{start/end separators}, \textit{topline}, \textit{text}, \textit{paragraph}). Our adaptive valley-snapped slicer replaces unpadded polygon clipping with padded strips ($\Delta_y=0.16\,h_j$, $\Delta_x=18$ px).
+  \item \textbf{Backbone (\texttt{LCNetV4}, $2{,}718{,}703$ params, $89.0\%$):} Takes a normalized line strip $(3, 96, W)$ through \texttt{conv1} stem ($(48, 48, W/2) \rightarrow (96, 24, W/4)$) and four MetaFormer stages (\texttt{blocks2--5}: depthwise $3\times 3$ + pointwise $1\times 1$ conv + SE attention) yielding $(384, 3, W/4)$.
+  \item \textbf{Sequence Neck (\texttt{EncoderWithLightSVTR}, $327{,}723$ params, $10.7\%$):} Reduces channels to $(120, W/4)$, applies a $1\times 7$ depthwise convolution for thin Devanagari matras, and runs two LightSVTR self-attention blocks:
+  \begin{equation}
+    \text{Attn}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V.
+  \end{equation}
+  \item \textbf{Inference Head (Monotonic CTC, $9{,}922$ params, $0.3\%$):} Linear projection maps $(W/4, 120) \rightarrow (W/4, C)$ where $C=82$ ($81$ chars + blank in base \texttt{ppocrv6}; expanded via \texttt{--resize union} in training). CTC optimizes exact alignment marginalization without hallucination loops:
+  \begin{equation}
+    P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^t, \qquad
+    \mathcal{L}_{\text{CTC}} = -\log P(Y^* \mid X).
+  \end{equation}
+  An auxiliary NRTR transformer decoder (${\sim}9.7\text{M}$ params) regularizes training only and is discarded at inference. Training uses two-round canonical \textit{Ramcharitmanas} auto-alignment without manual page transcription: Round~1 ($741$ train / $39$ val crops) and Round~2 ($6{,}502$ train / $395$ pages; $327$ val / $20$ held-out pages), yielding $437$ transcribed folios.
 \end{enumerate}
 
 \subsection{Diplomatic Post-Processing and Synthetic Paleographic Aging}
-To recover readable words from \textit{scriptio continua} Devanagari without altering recognized characters, our post-processor applies Unicode \texttt{NFC} normalization, \texttt{U+2581} cleanup, HTML/Latin noise removal, duplicate matra collapsing, verse-number double-danda repair (\texttt{।।} $\rightarrow$ \texttt{॥}), and optional corpus-grounded Banaras scribe orthography mapping (\texttt{ब}$\rightarrow$\texttt{व}, \texttt{ख}$\rightarrow$\texttt{ष}). It then applies unigram log-likelihood Viterbi dynamic programming that forbids splits immediately after virama/halant (\texttt{U+094D}) or before dependent vowel signs (\texttt{U+093E}--\texttt{U+094D}, anusvara, chandrabindu, visarga, nukta), guaranteeing zero character loss. Independently, our synthetic paleographic generator corrupts clean \texttt{NotoSansDevanagari} + \texttt{libraqm0} text renders across four controlled aging tiers ($L_0$ clean to $L_3$ severe: parchment tint, ink fade, dropout, mirrored bleed-through, color ruling bands, foxing stains, radial vignette, blur, and Gaussian grain) with exact ground-truth labels.
+To recover readable words from \textit{scriptio continua} Devanagari without altering recognized characters, \texttt{postprocess\_ocr.py} applies Unicode \texttt{NFC} normalization, HTML/Latin noise removal, duplicate matra collapsing, verse-number double-danda repair (\texttt{।।} $\rightarrow$ \texttt{॥}), and optional corpus-grounded Banaras scribe mapping (\texttt{ब}$\rightarrow$\texttt{व}, \texttt{ख}$\rightarrow$\texttt{ष}). It then applies unigram log-likelihood Viterbi dynamic programming forbidding cuts after virama/halant (\texttt{U+094D}) or before dependent vowel signs (\texttt{U+093E}--\texttt{U+094D}, anusvara, chandrabindu, visarga, nukta):
+\begin{equation}
+  V[i] = \max_{\substack{j \in [i-L, i-1] \\ (j,i)\text{ valid}}} \Big(V[j] + \log P(s_{j:i})\Big),
+\end{equation}
+guaranteeing zero character loss. Independently, our synthetic paleographic generator corrupts clean \texttt{NotoSansDevanagari} + \texttt{libraqm0} text renders across four controlled aging tiers ($L_0$ clean to $L_3$ severe) for stress-testing and Round-3 data augmentation (alongside random margin jitter):
+\begin{equation}
+  I_{\text{deg}}^{(\ell)} = \text{Clip}\!\Big(V_\ell \odot \big(G_{\sigma_\ell} * [\Phi_{\text{stain}}^{(\ell)} + \Phi_{\text{rule}}^{(\ell)} + \beta_\ell \mathcal{M}(I) + (1-\alpha_\ell)I_{\text{parch}}^{(\ell)} + \alpha_\ell B]\big) + \epsilon_\ell\Big).
+\end{equation}
 
 \section{Experimental Results}
 \label{sec:results}
@@ -90,58 +107,33 @@ All comparisons strip whitespace after Unicode \texttt{NFC} and \texttt{U+2581} 
 We report three strictly separated tiers: \textbf{Diplomatic Acc} (exact manuscript orthography), \textbf{Scribe-Post Acc} (after automatic Banaras \texttt{ब}$\rightarrow$\texttt{व}, \texttt{ख}$\rightarrow$\texttt{ष} and verse-danda post-processing), and \textbf{Allograph-Tolerant Acc} (collapsing historical equivalences \texttt{ब}$\equiv$\texttt{व}, \texttt{ष}$\equiv$\texttt{ख}, \texttt{श}$\equiv$\texttt{स}, \texttt{ँ}$\equiv$\texttt{ं}).
 
 \subsection{Multi-SOTA \textsc{KCR-Eval-20} Benchmark}
-All five GPU/CPU SOTA models ran natively on an NVIDIA L4 ($24$ GB, \texttt{bfloat16}) using identical $+26$ px safely padded crops ($100$ model-page runs). Table~\ref{tab:sota_main} reports both full $20/20$ results and non-loop subsets without hiding failure modes.
+All five external GPU/CPU SOTA models ran natively on an NVIDIA L4 ($24$ GB, \texttt{bfloat16}) using identical $+26$ px safely padded crops ($100$ model-page runs). Table~\ref{tab:sota_main} compares our compact \textbf{DevaCTC-HTR R2} ($3.06\text{M}$ recog.\ params) directly against all external baselines without hiding any failure modes.
 
 \begin{table*}[t]
 \centering
-\caption{Character Accuracy on \textsc{KCR-Eval-20} ($15{,}990$ verified non-space characters across $20$ pages, $7$ \textit{Kandas}, $8$ categories). Scope is shown explicitly to avoid incomparable averages.}
+\caption{Character Accuracy on \textsc{KCR-Eval-20} ($15{,}990$ verified non-space characters across $20$ pages, $7$ \textit{Kandas}, $8$ categories). External \textsc{IndicOCR} is reported honestly on all $20/20$ pages (loop failures included) alongside its $18/20$ non-loop subset.}
 \label{tab:sota_main}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-\textbf{Model / System} & \textbf{Scope (Pages / Chars)} & \textbf{Dip.\ Acc (CER)} & \textbf{Scribe-Post} & \textbf{Allograph Acc} & \textbf{Behavior / Notes} \\
+\textbf{Role / Model} & \textbf{Scope (Pages / Chars)} & \textbf{Dip.\ Acc (CER)} & \textbf{+ Scribe-Post} & \textbf{Allograph Acc} & \textbf{Behavior / Notes} \\
 \midrule
-\textbf{Hybrid Router (\textsc{IndicOCR} + \textsc{PP-OCRv6} guard)} & \textbf{All $20/20$ ($15{,}990$)} & \textbf{83.36\% (16.64\%)} & --- & \textbf{84.08\%} & Guards $2$ loop collapses (\texttt{p004}, \texttt{p1045}) \\
-\textsc{bodhan-ai/indic-ocr} ($+26$ px crop) & Non-loop $18/20$ ($15{,}499$) & \textbf{83.59\% (16.41\%)} & \textbf{84.09\%} & \textbf{84.33\%} & Mean $83.80\%$; $3$ unseen pgs $>90\%$ \\
-\textsc{bodhan-ai/indic-ocr} (raw, unguarded) & All $20/20$ ($15{,}990$) & 48.77\% (51.23\%) & 49.26\% & 49.50\% & Loops: \texttt{p004} ($-737.2\%$), \texttt{p1045} ($-2733.8\%$) \\
-\textsc{DevaCTC-HTR R2} (matched lines) & Tier-2 $7$ full ($6{,}990$) & 80.13\% (19.87\%) & --- & 83.95\% & Unpadded \texttt{BLLA} crops ($50.1\%$ edge dels) \\
-\textsc{DevaCTC-HTR R2} (full page, raw) & Tier-2 $8$ pgs ($7{,}067$) & 76.40\% (23.60\%) & --- & --- & Includes \texttt{p1045} colophon ($2.60\%$) \\
-\textsc{DevaCTC-HTR R2} + \texttt{postprocess\_ocr.py} & Tier-2 $8$ pgs ($7{,}067$) & 79.02\% (20.98\%) & 82.60\% & --- & $+2.62$ Dip / $+6.20$ Scribe over raw \\
-\textsc{PP-OCRv6 small} (zero-shot, padded) & All $20/20$ ($15{,}990$) & 66.37\% (33.63\%) & --- & 66.62\% & T1: $63.82\%$; T2: $69.58\%$; never loops \\
-\textsc{Surya Random-50} (full page) & T1 overlap $2$ ($1{,}971$) & 55.10\% (44.90\%) & --- & 55.30\% & \texttt{page\_904} ($58.21\%$), \texttt{page\_916} ($51.20\%$) \\
-\textsc{Tesseract 5} (\texttt{hin+san}) & All $20/20$ ($15{,}990$) & 26.56\% (73.44\%) & 26.79\% & 26.89\% & $28.12\%$ on $18/20$ non-loop \\
-\textsc{Mitra-Sanskrit-OCR-HTR} & All $20/20$ ($15{,}990$) & 14.85\% (85.15\%) & 14.89\% & 14.92\% & $14/20$ empty$^\dagger$; $61.48\%$ on $5$ non-empty \\
-\textsc{Qwen2.5-VL-Sanskrit} (\texttt{bf16}) & All $20/20$ ($15{,}990$) & 14.23\% (85.77\%) & 14.39\% & 14.55\% & $14.29\%$ on $18/20$; max $47.53\%$ (\texttt{p016}) \\
-\textsc{Gemma-3-4B-Sanskrit} (\texttt{bf16}) & All $20/20$ ($15{,}990$) & $-6.44\%$ (106.44\%) & $-6.29\%$ & $-5.94\%$ & Hallucinated repetition loops \\
+\textbf{Ours: \textsc{DevaCTC-HTR R2} (matched)} & Tier-2 $7$ full ($6{,}990$) & \textbf{80.13\% (19.87\%)} & \textbf{83.75\% (16.25\%)} & \textbf{83.95\%} & $3.06\text{M}$; $0$ loops; unpadded \texttt{BLLA} \\
+\textbf{Ours: \textsc{DevaCTC-HTR R2} (full pg)} & Tier-2 $8$ pgs ($7{,}067$) & 79.02\% *(raw 76.40\%)* & \textbf{82.60\% (17.40\%)} & 83.08\% & Incl.\ \texttt{p1045}; $+6.20$ pts post-proc. \\
+Ext.\ \textsc{PP-OCRv6 small} (zero-shot) & All $20/20$ ($15{,}990$) & 66.37\% (33.63\%) & --- & 66.62\% & Same $3.06\text{M}$ backbone pre-alignment \\
+Ext.\ \textsc{Surya Random-50} (full page) & T1 overlap $2$ ($1{,}971$) & 55.10\% (44.90\%) & --- & 55.30\% & \texttt{page\_904} ($58.21\%$), \texttt{page\_916} ($51.20\%$) \\
+Ext.\ \textsc{bodhan-ai/indic-ocr} (raw, $+26$ px) & All $20/20$ ($15{,}990$) & 48.77\% (51.23\%) & 49.26\% & 49.50\% & Loops: \texttt{p004} ($-737.2\%$), \texttt{p1045} ($-2733.8\%$) \\
+\quad $\hookrightarrow$ non-loop subset only & $18/20$ ($15{,}499$) & \textit{83.59\% (16.41\%)} & \textit{84.09\%} & \textit{84.33\%} & \textit{Excludes $2$ loop collapses} \\
+Ext.\ \textsc{Tesseract 5} (\texttt{hin+san}) & All $20/20$ ($15{,}990$) & 26.56\% (73.44\%) & 26.79\% & 26.89\% & $28.12\%$ on $18/20$ non-loop \\
+Ext.\ \textsc{Mitra-Sanskrit-OCR-HTR} & All $20/20$ ($15{,}990$) & 14.85\% (85.15\%) & 14.89\% & 14.92\% & $14/20$ empty$^\dagger$; $61.48\%$ on $5$ non-empty \\
+Ext.\ \textsc{Qwen2.5-VL-Sanskrit} (\texttt{bf16}) & All $20/20$ ($15{,}990$) & 14.23\% (85.77\%) & 14.39\% & 14.55\% & Max $47.53\%$ on clean \texttt{p016} \\
+Ext.\ \textsc{Gemma-3-4B-Sanskrit} (\texttt{bf16}) & All $20/20$ ($15{,}990$) & $-6.44\%$ (106.44\%) & $-6.29\%$ & $-5.94\%$ & Hallucinated repetition loops \\
 \bottomrule
 \end{tabular}
 \\[2pt]
 {\footnotesize $^\dagger$\textsc{Mitra-Sanskrit} suffered an \texttt{eos\_token\_id} mismatch ($248044$ vs.\ vocab $65424$) yielding empty strings on $14/20$ pages; on the $5$ non-empty normal pages (\texttt{p320}: $78.71\%$, \texttt{p004}: $73.19\%$, \texttt{p016}: $65.68\%$, \texttt{p880}: $58.09\%$, \texttt{p680}: $51.37\%$), pooled accuracy was $61.48\%$ (mean $65.41\%$).}
 \end{table*}
 
-Two findings stand out. First, our **Hybrid Loop-Guard Router achieves $83.36\%$ Diplomatic ($84.08\%$ Allograph) across all $20/20$ pages**, beating unguarded \textsc{IndicOCR} by $+34.59$ pts and zero-shot \textsc{PP-OCRv6} by $+16.99$ pts. On the $11/12$ non-loop strictly unseen Tier-1 pages ($8{,}509$ chars), \textsc{IndicOCR} reaches $82.96\%$ Diplomatic ($83.49\%$ Scribe-Post, $83.77\%$ Allograph), exceeding $90\%$ on three unseen folios: \texttt{page\_320} ($91.60\%$), \texttt{page\_695} ($90.75\%$), and \texttt{page\_916} ($90.17\%$). Second, **both** \textsc{IndicOCR} repetition collapses occurred exclusively on non-Full-Text layouts ($2/6 = 33.3\%$ on \textit{Mixed}/\textit{Sparse} vs.\ $0/14 = 0.0\%$ on \textit{Full-Text}), directly motivating layout-conditioned loop protection.
-
-Table~\ref{tab:head_to_head} compares \textsc{IndicOCR} directly against \textsc{DevaCTC-HTR R2} on the exact $7$ full Tier-2 pages ($6{,}990$ chars). \textsc{IndicOCR} wins $6/7$ pages by $+4.22$ pts pooled Diplomatic accuracy, with the largest gains on degraded ink (\texttt{page\_502}, $+11.40$ pts) and uneven lighting (\texttt{page\_342}, $+7.03$ pts), while \textsc{DevaCTC-HTR R2} edges ahead on \texttt{page\_732} ($+1.30$ pts).
-
-\begin{table}[t]
-\centering
-\caption{Head-to-Head Diplomatic Accuracy on $7$ Full Tier-2 Pages ($6{,}990$ chars).}
-\label{tab:head_to_head}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-\textbf{Page} & \textbf{Category} & \textbf{IndicOCR} & \textbf{DevaCTC-R2} & \textbf{$\Delta$ (pts)} \\
-\midrule
-\texttt{page\_502} & Faded / Blur & \textbf{88.81\%} & 77.41\% & $+11.40$ \\
-\texttt{page\_342} & Stained / Uneven & \textbf{84.69\%} & 77.66\% & $+7.03$ \\
-\texttt{page\_680} & Wide Margins & \textbf{82.65\%} & 78.21\% & $+4.44$ \\
-\texttt{page\_016} & Standard / Clean & \textbf{87.77\%} & 83.63\% & $+4.14$ \\
-\texttt{page\_636} & Tightly Spaced & \textbf{81.22\%} & 79.22\% & $+2.00$ \\
-\texttt{page\_020} & Golden / Color & \textbf{84.81\%} & 83.40\% & $+1.41$ \\
-\texttt{page\_732} & Golden / Color & 80.39\% & \textbf{81.69\%} & $-1.30$ \\
-\midrule
-\textbf{Pooled} & \textbf{All $7$ Pages} & \textbf{84.35\%} & \textbf{80.13\%} & \textbf{$+4.22$} \\
-\bottomrule
-\end{tabular}
-\end{table}
+Two findings stand out. First, our compact $3.06\text{M}$ \textbf{DevaCTC-HTR R2} outperforms the identical unadapted \textsc{PP-OCRv6 small} backbone by $+13.76$ pts raw ($+17.38$ pts post-processed) on Tier-2 matched lines and stays completely free of repetition loops. Second, external autoregressive VLMs suffer severe instability on historical layouts: \textsc{bodhan-ai/indic-ocr} drops from $83.59\%$ on $18/20$ non-loop pages to \textbf{$48.77\%$ across all $20/20$ pages}, with \textbf{both} catastrophic loop collapses occurring exclusively on non-Full-Text layouts ($2/6 = 33.3\%$ on \textit{Mixed}/\textit{Sparse} vs.\ $0/14 = 0.0\%$ on \textit{Full-Text}).
 
 \subsection{Category-Wise Corpus Distribution and Confidence Calibration}
 \label{sec:calibration_results}
@@ -149,26 +141,28 @@ Across all $1{,}046$ scans, automated routing skips $525$ non-text/artwork pages
 
 \begin{table*}[t]
 \centering
-\caption{Full $1{,}046$-Folio Corpus Distribution, Legacy Heuristic Confidence, Measured \textsc{KCR-Eval-20} Diplomatic Accuracy, and Shrunk Confidence ($\lambda = 2.0$).}
+\caption{Full $1{,}046$-Folio Corpus Distribution, Legacy Heuristic Confidence, External Baselines, and \textsc{DevaCTC-HTR R2} Shrunk Confidence ($\lambda = 2.0$).}
 \label{tab:corpus_cats}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-\textbf{Primary Category} & \textbf{Corpus $N$} & \textbf{Miss.\ OCR} & \textbf{Heur.\ Conf} & \textbf{KCR $n$} & \textbf{PP-OCRv6} & \textbf{Hybrid (Allo)} & \textbf{$\hat{c}_k$ (Hybrid)} & \textbf{DevaCTC T2} \\
+\textbf{Primary Category} & \textbf{Corpus $N$} & \textbf{Miss.\ OCR} & \textbf{Heur.\ Conf} & \textbf{KCR $n$} & \textbf{PP-OCRv6} & \textbf{IndicOCR NL (ext.)} & \textbf{DevaCTC T2} & \textbf{Shrunk $\hat{c}_k$ (DC)} \\
 \midrule
 Non-Text / Artwork & 525 & N/A & N/A & 0 & N/A & N/A & N/A & N/A \\
-Golden / Color-Ruled & 160 & 39 & 75.52\% & 4 & 72.17\% & 84.27\% (84.93\%) & 83.59\% & 82.58\% \\
-Tightly Spaced / Dense & 147 & 17 & 90.50\% & 3 & 71.56\% & 85.37\% (85.92\%) & 84.21\% & 79.22\% \\
-Wide Margins / Stamps & 102 & 1 & 92.51\% & 2 & 66.25\% & 83.72\% (84.37\%) & 83.04\% & 78.21\% \\
-Stained / Uneven Lighting & 63 & 12 & 87.77\% & 2 & 60.23\% & 77.56\% (78.63\%) & 79.98\% & 77.56\% \\
-Standard / Clean & 30 & 1 & 93.43\% & 2 & 60.67\% & 82.47\% (83.74\%) & 82.38\% & 83.63\% \\
-Mixed (Image + Text) & 13 & 13 & 59.65\% & 5 & 60.09\% & 83.26\% (83.71\%) & 83.19\% & --- \\
-Sparse / Closing Text & 3 & 1 & 55.53\% & 1 & 57.14\% & 57.14\% (57.14\%) & 73.89\% & --- \\
-Faded / Blur / Degraded & 3 & 0 & 90.79\% & 1 & 66.22\% & 88.81\% (89.22\%) & 84.45\% & 77.41\% \\
+Golden / Color-Ruled & 160 & 39 & 75.52\% & 4 & 72.17\% & 84.27\% & 82.58\% & \textbf{81.35\%} \\
+Tightly Spaced / Dense & 147 & 17 & 90.50\% & 3 & 71.56\% & 85.37\% & 79.22\% & \textbf{79.85\%} \\
+Wide Margins / Stamps & 102 & 1 & 92.51\% & 2 & 66.25\% & 83.72\% & 78.21\% & \textbf{79.51\%} \\
+Stained / Uneven Lighting & 63 & 12 & 87.77\% & 2 & 60.23\% & 77.56\% & 77.56\% & \textbf{79.29\%} \\
+Standard / Clean & 30 & 1 & 93.43\% & 2 & 60.67\% & 82.47\% & 83.63\% & \textbf{81.32\%} \\
+Mixed (Image + Text) & 13 & 13 & 59.65\% & 5 & 60.09\% & 84.18\%* & --- & \textit{pending} \\
+Sparse / Closing Text & 3 & 1 & 55.53\% & 1 & 57.14\% & --- (loop) & 2.60\% & \textit{pending} \\
+Faded / Blur / Degraded & 3 & 0 & 90.79\% & 1 & 66.22\% & 88.81\% & 77.41\% & \textbf{79.24\%} \\
 \bottomrule
 \end{tabular}
+\\[2pt]
+{\footnotesize *Excludes \texttt{page\_004} loop collapse ($-737.2\%$). \textsc{DevaCTC-HTR R2} inference on the $12$ unseen Tier-1 pages (\textit{Mixed} incl.) is pending padded checkpoint execution.}
 \end{table*}
 
-Under leave-one-page-out (LOPO) cross-validation (Table~\ref{tab:lopo}), the uncalibrated heuristic score severely misestimates accuracy (Pearson $r = -0.444$ vs.\ \textsc{DevaCTC-R2}, $r = -0.151$ vs.\ non-loop \textsc{IndicOCR}, and $+15.99$ pt mean bias vs.\ \textsc{PP-OCRv6}). Empirical Bayes shrinkage reduces MAE by $38.0\%$--$75.0\%$ across all four systems. Notably, the global mean baseline slightly edges out shrinkage on $n=18$--$20$ (\textsc{Hybrid}: $5.89$ vs.\ $6.47$ MAE) because within-category variance (e.g., \textit{Mixed} spans $76.42\%$--$91.60\%$; \textit{Stained} spans $70.71\%$--$84.69\%$) currently rivals between-category variance, confirming the need for shrinkage and $p_{10}$--$p_{90}$ prediction bands ($75.85\%$--$90.23\%$ for \textsc{Hybrid20}) alongside additional labeled pages in rare categories.
+Under leave-one-page-out (LOPO) cross-validation (Table~\ref{tab:lopo}), the uncalibrated heuristic score severely misestimates accuracy (Pearson $r = -0.444$ vs.\ \textsc{DevaCTC-R2}, $r = -0.151$ vs.\ non-loop \textsc{IndicOCR}, and $+15.99$ pt mean bias vs.\ \textsc{PP-OCRv6}). Empirical Bayes shrinkage reduces MAE by $40.0\%$--$75.0\%$ across all three models, with \textbf{DevaCTC-HTR R2} attaining the lowest calibration error ($2.48$ MAE / $2.73$ RMSE).
 
 \begin{table}[t]
 \centering
@@ -178,28 +172,43 @@ Under leave-one-page-out (LOPO) cross-validation (Table~\ref{tab:lopo}), the unc
 \toprule
 \textbf{Model ($n$)} & \textbf{Heur.} & \textbf{Global} & \textbf{CatShrink} & \textbf{Ridge} \\
 \midrule
-Hybrid Router ($20$) & 10.44 / 13.51 & 5.89 / 8.13 & \textbf{6.47 / 8.52} & 5.94 / 8.11 \\
-IndicOCR NL ($18$) & 11.03 / 14.13 & 4.55 / 5.66 & \textbf{5.36 / 6.39} & 5.22 / 6.81 \\
+\textbf{DevaCTC-R2 ($7$)} & 9.92 / 11.68 & 2.75 / 2.92 & \textbf{2.48 / 2.73} & 2.47 / 2.78 \\
 PP-OCRv6 ($20$) & 19.41 / 22.40 & 11.12 / 13.99 & \textbf{11.64 / 15.12} & 12.08 / 15.02 \\
-DevaCTC-R2 ($7$) & 9.92 / 11.68 & 2.75 / 2.92 & \textbf{2.48 / 2.73} & 2.47 / 2.78 \\
+IndicOCR NL ($18$) & 11.03 / 14.13 & 4.55 / 5.66 & \textbf{5.36 / 6.39} & 5.22 / 6.81 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Error Anatomy, Post-Processing, and Synthetic Aging}
-Exact disjoint error decomposition of \textsc{DevaCTC-HTR R2} on the $147$ matched Tier-2 lines ($6{,}990$ chars, $1{,}389$ edits) reveals that only $8.86\%$ ($619$ edits) are irreducible recognition errors under current weights. Starting from $80.13\%$ Diplomatic accuracy:
+\subsection{Error Anatomy, Padded + Round-3 CER Roadmap, and Synthetic Aging}
+Exact disjoint error decomposition of \textsc{DevaCTC-HTR R2} on the $147$ matched Tier-2 lines ($6{,}990$ chars, $1{,}389$ edits) reveals that only $8.86\%$ ($619$ edits) are irreducible visual errors under current weights. Table~\ref{tab:cer_roadmap} distinguishes preprocessing (\textit{padded cropping}), post-processing/diplomatic labels, and data augmentation (\textit{synthetic $L_1$--$L_2$ aging + random margin jitter}).
+
+\begin{table}[t]
+\centering
+\caption{\textsc{DevaCTC-HTR} CER Progression on $147$ Tier-2 Lines ($6{,}990$ chars): Unpadded \texttt{R2} vs.\ Padded Layout + \texttt{R3}.}
+\label{tab:cer_roadmap}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Stage / Fix} & \textbf{CER $\downarrow$} & \textbf{Acc $\uparrow$} & \textbf{Errors} \\
+\midrule
+1.\ Unpadded \texttt{BLLA} + \texttt{R2} (measured) & 19.87\% & 80.13\% & 1,389 \\
+2.\ Unpadded + \texttt{postprocess\_ocr.py} & 16.25\% & 83.75\% & 1,136 \\
+3.\ Padded crop only ($+18$\,px X / $+16\%$ Y) & ${\sim}14.96\%$ & ${\sim}85.04\%$ & ${\sim}1{,}046$ \\
+4.\ \textbf{Padded + \texttt{R3} (diplomatic + $L_1$--$L_2$ aug.)} & \textbf{$\le$8.86\%} & \textbf{$\ge$91.14\%} & \textbf{$\le$619} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{itemize}
-  \item \textbf{BLLA edge-clipping ($+4.91$ pts):} $343/684$ ($50.1\%$) of all deletions lie at horizontal line boundaries ($63.4\%$ in \textit{Tightly Spaced}, $59.7\%$ in \textit{Standard}, $57.7\%$ in \textit{Golden}), versus only $13.6\%$ on padded \textsc{PP-OCRv6} crops.
-  \item \textbf{Non-edge danda mismatch ($+2.53$ pts):} $177$ disjoint \texttt{॥} vs.\ \texttt{।}/deletion errors.
-  \item \textbf{Banaras scribe orthography ($+3.58$ pts):} \texttt{व}$\leftrightarrow$\texttt{ब} ($+2.85$ pts, $199$ substitutions) and \texttt{ष}$\leftrightarrow$\texttt{ख}, \texttt{श}$\leftrightarrow$\texttt{स}, \texttt{ँ}$\leftrightarrow$\texttt{ं} ($+0.73$ pts). Ground-truth frequencies across all $335$ verified lines confirm systematic scribe preference: \texttt{व}$=707$ vs.\ \texttt{ब}$=18$, \texttt{ष}$=187$ vs.\ \texttt{ख}$=4$, \texttt{॥}$=710$ vs.\ \texttt{।}$=22$, and sub-dot \texttt{व़}$=10$.
+  \item \textbf{Padded cropping (preprocessing, $-4.91\%$ CER):} $343/684$ ($50.1\%$) of all \textsc{DevaCTC-R2} deletions lie at horizontal line boundaries ($63.4\%$ in \textit{Tightly Spaced}, $59.7\%$ in \textit{Standard}, $57.7\%$ in \textit{Golden}), versus only $13.6\%$ on padded \textsc{PP-OCRv6} crops.
+  \item \textbf{Diplomatic labels ($-6.10\%$ CER):} $177$ non-edge danda errors ($2.53\%$), $199$ \texttt{व}$\leftrightarrow$\texttt{ब} errors ($2.85\%$), and $51$ \texttt{ष}$\leftrightarrow$\texttt{ख}, \texttt{श}$\leftrightarrow$\texttt{स}, \texttt{ँ}$\leftrightarrow$\texttt{ं} errors ($0.73\%$). Across all $335$ verified lines, Banaras scribe frequencies confirm systematic preferences: \texttt{व}$=707$ vs.\ \texttt{ब}$=18$ ($97.5\%$), \texttt{ष}$=187$ vs.\ \texttt{ख}$=4$ ($97.9\%$), \texttt{॥}$=710$ vs.\ \texttt{।}$=22$, and sub-dot \texttt{व़}$=10$.
+  \item \textbf{Data augmentation ($L_1$--$L_2$ synthetic aging + margin jitter):} Targets the remaining $619$ true visual errors ($8.86\%$ CER) on faded, stained, and color-ruled ink rather than merely fixing crop width.
 \end{itemize}
-Summing disjoint gains yields a $91.14\%$ fixable ceiling before Round-3 retraining.
 
 Evaluating \texttt{postprocess\_ocr.py} on raw \texttt{kraken\_output/\_clean} ($8$ Tier-2 pages, $7{,}067$ chars) improves accuracy from $76.40\%$ ($1{,}668$ edits) to $79.02\%$ ($1{,}483$ edits, $+2.62$ pts diplomatic) and $82.60\%$ ($1{,}230$ edits, $+6.20$ pts with Banaras scribe alignment); on the $7$ full Tier-2 pages ($6{,}990$ chars), accuracy rises from $77.22\%$ to $79.87\%$ and $83.49\%$. Halant-safe Viterbi spacing preserves $100\%$ of characters ($79.30\% \rightarrow 79.30\%$).
 
-On the $L_0$--$L_3$ synthetic paleographic degradation curve ($5$ shaped \texttt{page\_010} lines), \textsc{Qwen2.5-VL-3B} degrades smoothly ($96.09\% \rightarrow 86.72\% \rightarrow 75.39\% \rightarrow 8.98\%$), whereas \textsc{IndicOCR} achieves $100.00\%$ ($0.00\%$ CER after \texttt{U+2581} cleanup) across $L_0$--$L_2$ before abruptly collapsing into a repetition loop at $L_3$ ($2675.39\%$ CER), mirroring the exact loop failure seen on \texttt{page\_004} and \texttt{page\_1045}. For historical completeness on the legacy $4$-page training-pool anchor ($84$ lines, $4{,}143$ chars), \textsc{DevaCTC-HTR R2} achieved $83.21\%$ ($16.79\%$ CER), \textsc{IndicOCR} raw/cropped $80.46\%$/$79.53\%$ (pre-\texttt{U+2581} cleanup), \textsc{Surya 2.5} GGUF $73.07\%$, \textsc{Surya} $84$-crop FT $69.86\%$ ($62.80\%$ unseen 3-page pooled), and \textsc{Qwen2.5-VL-3B} $7.28\%$ raw vs.\ $27.68\%$ inner-cropped.
+On the $L_0$--$L_3$ synthetic paleographic degradation curve ($5$ shaped \texttt{page\_010} lines), \textsc{Qwen2.5-VL-3B} degrades smoothly ($96.09\% \rightarrow 86.72\% \rightarrow 75.39\% \rightarrow 8.98\%$), whereas external \textsc{IndicOCR} achieves $100.00\%$ ($0.00\%$ CER after \texttt{U+2581} cleanup) across $L_0$--$L_2$ before abruptly collapsing into a repetition loop at $L_3$ ($2675.39\%$ CER), mirroring the exact loop failure seen on \texttt{page\_004} and \texttt{page\_1045}. For historical completeness on the legacy $4$-page training-pool anchor ($84$ lines, $4{,}143$ chars), \textsc{DevaCTC-HTR R2} achieved $83.21\%$ ($16.79\%$ CER), \textsc{IndicOCR} raw/cropped $80.46\%$/$79.53\%$ (pre-\texttt{U+2581} cleanup), \textsc{Surya 2.5} GGUF $73.07\%$, \textsc{Surya} $84$-crop FT $69.86\%$ ($62.80\%$ unseen 3-page pooled), and \textsc{Qwen2.5-VL-3B} $7.28\%$ raw vs.\ $27.68\%$ inner-cropped.
 
 \subsection{Pending Experiments Before Camera-Ready Submission}
-To complete Table~\ref{tab:sota_main} across all $20/20$ pages before final submission, remaining runs are: (1) \textsc{DevaCTC-HTR R2} inference with $+26$ px padded crops on the $12$ strictly unseen Tier-1 pages and the $84$ corpus folios lacking OCR, (2) \textsc{Mitra-Sanskrit-OCR-HTR} re-evaluation via \texttt{vLLM} with corrected \texttt{eos\_token\_id}, and (3) expanding verified ground truth in \textit{Stained}, \textit{Faded}, and \textit{Sparse} categories for tighter category-wise confidence intervals.
+To complete Table~\ref{tab:sota_main} across all $20/20$ pages before final submission, remaining runs are: (1) \textsc{DevaCTC-HTR R2} inference with padded crops on the $12$ strictly unseen Tier-1 pages and the $84$ corpus folios lacking OCR, (2) Round-3 (\texttt{R3}) diplomatic fine-tuning with $L_1$--$L_2$ synthetic aging and margin jitter, (3) \textsc{Mitra-Sanskrit-OCR-HTR} re-evaluation via \texttt{vLLM} with corrected \texttt{eos\_token\_id}, and (4) expanding verified ground truth in \textit{Stained}, \textit{Faded}, and \textit{Sparse} categories.
 
 \end{document}

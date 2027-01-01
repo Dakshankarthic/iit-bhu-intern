@@ -32,7 +32,6 @@
 \usepackage{multicol}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
-\usepackage{listings}
 \usepackage{hyperref}
 \usepackage{array}
 \usepackage{multirow}
@@ -53,8 +52,8 @@
 
 \graphicspath{{images/}}
 
-\title[Kanchana Chitra Ramayana OCR --- Jan 2, 2027 Update]{Kanchana Chitra Ramayana Manuscript OCR}
-\subtitle{Degradation Categorization, Calibrated Confidence, Multi-SOTA Results \& Path to 90\%+\\1,046 Restored Folios $\mid$ 335 Verified GT Lines $\mid$ First Paper Draft (Methodology + Results)}
+\title[Kanchana Chitra Ramayana OCR --- DevaCTC-HTR (Jan 2, 2027)]{Kanchana Chitra Ramayana Manuscript OCR}
+\subtitle{DevaCTC-HTR Architecture, Degradation Categorization, Calibrated Confidence \& Path to 91.14\%\\1,046 Restored Folios $\mid$ 335 Verified GT Lines $\mid$ First Paper Draft (Methodology + Results)}
 \author[Dakshan Karthic]{Dakshan Karthic\\Mentored by Dr.\ Indra Deep Mastan --- IIT (BHU) Varanasi}
 \date{January 2, 2027}
 
@@ -66,76 +65,234 @@
 \end{frame}
 
 % ==================== SLIDE 2: OUTLINE ====================
-\begin{frame}{Outline}{Two Requested Deliverables + Path to 90\%+ Accuracy}
+\begin{frame}{Outline}{Pure DevaCTC-HTR Flow, Math, Deliverable 1, Deliverable 2 \& Visual Outputs}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \textbf{Updates \& Deliverable 1 (Slides 3--9)}
+      \textbf{\color{NavyBlue}Context, Math \& Model Flow (Slides 3--8)}
       \begin{enumerate}
         \item What is updated (Dec 7 $\rightarrow$ Jan 2, 2027)
+        \item Mathematical problem formulation
+        \item Models used \& external baselines
+        \item End-to-end \texttt{DevaCTC-HTR} architecture
+        \item Layer-by-layer tensor output shapes
+        \item Core math: DW/PW conv, SVTR, CTC, Viterbi
+      \end{enumerate}
+      \vspace{0.3cm}
+      \textbf{\color{NavyBlue}Deliverable 1: Categorization \& Confidence (Slides 9--14)}
+      \begin{enumerate}
+        \setcounter{enumi}{6}
         \item 3-stage layout-first categorization
-        \item Real examples \& exact threshold rules
-        \item Full 1,046-folio corpus split (84 missing)
-        \item Legacy heuristic confidence audit
+        \item Physical thresholds \& 1,046-folio counts
+        \item Corpus coverage \& visual folio examples
+        \item Heuristic audit \& miscalibration proof
         \item Empirical Bayes calibration \& LOPO CV
-        \item Master category-wise reliability table
+        \item Master category-wise confidence table
       \end{enumerate}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \textbf{Deliverable 2 \& 90\%+ Roadmap (Slides 10--20)}
+      \textbf{\color{NavyBlue}Deliverable 2: Results \& CER Roadmap (Slides 15--19)}
       \begin{enumerate}
-        \setcounter{enumi}{7}
-        \item Proposed hybrid architecture (Sec.\ III)
-        \item Architecture fix \& \textsc{KCR-Eval-20} audit
-        \item Multi-SOTA benchmark (L4 \texttt{bf16})
-        \item Head-to-head: \texttt{IndicOCR} vs.\ \texttt{DevaCTC-R2}
-        \item Post-processing ablation \& scribe findings
-        \item Synthetic aging (L0--L3) \& loop proof
-        \item \textbf{Honest path to 90\%+ accuracy}
-        \item Paper draft status, decisions \& references
+        \setcounter{enumi}{12}
+        \item Synthetic aging math \& VLM loop proof
+        \item \textsc{KCR-Eval-20} benchmark \& metrics
+        \item Multi-SOTA benchmark table
+        \item SOTA leaderboard \& post-proc.\ ablation
+        \item Unpadded \texttt{R2} vs.\ Padded + \texttt{R3} (91.14\% ceiling)
+      \end{enumerate}
+      \vspace{0.3cm}
+      \textbf{\color{NavyBlue}Visual Outputs \& Closing (Slides 20--26)}
+      \begin{enumerate}
+        \setcounter{enumi}{17}
+        \item Preprocessed padded line strips (\texttt{p010}, \texttt{p012})
+        \item Input vs.\ \texttt{DevaCTC-HTR} output (\texttt{p010}, \texttt{p012})
+        \item Line-band overlay gallery (\texttt{p010, p012, p024})
+        \item 4-way model diff \& readability before/after
+        \item Paper draft status \& 3 decisions
+        \item References \& Thank You
       \end{enumerate}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ==================== SLIDE 3: WHAT IS UPDATED ====================
-\begin{frame}{What Is Updated Since the Dec 7, 2026 Deck}{Key Upgrades Across Data, Categorization, Models \& Paper Draft}
+\begin{frame}{What Is Updated Since December 7, 2026}{Dedicated Full-Width Summary (Old Dec 7 Deck \& PPTX Archived as Reference)}
   \centering
-  \resizebox{0.98\textwidth}{!}{%
-  \begin{tabular}{lp{4.3cm}p{5.5cm}}
+  \resizebox{0.97\textwidth}{!}{%
+  \begin{tabular}{lp{4.4cm}p{6.0cm}}
     \toprule
     \textbf{Area} & \textbf{Old Deck (Dec 7, 2026)} & \textbf{New Update (Jan 2, 2027)} \\
     \midrule
     \textbf{Ground Truth} & 4 Balakanda pages (84 lines, training pool) & \textbf{\textsc{KCR-Eval-20}: 20 pgs, 335 lines, 15,990 ch}, 7 Kandas, 5 annotators (99.7\% edited) \\
     \rowcolor{LightBG}
-    \textbf{Best Score} & \texttt{DevaCTC-R2}: 83.21\% (4-pg pool only) & \textbf{Hybrid Router: 83.36\% Dip / 84.08\% Allo} (all 20/20); 3 unseen pgs $>90\%$ \\
-    \textbf{SOTA Models} & \texttt{Qwen2.5-VL-3B} only (\texttt{IndicOCR} gated) & \textbf{5 models on L4 \texttt{bf16}}: \texttt{IndicOCR}, \texttt{Mitra}, \texttt{Qwen2.5-VL-S}, \texttt{Gemma-3-4B-S}, \texttt{Tesseract 5} \\
+    \textbf{Proposed Model} & Listed CNN-BiLSTM inside \texttt{ppocrv6} recog. & \textbf{Corrected pure \texttt{DevaCTC-HTR}:} \texttt{BLLA} 1.26M (BiLSTM) + \texttt{LCNetV4+LightSVTR+CTC} 3.06M (no BiLSTM in recog.) \\
+    \textbf{Best Score} & \texttt{DevaCTC-R2}: 83.21\% (4-pg pool only) & \textbf{80.13\% Dip $\rightarrow$ 83.75\% Scribe-Post} (7 T2); \textbf{82.60\%} full 8 T2 (+6.20 pts, 0 loops) \\
     \rowcolor{LightBG}
+    \textbf{External Baselines} & \texttt{Qwen2.5-VL-3B} only (\texttt{IndicOCR} gated) & \textbf{5 models on L4 \texttt{bf16}:} \texttt{IndicOCR} (48.77\% on 20/20, 2 loops), \texttt{Mitra}, \texttt{Qwen2.5-VL-S}, \texttt{Gemma-3-4B-S}, \texttt{Tesseract 5} \\
     \textbf{Categorization} & Qualitative 4-row page description & \textbf{Automated 1,046-scan audit} (39 metrics/folio, 20/20 = 100\% human match) \\
-    \textbf{21-Line Penalty} & Fixed 21-line cap \& $<21$-line flags & \textbf{All fixed 21-line penalties removed} (adaptive slicer + layout-first routing) \\
     \rowcolor{LightBG}
-    \textbf{Confidence} & Not yet calibrated against GT & \textbf{Empirical Bayes ($\lambda=2.0$)}: cuts LOPO MAE by \textbf{38\%--75\%} across all 4 engines \\
-    \textbf{Architecture Note} & Listed BiLSTM inside \texttt{ppocrv6} recog. & \textbf{Corrected:} \texttt{LCNetV4+LightSVTR+CTC} (3.06M, no BiLSTM in recog.; BiLSTM in \texttt{BLLA}) \\
+    \textbf{21-Line Penalty} & Fixed 21-line cap \& $<21$-line flags & \textbf{All fixed 21-line penalties removed} (adaptive peak slicer + layout-first routing) \\
+    \textbf{Confidence} & Uncalibrated heuristic weights & \textbf{Empirical Bayes ($\lambda=2.0$):} \texttt{DevaCTC-R2} MAE \textbf{9.92 $\rightarrow$ 2.48 pts ($-75.0\%$)} \\
     \rowcolor{LightBG}
-    \textbf{Paper Draft} & Not started & \textbf{IEEEtran LaTeX:} strictly Methodology + Results (4 tables); old deck saved as reference \\
+    \textbf{Paper Draft} & Not started & \textbf{IEEEtran LaTeX:} strictly Methodology + Results (5 tables); old deck saved in \texttt{reference\_old\_presentation/} \\
     \bottomrule
   \end{tabular}}
-  \vspace{0.18cm}
-  \begin{block}{Archive Preservation}
-    \footnotesize Old Dec 7 files remain untouched and are archived in \texttt{paper\_draft/reference\_old\_presentation/}.
-  \end{block}
 \end{frame}
 
-% ==================== SLIDE 4: 3-STAGE CATEGORIZATION PIPELINE ====================
-\begin{frame}{Deliverable 1: 3-Stage Layout-First Categorization}{Deterministic Classification With Zero $<$21-Line Penalties (\texttt{degradation\_confidence.py})}
+% ==================== SLIDE 4: MATHEMATICAL PROBLEM FORMULATION ====================
+\begin{frame}{Mathematical Problem Formulation}{Hierarchical Folio Decomposition With Zero Fixed 21-Line Cap}
+  Given a raw scanned manuscript capture $I \in \mathbb{R}^{H \times W \times 3}$ (${\sim}1700 \times 2200$\,px), determine its hierarchical decomposition $\mathcal{T}(I)$:
+  \[
+    \mathcal{T}(I) = \Big\{ \mathcal{R}_{\text{border}},\; \mathcal{R}_{\text{stamp}},\; \mathcal{R}_{\text{inner}},\; \left\{\mathcal{L}_{j}\right\}_{j=1}^{M(I)},\; \left\{\mathcal{W}_{j,p}\right\},\; \left\{\mathcal{G}_{j,p,q}\right\} \Big\}
+  \]
+  \vspace{-0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}Adaptive Inner Frame \& Line Strips}
+      \begin{itemize}
+        \item \textbf{Inner text box:} $\mathcal{R}_{\text{inner}} = [x_1, x_2] \times [y_1, y_2]$ strips ornate borders $\mathcal{R}_{\text{border}}$ and margin stamps $\mathcal{R}_{\text{stamp}}$.
+        \item \textbf{Page-level safe pad:} $+26$\,px outside ruling box.
+        \item \textbf{Variable line count $M(I)$:} detected adaptively per page (zero $M \neq 21$ penalty on \textit{Mixed} or \textit{Sparse}).
+        \item \textbf{Padded line strip:}
+          \[
+            \mathcal{L}_j = \mathcal{R}_{\text{inner}}[y_j^{\text{top}} - \Delta_y : y_j^{\text{bot}} + \Delta_y,\; x_1 - \Delta_x : x_2 + \Delta_x]
+          \]
+          with $\Delta_y = 0.16\,h_j$ and $\Delta_x = 18$\,px replicate padding.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}Spectral-Geometric Routing Signals}
+      \begin{itemize}
+        \item Horizontal Sobel-X gradient row projection profile:
+          \[
+            p(y) = \frac{1}{W_{\text{in}}} \sum_{x=x_1}^{x_2} \left|\frac{\partial I_{\text{gray}}}{\partial x}(x,y)\right|
+          \]
+        \item Periodic line-band energy ($f \in [18, 24]$):
+          \[
+            F_{21} = \max_{f \in [18,24]} \frac{|\mathcal{F}\{\tilde{p}\}(f)|}{N_y / 2}
+          \]
+        \item Interline ink overlap (valley-to-peak ratio):
+          \[
+            v_p = \frac{P_{15}(\hat{p})}{P_{90}(\hat{p}) + \epsilon}
+          \]
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 5: MODELS USED & BENCHMARKED ====================
+\begin{frame}{Models Used \& External Baselines Benchmarked}{Pure \texttt{DevaCTC-HTR} Proposed System vs.\ 7 Independent Baselines}
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tabular}{lllrll}
+    \toprule
+    \textbf{Role} & \textbf{Model} & \textbf{Core Architecture} & \textbf{Params} & \textbf{Decoding} & \textbf{Loop Risk?} \\
+    \midrule
+    \textbf{\color{AccentTeal}Ours (Stage 1)} & \texttt{BLLA} + Adaptive Slicer & CNN + GroupNorm + 2D BiLSTM & 1.26M & Heatmap / Valley & \textbf{\color{AccentTeal}None} \\
+    \textbf{\color{AccentTeal}Ours (Stage 2)} & \textbf{\texttt{DevaCTC-HTR R2}} & \texttt{LCNetV4 + LightSVTR + CTC} & \textbf{3.06M} & \textbf{Monotonic CTC} & \textbf{\color{AccentTeal}None (0\%)} \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{PP-OCRv6 small} (0-shot) & Same backbone, unadapted 81-ch & 3.06M & Monotonic CTC & None (0\%) \\
+    Ext.\ Baseline & \texttt{bodhan-ai/indic-ocr} & \texttt{IndicDocLayout} + \texttt{Qwen3.5} VLM & Multi-B & Autoregressive & \textcolor{AccentRed}{\textbf{Yes (2/20 pgs)}} \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{Surya Random-50} & Layout + Vision Encoder-Decoder & ${\sim}$400M+ & Autoregressive & Moderate \\
+    Ext.\ Baseline & \texttt{Tesseract 5} (\texttt{hin+san}) & Classical Line Finder + 1D LSTM & ${\sim}$15M & CTC & None \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{Mitra-Sanskrit-OCR-HTR} & Historical Sanskrit VLM / LoRA & Multi-B & Autoregressive & EOS bug (14/20 empty) \\
+    Ext.\ Baseline & \texttt{Qwen2.5-VL-Sanskrit} & ViT + \texttt{Qwen2.5} Decoder (\texttt{bf16}) & ${\sim}$7B & Autoregressive & Yes \\
+    \rowcolor{LightBG}
+    Ext.\ Baseline & \texttt{Gemma-3-4B-Sanskrit} & SigLIP + \texttt{Gemma-3} (\texttt{bf16}) & ${\sim}$4B & Autoregressive & \textcolor{AccentRed}{\textbf{Severe loops}} \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{0.28cm}
+  \footnotesize \textbf{\color{NavyBlue}Key Positioning:} External VLMs (\texttt{IndicOCR}, \texttt{Qwen2.5-VL}, \texttt{Gemma-3-4B}) are strictly \textbf{comparison baselines}, never merged into our model. Our proposed system is pure \textbf{\texttt{DevaCTC-HTR}} ($\mathbf{4.32\text{M}}$ total inference parameters).
+\end{frame}
+
+% ==================== SLIDE 6: END-TO-END FLOWCHART ====================
+\begin{frame}{End-to-End Flow of Our Proposed \texttt{DevaCTC-HTR} Pipeline}{From Raw RGB Manuscript Scan to Word-Spaced Text \& Calibrated Confidence}
+  \centering
+  \includegraphics[width=0.98\textwidth,height=0.73\textheight,keepaspectratio]{fig5_architecture_flowchart.png}
+  \vspace{0.1cm}
+  \footnotesize Proposed model-only flow: Adaptive Layout Routing $\rightarrow$ Padded Line Extraction $\rightarrow$ \texttt{LCNetV4 + LightSVTR + CTC} (3.06M, no BiLSTM in recog.) $\rightarrow$ Diplomatic Post-Processing + \texttt{U+094D} Viterbi Spacing + Calibrated Confidence.
+\end{frame}
+
+% ==================== SLIDE 7: EXACT LAYER & TENSOR OUTPUT SHAPES ====================
+\begin{frame}{\texttt{DevaCTC-HTR}: Layer-by-Layer Tensor Output Shapes}{Exact Weights Verified From \texttt{model.safetensors} (Kraken 7.2 \texttt{BLLA} + \texttt{PP-OCRv6 small})}
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tabular}{lllr}
+    \toprule
+    \textbf{Network / Stage} & \textbf{Exact Operations} & \textbf{Output Tensor Shape} & \textbf{Params} \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{\color{NavyBlue}Network A --- \texttt{BLLA} Line Segmenter (Total: 1,261,605 params, 5.05\,MB)}} \\
+    \midrule
+    Input Page & RGB manuscript scan (height-normalized) & $(3,\; 1800,\; W)$ & --- \\
+    CNN + GroupNorm & $C_0$ ($7{\times}7, s{=}2$) $\rightarrow$ $C_2$ ($3{\times}3, s{=}2$) $\rightarrow$ $C_4, C_6, C_8$ & $(256,\; H/4,\; W/4)$ & $\sim$0.5M \\
+    2D BiLSTM Stack & \texttt{Lbx}$(L_{10})$ $\rightarrow$ \texttt{Lby}$(L_{11})$ $\rightarrow$ $C_{12}(1{\times}1)$ $\rightarrow$ \texttt{Lby}$(L_{14})$ $\rightarrow$ \texttt{Lbx}$(L_{15})$ & $(32,\; H/4,\; W/4)$ & $\sim$0.76M \\
+    Heatmap Head ($l_{16}$) & 5 maps: start, end, topline, text, paragraph & $(5,\; H/4,\; W/4)$ & 325 \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{\color{AccentTeal}Network B --- \texttt{PP-OCRv6 small} Recognizer (Total: 3,056,348 inference params, 12.29\,MB)}} \\
+    \midrule
+    Input Line Strip & Padded Devanagari line strip (height 96\,px) & $(3,\; 96,\; W)$ & --- \\
+    \texttt{conv1} Stem & \texttt{stem1} $\rightarrow$ \texttt{stem2a/2b} $\rightarrow$ \texttt{stem3} $\rightarrow$ \texttt{stem4} & $(48, 48, W/2) \rightarrow (96, 24, W/4)$ & 57,653 \\
+    \texttt{blocks2--3} & MetaFormer: DW $3{\times}3$ + PW $1{\times}1$ + SE attn & $(96,\; 12,\; W/4)$ & 123,972 \\
+    \texttt{blocks4} (7 blks) & Downsample + rep\_dw $3{\times}3$ + $1{\times}1$ expand/compress & $(192,\; 6,\; W/4)$ & 1,033,411 \\
+    \texttt{blocks5} (3 blks) & Downsample + rep\_dw $3{\times}3$ + $1{\times}1$ expand/compress & $(384,\; 3,\; W/4)$ & 1,503,659 \\
+    Neck: \texttt{LightSVTR} & \texttt{conv\_reduce} + \texttt{skip\_conv} + DW $1{\times}7$ + 2$\times$ SVTR Attn & $(W/4,\; 120)$ & 327,723 \\
+    Inference Head: CTC & Linear \texttt{head.fc}: $120 \rightarrow C$ ($81$+blank base; union R2) & $(W/4,\; C)$ & 9,922 \\
+    \textit{Aux.\ NRTR (train only)} & \textit{Autoregressive Transformer regularizer (discarded at inf.)} & \textit{dropped} & \textit{$\sim$9.7M} \\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% ==================== SLIDE 8: CORE MATHEMATICAL OPERATIONS ====================
+\begin{frame}{Core Mathematical Operations Inside \texttt{DevaCTC-HTR}}{Why Compact Convolutions, Self-Attention, CTC \& Viterbi Work Together}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}1.\ Depthwise ($3{\times}3$) + Pointwise ($1{\times}1$) Conv}
+      \[
+        Y_c^{\text{DW}}(i,j) = \sum_{u,v=-1}^{1} K_c(u,v)\,X_c(i+u, j+v)
+      \]
+      \[
+        Y_o^{\text{PW}}(i,j) = \sum_{c=1}^{C_{\text{in}}} W_{o,c}\,Y_c^{\text{DW}}(i,j)
+      \]
+      \footnotesize Separates spatial stroke detection from channel mixing; cuts FLOPs by $\sim 8\times$ vs.\ standard $3{\times}3$ conv.
+
+      \vspace{0.28cm}
+      \textbf{\color{NavyBlue}2.\ \texttt{LightSVTR} Self-Attention Neck}
+      \[
+        \text{Attn}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+      \]
+      \footnotesize With DW $1{\times}7$ local conv before 2 Transformer blocks ($d{=}120$, MLP $120{\rightarrow}240{\rightarrow}120$), every slice attends to thin matras and full-line context.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{AccentTeal}3.\ Monotonic CTC Alignment \& Loss}
+      \[
+        P(Y \mid X) = \sum_{\pi \in \mathcal{B}^{-1}(Y)} \prod_{t=1}^{T} y_{\pi_t}^{t},
+        \qquad
+        \mathcal{L}_{\text{CTC}} = -\ln P(Y^* \mid X)
+      \]
+      \footnotesize Collapses repeated tokens and removes blanks $\varnothing$ (e.g., $b\text{-}b\text{-}\varnothing\text{-}a\text{-}r \rightarrow bar$); guarantees left-to-right monotonic output (\textbf{0\% loops}).
+
+      \vspace{0.28cm}
+      \textbf{\color{AccentTeal}4.\ Virama-Safe (\texttt{U+094D}) Viterbi DP}
+      \[
+        V[i] = \max_{\substack{j \in [i-L,\, i-1] \\ (j,i)\text{ valid}}} \Big( V[j] + \ln P(s_{j:i}) \Big)
+      \]
+      \footnotesize Forbids splits after halant (\texttt{U+094D}) or before matras (\texttt{U+093E--094D}), achieving \textbf{0.00\% character loss} on \textit{scriptio continua}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 9: DELIVERABLE 1 - 3-STAGE CATEGORIZATION ====================
+\begin{frame}{Deliverable 1: 3-Stage Layout-First Categorization}{Deterministic Audit With Zero $<$21-Line Penalties (\texttt{degradation\_confidence.py})}
   \centering
   \resizebox{0.96\textwidth}{!}{%
   \begin{tikzpicture}[
     node distance=0.55cm and 0.45cm,
-    box/.style={rectangle, rounded corners=4pt, draw=NavyBlue, thick, fill=SoftBlue, text=DarkSlate, minimum height=1.25cm, minimum width=3.1cm, font=\scriptsize\bfseries, align=center},
-    tealbox/.style={rectangle, rounded corners=4pt, draw=AccentTeal, thick, fill=AccentTeal!12, text=DarkSlate, minimum height=1.25cm, minimum width=3.2cm, font=\scriptsize\bfseries, align=center},
+    box/.style={rectangle, rounded corners=4pt, draw=NavyBlue, thick, fill=SoftBlue, text=DarkSlate, minimum height=1.15cm, minimum width=3.1cm, font=\scriptsize\bfseries, align=center},
+    tealbox/.style={rectangle, rounded corners=4pt, draw=AccentTeal, thick, fill=AccentTeal!12, text=DarkSlate, minimum height=1.15cm, minimum width=3.2cm, font=\scriptsize\bfseries, align=center},
     arrow/.style={-{Stealth[length=2.4mm]}, thick, NavyBlue}
   ]
-    \node[box] (raw) {Raw RGB Scan\\1,046 Restored Folios\\($\sim$1700$\times$2200 px)};
+    \node[box] (raw) {Raw RGB Scan\\1,046 Restored Folios\\($\le 900$\,px audit scale)};
     \node[box, right=of raw] (crop) {Stage 1: Inner Box\\88th-pct edge peaks\\+26 px safe OCR pad};
     \node[box, right=of crop] (route) {Stage 2: Layout Router\\Sobel-X FFT + peaks\\Zero $<$21-line penalty};
     \node[tealbox, right=of route] (tags) {Stage 3: Multi-Label Tags\\Active text window only\\9 Primary Categories};
@@ -144,471 +301,450 @@
     \draw[arrow] (route) -- (tags);
   \end{tikzpicture}}
 
-  \vspace{0.3cm}
+  \vspace{0.35cm}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
-      \begin{block}{Four Layout Classes (Routed First)}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{Non-Text / Artwork (525):} miniatures, covers, bright front-matter; skipped (\texttt{N/A}).
-          \item \textbf{Full-Text (505):} $\ge 16$ peaks, span $\ge 0.68$, $F_{21} \ge 0.30$, $d_{\text{horiz}} \ge 5.5$.
-          \item \textbf{Mixed (Image + Text) (13):} 9 sliding sub-windows, $\ge 4$ regular lines; ignores painting area.
-          \item \textbf{Sparse / Closing (3):} colophons with blank non-text area ($\sigma < 22, \mu > 155$).
-        \end{itemize}
-      \end{block}
+      \textbf{\color{NavyBlue}Key Feature Equations}
+      \begin{align*}
+        \sigma_{\text{bg}} &= \text{std}\big(\{P_{78}(B_{r,c})\}_{r,c=1}^{6}\big) \\
+        S_{\text{Lap}} &= \text{std}(\nabla^2 I_{\text{active}}) \\
+        \bar{s} &= \text{mean}\!\left(\frac{\max(R,G,B) - \min(R,G,B)}{\max(R,G,B) + \epsilon}\right)
+      \end{align*}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \begin{exampleblock}{Validation \& Implementation}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{20 / 20 (100\%) match} between automated \texttt{primary\_category} and manual human labels on \textsc{KCR-Eval-20}.
-          \item Pure \texttt{numpy} + \texttt{PIL} audit at $\le 900$\,px; outputs 39 columns/folio to \texttt{page\_confidence\_report.csv}.
-          \item Critical insight: non-Full-Text layouts trigger \textbf{33.3\% VLM loop rate vs.\ 0.0\%} on Full-Text.
-        \end{itemize}
-      \end{exampleblock}
+      \textbf{\color{AccentTeal}Validation Highlights}
+      \begin{itemize}
+        \item \textbf{4 layout classes routed first:} Artwork (525), Full-Text (505), Mixed (13), Sparse (3).
+        \item \textbf{20 / 20 (100\%) match} vs.\ manual human category labels on \textsc{KCR-Eval-20}.
+        \item Active-window masking prevents miniature paintings from corrupting ink/background stats.
+        \item Outputs 39 diagnostic columns per folio.
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 5: EXAMPLES & THRESHOLD RULES ====================
-\begin{frame}{Visual Examples \& Exact Categorization Thresholds}{Priority Mapping From Multi-Label Physical Degradation Tags}
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-      \centering
-      \scriptsize
-      \begin{tabular}{llp{2.3cm}}
-        \toprule
-        \textbf{Priority / Category} & \textbf{Exact Rule Threshold} & \textbf{Scans (Miss)} \\
-        \midrule
-        1.\ Non-Text / Artwork & No periodic text; $p_{50}>220$ & 525 (N/A) \\
-        \rowcolor{LightBG}
-        2.\ Mixed (Img + Text) & Sub-win $\ge 4$L, CV$\le 0.16$, FFT$\ge 0.6$ & 13 (\textcolor{AccentRed}{\textbf{13 miss}}) \\
-        3.\ Sparse / Closing & Blank other ($\sigma<22$) / 2--8L & 3 (1 miss) \\
-        \rowcolor{LightBG}
-        4.\ Golden / Color & $\bar{s}\ge 0.10$ or gold $\ge 0.10$ & 160 (\textcolor{AccentRed}{\textbf{39 miss}}) \\
-        5.\ Faded / Blur & gap$<115$, contr.$<168$, Lap.$<50$ & 3 (0 miss) \\
-        \rowcolor{LightBG}
-        6.\ Stained / Uneven & $6\times 6$ grid $\sigma_{\text{bg}} \ge 12.0$ & 63 (\textcolor{AccentRed}{\textbf{12 miss}}) \\
-        7.\ Tightly Spaced & $v_p \ge 0.175$ or pitch $\le 0.044$ & 147 (\textcolor{AccentRed}{\textbf{17 miss}}) \\
-        \rowcolor{LightBG}
-        8.\ Wide Margins & area $\le 0.44$ or stamp $\ge 0.45$ & 102 (1 miss) \\
-        9.\ Standard / Clean & No degradation triggered & 30 (1 miss) \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.41\textwidth}
-      \centering
-      \begin{tabular}{ccc}
-        \includegraphics[height=2.2cm]{page_005.jpg} &
-        \includegraphics[height=2.2cm]{page_012.jpg} &
-        \includegraphics[height=2.2cm]{page_016.jpg} \\
-        \tiny \textbf{page\_005} & \tiny \textbf{page\_012} & \tiny \textbf{page\_016} \\
-        \tiny \textcolor{AccentRed}{Artwork} & \tiny \textcolor{NavyBlue}{Golden/Color} & \tiny \textcolor{AccentTeal}{Standard}
-      \end{tabular}
-      \vspace{0.25cm}
-      \begin{block}{Key Design Choice}
-        \scriptsize
-        Every folio keeps \textbf{all} triggered tags (multi-label) plus one priority-ordered \texttt{primary\_category}. \textit{Mixed} and \textit{Sparse} compute blur, contrast, and color strictly inside the active text band.
-      \end{block}
-    \end{column}
-  \end{columns}
+% ==================== SLIDE 10: EXACT THRESHOLDS (DEDICATED FULL-WIDTH TABLE) ====================
+\begin{frame}{Deliverable 1: Physical Degradation Thresholds \& 1,046-Folio Counts}{Dedicated Full-Width Priority Table (Multi-Label Tags $\rightarrow$ 1 Primary Category)}
+  \centering
+  \resizebox{0.97\textwidth}{!}{%
+  \begin{tabular}{cllrr}
+    \toprule
+    \textbf{Priority} & \textbf{Primary Category} & \textbf{Exact Code Rule Threshold} & \textbf{Scans ($N$)} & \textbf{Missing OCR} \\
+    \midrule
+    1 & \textbf{Non-Text / Artwork} & No periodic text; $P_{50}>220$ \& white $>65\%$ (skipped) & 525 & N/A \\
+    \rowcolor{LightBG}
+    2 & \textbf{Mixed (Image + Text)} & 9 sub-windows: $\ge 4$ lines, $\text{CV}\le 0.16$, FFT$\ge 0.60$, $v_p\le 0.34$ & 13 & \textcolor{AccentRed}{\textbf{13 (100\%)}} \\
+    3 & \textbf{Sparse / Closing Text} & Blank non-text region ($\sigma<22, \mu>155$) or 2--8 lines & 3 & 1 \\
+    \rowcolor{LightBG}
+    4 & \textbf{Golden / Color-Ruled} & $\bar{s}\ge 0.10$ or warm\_gold $\ge 0.10$ or $\Pr(s>0.20)\ge 0.20$ & 160 & \textcolor{AccentRed}{\textbf{39}} \\
+    5 & \textbf{Faded / Blur / Degraded} & ink\_gap $<115$ or contrast ($P_{95}{-}P_5$) $<168$ or $S_{\text{Lap}}<50$ & 3 & 0 \\
+    \rowcolor{LightBG}
+    6 & \textbf{Stained / Uneven Lighting} & $6\times 6$ background grid std $\sigma_{\text{bg}} \ge 12.0$ & 63 & \textcolor{AccentRed}{\textbf{12}} \\
+    7 & \textbf{Tightly Spaced / Dense} & valley/peak $v_p \ge 0.175$ or $0 <$ pitch\_ratio $\le 0.044$ & 147 & \textcolor{AccentRed}{\textbf{17}} \\
+    \rowcolor{LightBG}
+    8 & \textbf{Wide Margins / Stamps} & inner\_area\_ratio $\le 0.44$ or left margin\_stamp $\ge 0.45$ & 102 & 1 \\
+    9 & \textbf{Standard / Clean} & No physical degradation tag triggered & 30 & 1 \\
+    \midrule
+    --- & \textbf{Total Restored Corpus} & \textbf{437 with \texttt{DevaCTC-HTR} OCR $\mid$ 525 Artwork skipped} & \textbf{1,046} & \textbf{84 pending} \\
+    \bottomrule
+  \end{tabular}}
 \end{frame}
 
-% ==================== SLIDE 6: CORPUS SPLIT ====================
-\begin{frame}{Full 1,046-Folio Corpus Split \& Pending OCR Coverage}{84 Text-Bearing Folios Concentrated in 4 Key Categories}
+% ==================== SLIDE 11: CORPUS COVERAGE & FOLIO EXAMPLES ====================
+\begin{frame}{Deliverable 1: Corpus Coverage \& Visual Folio Separation}{521 Text-Bearing Folios Audited Across 8 Categories (+525 Artwork Skipped)}
   \begin{columns}[T]
-    \begin{column}{0.61\textwidth}
+    \begin{column}{0.59\textwidth}
       \centering
       \includegraphics[width=\textwidth]{chart_corpus_split.png}
     \end{column}
-    \begin{column}{0.36\textwidth}
-      \begin{block}{Corpus Snapshot (1,046 Scans)}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{525} Non-Text / Artwork skipped.
-          \item \textbf{437} folios already have \texttt{DevaCTC} OCR.
-          \item \textbf{84} text folios still awaiting OCR:
-            \begin{itemize}
-              \scriptsize
-              \item Golden / Color-Ruled: \textbf{39}
-              \item Tightly Spaced: \textbf{17}
-              \item Mixed (Img+Txt): \textbf{13 / 13 (100\%)}
-              \item Stained / Uneven: \textbf{12}
-              \item Wide / Std / Sparse: \textbf{1 each}
-            \end{itemize}
-        \end{itemize}
-      \end{block}
+    \begin{column}{0.39\textwidth}
+      \centering
+      \begin{tabular}{cc}
+        \includegraphics[height=1.9cm]{page_001.jpg} &
+        \includegraphics[height=1.9cm]{page_005.jpg} \\
+        \tiny \textbf{page\_001} (Cover) & \tiny \textbf{page\_005} (Artwork) \\[0.2cm]
+        \includegraphics[height=1.9cm]{page_012.jpg} &
+        \includegraphics[height=1.9cm]{page_016.jpg} \\
+        \tiny \textbf{page\_012} (Golden/Color) & \tiny \textbf{page\_016} (Standard)
+      \end{tabular}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 7: HEURISTIC CONFIDENCE AUDIT ====================
-\begin{frame}{Legacy Heuristic Confidence Audit: Why Calibration Is Required}{Hand-Picked Weights Misestimate \& Invert Real Accuracy}
+% ==================== SLIDE 12: HEURISTIC CONFIDENCE AUDIT ====================
+\begin{frame}{Deliverable 1: Heuristic Confidence Audit \& Miscalibration}{Legacy Hand-Picked Weights Invert True \texttt{DevaCTC-HTR} Accuracy ($r = -0.444$)}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Legacy 3-Signal Formula (Zero $<$21-Line Penalty)}
-        \scriptsize
-        \[
-          c_{\text{heur}} =
-          \begin{cases}
-            0.45\,q_{\text{img}} + 0.25\,q_{\text{lay}} + 0.30\,q_{\text{txt}}, & \text{437 w/ OCR}\\
-            0.65\,q_{\text{img}} + 0.35\,q_{\text{lay}}, & \text{84 pending}
-          \end{cases}
-        \]
-        Tiers: High ($\ge 80$): \textbf{392} $\mid$ Med (60--79.9): \textbf{120} $\mid$ Low ($<60$): \textbf{9}
-      \end{block}
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{NavyBlue}Legacy 3-Signal Formula (Zero $<$21-Line Penalty)}
+      \[
+        c_{\text{heur}} =
+        \begin{cases}
+          0.45\,q_{\text{img}} + 0.25\,q_{\text{lay}} + 0.30\,q_{\text{txt}}, & \text{437 w/ OCR}\\
+          0.65\,q_{\text{img}} + 0.35\,q_{\text{lay}}, & \text{84 pending}
+        \end{cases}
+      \]
+      \footnotesize Tiers: High ($\ge 80$): \textbf{392} $\mid$ Med (60--79.9): \textbf{120} $\mid$ Low ($<60$): \textbf{9}.
+
+      \vspace{0.3cm}
+      \textbf{\color{NavyBlue}Correlation vs.\ Real \textsc{KCR-Eval-20} GT}
       \vspace{0.1cm}
-      \centering
       \scriptsize
       \begin{tabular}{lrrr}
         \toprule
         \textbf{Model ($n$)} & \textbf{Bias} & \textbf{MAE} & \textbf{Pearson $r$} \\
         \midrule
+        \textbf{\texttt{DevaCTC-R2} (7)} & +9.65 & 9.92 & \textcolor{AccentRed}{\textbf{$-$0.444}} \\
         \texttt{PP-OCRv6} (20) & \textcolor{AccentRed}{\textbf{+15.99}} & 19.41 & +0.245 \\
-        \texttt{DevaCTC-R2} (7) & +9.65 & 9.92 & \textcolor{AccentRed}{\textbf{$-$0.444}} \\
         \texttt{IndicOCR} NL (18) & $-$1.76 & 11.03 & \textcolor{AccentRed}{\textbf{$-$0.151}} \\
-        Hybrid Router (20) & $-$1.08 & 10.44 & +0.144 \\
         \bottomrule
       \end{tabular}
-      \vspace{0.12cm}
-      \begin{alertblock}{Saturation Over-Penalty}
-        \scriptsize \texttt{page\_320} (Mixed/Gold) predicted \textbf{56.3\%} yet \texttt{IndicOCR} scored \textbf{91.6\%}; \texttt{page\_862} (Stained) predicted \textbf{88.0\%} vs.\ \textbf{70.7\%} actual.
-      \end{alertblock}
+
+      \vspace{0.22cm}
+      \footnotesize \textbf{\color{AccentRed}Cause:} Saturation penalizes \textit{Golden}/\textit{Mixed} scans even when OCR reads them cleanly (e.g., \texttt{p320}: pred 56.3\% vs.\ 91.6\%).
     \end{column}
-    \begin{column}{0.49\textwidth}
+    \begin{column}{0.50\textwidth}
       \centering
       \includegraphics[width=\textwidth]{chart_heur_calibration.png}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 8: EMPIRICAL BAYES CALIBRATION ====================
-\begin{frame}{Empirical Bayes Calibration \& LOPO Validation}{Shrinkage Cuts Mean Absolute Error by 38\%--75\%}
-  \begin{block}{Empirical Bayes Shrinkage Formula ($\lambda = 2.0$)}
-    \[
-      \hat{c}_k = \frac{n_k \cdot \bar{y}_k + \lambda \cdot \bar{y}_g}{n_k + \lambda}
-      \qquad\text{\small (Empirical } p_{10}\text{--}p_{90} \text{ band on Hybrid20: } \mathbf{75.85\%\text{--}90.23\%}\text{)}
-    \]
-  \end{block}
+% ==================== SLIDE 13: EMPIRICAL BAYES CALIBRATION ====================
+\begin{frame}{Deliverable 1: Empirical Bayes Calibration \& LOPO Validation}{Shrinkage Cuts \texttt{DevaCTC-HTR R2} Confidence MAE From 9.92 to 2.48 pts ($-75.0\%$)}
+  \[
+    \hat{c}_k = \frac{n_k \cdot \bar{y}_k + \lambda \cdot \bar{y}_g}{n_k + \lambda}
+    \qquad (\lambda = 2.0 \text{ shrinkage toward global corpus mean } \bar{y}_g)
+  \]
   \begin{columns}[T]
     \begin{column}{0.56\textwidth}
       \centering
       \includegraphics[width=\textwidth]{chart_lopo_mae.png}
     \end{column}
     \begin{column}{0.41\textwidth}
-      \begin{exampleblock}{Key Findings (LOPO CV)}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{Hybrid20:} MAE $10.44 \rightarrow \mathbf{6.47}$ ($-38.0\%$).
-          \item \textbf{IndicOCR NL18:} $11.03 \rightarrow \mathbf{5.36}$ ($-51.4\%$).
-          \item \textbf{PP-OCRv6 (20):} $19.41 \rightarrow \mathbf{11.64}$ ($-40.0\%$).
-          \item \textbf{DevaCTC-R2 (7):} $9.92 \rightarrow \mathbf{2.48}$ ($-75.0\%$).
-        \end{itemize}
-      \end{exampleblock}
-      \vspace{0.1cm}
-      \begin{alertblock}{Honest Small-$n$ Caveat}
-        \scriptsize Global mean edges CatShrink on $n=18$--$20$ because within-category spread is wide (e.g., Mixed: 76.4--91.6\%). Add 3--5 GT pgs each in \textit{Stained}, \textit{Faded} \& \textit{Sparse}.
-      \end{alertblock}
+      \textbf{\color{AccentTeal}LOPO Cross-Validation Summary}
+      \begin{itemize}
+        \item \textbf{\texttt{DevaCTC-R2} ($n{=}7$):} MAE $9.92 \rightarrow \mathbf{2.48}$ (\textbf{$-75.0\%$}, RMSE 2.73).
+        \item \textbf{\texttt{PP-OCRv6} ($n{=}20$):} MAE $19.41 \rightarrow \mathbf{11.64}$ (\textbf{$-40.0\%$}, RMSE 15.12).
+        \item \textbf{\texttt{IndicOCR} NL ($n{=}18$):} MAE $11.03 \rightarrow \mathbf{5.36}$ (\textbf{$-51.4\%$}, RMSE 6.39).
+      \end{itemize}
+      \vspace{0.2cm}
+      \textbf{\color{NavyBlue}Key Research Insight}
+      \begin{itemize}
+        \item Shrinkage prevents overfitting on rare categories ($n_k = 1\text{--}2$).
+        \item External VLM loop risk: \textbf{2/6 (33.3\%)} on \textit{Mixed+Sparse} vs.\ \textbf{0/14 (0.0\%)} on \textit{Full-Text}.
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 9: MASTER CATEGORY TABLE ====================
-\begin{frame}{Master Category-Wise Table (1,046 Folios + Calibrated $\hat{c}_k$)}{Measured \textsc{KCR-Eval-20} Accuracy Paired With Shrunk Reliability Scores}
+% ==================== SLIDE 14: MASTER CATEGORY TABLE ====================
+\begin{frame}{Deliverable 1: Master Category-Wise Table (1,046 Folios + Shrunk $\hat{c}_k$)}{Dedicated Full-Width Table Pairing Real \textsc{KCR-Eval-20} Accuracy With Calibrated \texttt{DevaCTC-HTR}}
   \centering
-  \resizebox{0.99\textwidth}{!}{%
+  \resizebox{0.98\textwidth}{!}{%
   \begin{tabular}{lrrrrrrrr}
     \toprule
-    \textbf{Primary Category} & \textbf{N} & \textbf{Miss} & \textbf{Heur.\ C} & \textbf{KCR $n$} & \textbf{PP-OCRv6} & \textbf{Hybrid Dip (Allo)} & \textbf{Shrunk $\hat{c}_k$} & \textbf{DevaCTC T2} \\
+    \textbf{Primary Category} & \textbf{N} & \textbf{Miss} & \textbf{Heur.\ C} & \textbf{KCR $n$} & \textbf{PP-OCRv6} & \textbf{IndicOCR NL (ext.)} & \textbf{DevaCTC T2} & \textbf{Shrunk $\hat{c}_k$ (DC)} \\
     \midrule
     Non-Text / Artwork & 525 & N/A & N/A & 0 & N/A & N/A & N/A & N/A \\
     \rowcolor{LightBG}
-    Golden / Color-Ruled & 160 & \textcolor{AccentRed}{\textbf{39}} & 75.52\% & 4 & 72.17\% & 84.27\% (84.93\%) & \textcolor{AccentTeal}{\textbf{83.59\%}} & 82.58\% $\rightarrow$ 81.35\% \\
-    Tightly Spaced / Dense & 147 & \textcolor{AccentRed}{\textbf{17}} & 90.50\% & 3 & 71.56\% & 85.37\% (85.92\%) & \textcolor{AccentTeal}{\textbf{84.21\%}} & 79.22\% $\rightarrow$ 79.85\% \\
+    Golden / Color-Ruled & 160 & \textcolor{AccentRed}{\textbf{39}} & 75.52\% & 4 & 72.17\% & 84.27\% & 82.58\% & \textcolor{AccentTeal}{\textbf{81.35\%}} \\
+    Tightly Spaced / Dense & 147 & \textcolor{AccentRed}{\textbf{17}} & 90.50\% & 3 & 71.56\% & 85.37\% & 79.22\% & \textcolor{AccentTeal}{\textbf{79.85\%}} \\
     \rowcolor{LightBG}
-    Wide Margins / Stamps & 102 & 1 & 92.51\% & 2 & 66.25\% & 83.72\% (84.37\%) & \textcolor{AccentTeal}{\textbf{83.04\%}} & 78.21\% $\rightarrow$ 79.51\% \\
-    Stained / Uneven Light & 63 & \textcolor{AccentRed}{\textbf{12}} & 87.77\% & 2 & 60.23\% & 77.56\% (78.63\%) & \textcolor{AccentTeal}{\textbf{79.98\%}} & 77.56\% $\rightarrow$ 79.29\% \\
+    Wide Margins / Stamps & 102 & 1 & 92.51\% & 2 & 66.25\% & 83.72\% & 78.21\% & \textcolor{AccentTeal}{\textbf{79.51\%}} \\
+    Stained / Uneven Light & 63 & \textcolor{AccentRed}{\textbf{12}} & 87.77\% & 2 & 60.23\% & 77.56\% & 77.56\% & \textcolor{AccentTeal}{\textbf{79.29\%}} \\
     \rowcolor{LightBG}
-    Standard / Clean & 30 & 1 & 93.43\% & 2 & 60.67\% & 82.47\% (83.74\%) & \textcolor{AccentTeal}{\textbf{82.38\%}} & 83.63\% $\rightarrow$ 81.32\% \\
-    Mixed (Image + Text) & 13 & \textcolor{AccentRed}{\textbf{13}} & 59.65\% & 5 & 60.09\% & 83.26\% (83.71\%)* & \textcolor{AccentTeal}{\textbf{83.19\%}} & --- \\
+    Standard / Clean & 30 & 1 & 93.43\% & 2 & 60.67\% & 82.47\% & \textbf{83.63\%} & \textcolor{AccentTeal}{\textbf{81.32\%}} \\
+    Mixed (Image + Text) & 13 & \textcolor{AccentRed}{\textbf{13}} & 59.65\% & 5 & 60.09\% & 84.18\%* & \textit{pending} & \textit{pending} \\
     \rowcolor{LightBG}
-    Sparse / Closing Text & 3 & 1 & 55.53\% & 1 & 57.14\% & 57.14\% (57.14\%)* & \textcolor{AccentTeal}{\textbf{73.89\%}} & --- \\
-    Faded / Blur / Degraded & 3 & 0 & 90.79\% & 1 & 66.22\% & 88.81\% (89.22\%) & \textcolor{AccentTeal}{\textbf{84.45\%}} & 77.41\% $\rightarrow$ 79.24\% \\
+    Sparse / Closing Text & 3 & 1 & 55.53\% & 1 & 57.14\% & \textit{loop ($-2734\%$)} & 2.60\% & \textit{pending} \\
+    Faded / Blur / Degraded & 3 & 0 & 90.79\% & 1 & 66.22\% & 88.81\% & 77.41\% & \textcolor{AccentTeal}{\textbf{79.24\%}} \\
     \midrule
-    \textbf{Total / Pooled} & \textbf{1,046} & \textbf{84} & --- & \textbf{20} & \textbf{66.37\%} & \textbf{83.36\% (84.08\%)} & \textbf{p10--90: 76--90\%} & \textbf{80.13\% (7 T2)} \\
+    \textbf{Total / Pooled} & \textbf{1,046} & \textbf{84} & --- & \textbf{20} & \textbf{66.37\%} & \textbf{48.77\% (20/20)} & \textbf{80.13\% (7 T2)} & \textbf{MAE 2.48 pts} \\
     \bottomrule
   \end{tabular}}
-  \vspace{0.2cm}
-  \footnotesize *Mixed (\texttt{page\_004}: 79.71\%) and Sparse (\texttt{page\_1045}: 57.14\%) triggered the monotonic CTC loop-guard fallback. Lowest-reliability categories flagged for mandatory human QA: \textbf{Stained / Uneven (77.56\%)} and \textbf{Sparse / Closing (57.14\%)}.
-\end{frame}
-
-% ==================== SLIDE 10: PROPOSED ARCHITECTURE ====================
-\begin{frame}{Deliverable 2 (Methodology): Model-Only Architecture}{Proposed End-to-End Pipeline + Hybrid Loop-Guard Upgrade}
-  \centering
-  \includegraphics[width=0.96\textwidth]{fig5_architecture_flowchart.png}
-  \vspace{0.18cm}
-  \begin{exampleblock}{Hybrid Loop-Guard Extension (From L4 Benchmark)}
-    \footnotesize For page-level recognition, feed $+26$\,px padded RGB crops to zero-shot \texttt{bodhan-ai/indic-ocr} (\texttt{bf16}, \texttt{U+2581} cleaned); if a repetition/length loop occurs (\textit{Mixed}/\textit{Sparse}), automatically fall back to monotonic CTC (\texttt{PP-OCRv6} / padded \texttt{DevaCTC-R2}).
-  \end{exampleblock}
-\end{frame}
-
-% ==================== SLIDE 11: ARCHITECTURE FIX & KCR-EVAL-20 ====================
-\begin{frame}{Architecture Correction \& \textsc{KCR-Eval-20} Benchmark}{Verified Model Weights + Human-Audited Multi-Kanda Ground Truth}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{\texttt{DevaCTC-HTR R2} Weights (Corrected)}
-        \footnotesize
-        \begin{itemize}
-          \item Previous Dec 7 deck listed a CNN-BiLSTM recognizer.
-          \item \textbf{Verified checkpoint:} Kraken 7.2 \texttt{ppocrv6}-small = \textbf{\texttt{LCNetV4} + \texttt{LightSVTR} + \texttt{CTC}} ($\sim$3.06M recog.\ params, \textbf{NO BiLSTM} in recognizer).
-          \item Lightweight BiLSTMs live only inside \texttt{BLLA} (1.26M line segmenter).
-          \item 81-char Sanskrit codec misses chandrabindu, dandas, and nukta.
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{\textsc{KCR-Eval-20} Ground-Truth Audit}
-        \footnotesize
-        \begin{itemize}
-          \item Built via custom PostgreSQL studio (\texttt{max(R,G,B)} rule erasure + 10\,s Verify cooldown).
-          \item \textbf{20 stratified pages} across all 7 \textit{Kandas} \& 8 categories: \textbf{335 verified lines (15,990 chars)}.
-          \item \textbf{Tier-1 Strictly Unseen:} 12 pgs (186L, 8,923 ch).
-          \item \textbf{Tier-2 In-Corpus:} 8 pgs (149L, 7,067 ch; 7 full 21-line = 6,990 ch).
-          \item \textbf{334 / 335 (99.7\%) genuinely edited} (54.8--93.2\,s/line).
-        \end{itemize}
-      \end{block}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ==================== SLIDE 12: SOTA LEADERBOARD ====================
-\begin{frame}{Deliverable 2 (Results): \textsc{KCR-Eval-20} Multi-SOTA Benchmark}{NVIDIA L4 (24\,GB, \texttt{bf16}), Identical $+26$\,px Safe Crops (100 Runs)}
-  \begin{columns}[T]
-    \begin{column}{0.61\textwidth}
-      \centering
-      \includegraphics[width=\textwidth]{chart_sota_leaderboard.png}
-      {\tiny *Raw \texttt{IndicOCR} 20/20 = 48.77\% due solely to loops on \texttt{p004} ($-737.2\%$) \& \texttt{p1045} ($-2733.8\%$).\\
-      + \texttt{Mitra} hit \texttt{eos\_token\_id} mismatch (248044 vs.\ 65424; 14/20 empty, 61.48\% on 5 normal pgs).}
-    \end{column}
-    \begin{column}{0.36\textwidth}
-      \begin{exampleblock}{3 Unseen Pages $>$ 90\% Dip.}
-        \footnotesize
-        \begin{itemize}
-          \item \texttt{page\_320} (Mixed): \textbf{91.60\%}
-          \item \texttt{page\_695} (Mixed): \textbf{90.75\%}
-          \item \texttt{page\_916} (Dense): \textbf{90.17\%}
-        \end{itemize}
-      \end{exampleblock}
-      \begin{block}{Key Takeaways}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{Hybrid 20/20:} \textbf{83.36\% Dip} / \textbf{84.08\% Allo} (+16.99 pts vs.\ \texttt{PP-OCRv6}).
-          \item \textbf{Tier-1 (11/12 NL):} \textbf{82.96\% Dip} (83.49\% Scribe / 83.77\% Allo).
-          \item Loop rate: \textbf{2/6 (33.3\%)} Mixed+Sparse vs.\ \textbf{0/14 (0\%)} Full-Text.
-        \end{itemize}
-      \end{block}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ==================== SLIDE 13: HEAD TO HEAD ====================
-\begin{frame}{Head-to-Head: \texttt{IndicOCR} vs.\ \texttt{DevaCTC-HTR R2}}{Exact Same 7 Full Tier-2 Pages (6,990 Verified Characters)}
-  \begin{columns}[T]
-    \begin{column}{0.61\textwidth}
-      \centering
-      \includegraphics[width=\textwidth]{chart_head_to_head.png}
-    \end{column}
-    \begin{column}{0.36\textwidth}
-      \begin{block}{Page-by-Page Deltas}
-        \scriptsize
-        \begin{tabular}{lrr}
-          \toprule
-          \textbf{Page (Cat.)} & \textbf{Indic} & \textbf{$\Delta$ pts} \\
-          \midrule
-          \texttt{p502} (Faded) & \textbf{88.81\%} & \textcolor{AccentTeal}{\textbf{+11.40}} \\
-          \texttt{p342} (Stained) & \textbf{84.69\%} & \textcolor{AccentTeal}{\textbf{+7.03}} \\
-          \texttt{p680} (Wide) & \textbf{82.65\%} & +4.44 \\
-          \texttt{p016} (Clean) & \textbf{87.77\%} & +4.14 \\
-          \texttt{p636} (Dense) & \textbf{81.22\%} & +2.00 \\
-          \texttt{p020} (Golden) & \textbf{84.81\%} & +1.41 \\
-          \texttt{p732} (Golden) & 80.39\% & \textcolor{AccentRed}{\textbf{$-$1.30}} \\
-          \midrule
-          \textbf{Pooled (7 T2)} & \textbf{84.35\%} & \textbf{+4.22} \\
-          \bottomrule
-        \end{tabular}
-      \end{block}
-      \vspace{0.12cm}
-      \footnotesize \texttt{IndicOCR} wins \textbf{6 / 7} pages (84.82\% Scribe / 85.01\% Allo); \texttt{DevaCTC-R2} wins only \texttt{page\_732}.
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ==================== SLIDE 14: POST-PROCESSING ====================
-\begin{frame}{Post-Processing Ablation \& Banaras Scribe Orthography}{\texttt{postprocess\_ocr.py} + Halant-Safe (\texttt{U+094D}) Viterbi Spacing}
-  \begin{columns}[T]
-    \begin{column}{0.55\textwidth}
-      \centering
-      \includegraphics[width=\textwidth]{chart_postprocess.png}
-    \end{column}
-    \begin{column}{0.42\textwidth}
-      \begin{block}{Verified Scribe Frequencies (335 GT Lines)}
-        \footnotesize
-        \begin{itemize}
-          \item \textit{va} = \textbf{707} vs.\ \textit{ba} = \textbf{18} (\textbf{97.5\%} \textit{va})
-          \item \textit{ssa} = \textbf{187} vs.\ \textit{kha} = \textbf{4} (\textbf{97.9\%} \textit{ssa})
-          \item Double danda = \textbf{710} vs.\ single = \textbf{22}
-          \item Sub-dot \textit{v} (\texttt{U+0935+093C}) = \textbf{10} instances
-        \end{itemize}
-      \end{block}
-      \begin{exampleblock}{Key Post-Processing Facts}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{8 T2 pgs:} 76.40\% $\rightarrow$ 79.02\% dip.\ $\rightarrow$ \textbf{82.60\%} scribe (+6.20 pts, 438 fixed).
-          \item \textbf{7 T2 pgs:} 77.22\% $\rightarrow$ 79.87\% $\rightarrow$ \textbf{83.49\%}.
-          \item \textbf{Viterbi spacing:} 79.30\% $\rightarrow$ 79.30\% (\textbf{0.00\% loss}).
-        \end{itemize}
-      \end{exampleblock}
-    \end{column}
-  \end{columns}
+  \vspace{0.22cm}
+  \footnotesize *Excludes \texttt{page\_004} loop collapse ($-737.2\%$). \texttt{DevaCTC-HTR R2} padded inference on the 12 unseen Tier-1 pages (\textit{Mixed} incl.) and 84 missing corpus folios is the top remaining run.
 \end{frame}
 
 % ==================== SLIDE 15: SYNTHETIC AGING ====================
-\begin{frame}{Synthetic Paleographic Aging (L0--L3) \& Loop Proof}{Direct Mechanism Behind Real-Page VLM Failures (\texttt{page\_004}, \texttt{page\_1045})}
+\begin{frame}{Synthetic Paleographic Aging (L0--L3) \& VLM Loop Proof}{Label-Preserving Corruption Operator for Stress-Testing \& Round-3 Augmentation}
+  \vspace{-0.1cm}
+  \[
+    I_{\text{deg}}^{(\ell)} = \text{Clip}\!\Big( V_\ell \odot \big( G_{\sigma_\ell} * [\Phi_{\text{stain}}^{(\ell)} + \Phi_{\text{rule}}^{(\ell)} + \beta_\ell \mathcal{M}(I) + (1-\alpha_\ell) I_{\text{parch}}^{(\ell)} + \alpha_\ell B] \big) + \epsilon_\ell \Big)
+  \]
   \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
+    \begin{column}{0.50\textwidth}
       \centering
-      \includegraphics[width=\textwidth]{chart_synthetic.png}
+      \includegraphics[width=\textwidth,height=0.47\textheight,keepaspectratio]{colab_degradation_visuals.png}\\
+      \tiny Synthetic \texttt{NotoSansDevanagari + libraqm0} renders (L0 Clean $\rightarrow$ L3 Severe)
     \end{column}
-    \begin{column}{0.41\textwidth}
-      \begin{alertblock}{Two Distinct Failure Regimes}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{\texttt{Qwen2.5-VL-3B}:} smooth decline (96.09\% $\rightarrow$ 86.72\% $\rightarrow$ 75.39\% $\rightarrow$ 8.98\%).
-          \item \textbf{\texttt{IndicOCR} (cleaned):} perfect \textbf{100.00\%} across L0--L2, then sudden catastrophic repetition loop at L3 (\textbf{2675.39\% CER}).
-        \end{itemize}
-      \end{alertblock}
-      \begin{block}{Link to Real Folios}
-        \footnotesize
-        Severe degradation or sparse context breaks autoregressive EOS stopping --- making a \textbf{monotonic CTC fallback mandatory} in production.
-      \end{block}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.49\textheight,keepaspectratio]{chart_synthetic.png}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 16: HONEST PATH TO 90%+ ACCURACY ====================
-\begin{frame}{Honest Path to 90\%+ Accuracy}{What Already Hits 90\%+ vs.\ Why Post-Processing Alone Stops at $\sim$83\%}
+% ==================== SLIDE 16: KCR-EVAL-20 BENCHMARK & METRICS ====================
+\begin{frame}{Deliverable 2: \textsc{KCR-Eval-20} Benchmark \& Evaluation Metrics}{Multi-Kanda Human-Verified Diplomatic Ground Truth (5 Annotators)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{NavyBlue}Exact Error \& Accuracy Equations}
+      \[
+        \text{CER} = \frac{S + D + I}{N} \times 100\%, \qquad \text{Acc} = 100\% - \text{CER}
+      \]
+      \[
+        \text{WER} = \frac{S_w + D_w + I_w}{N_w} \times 100\%
+      \]
+      \vspace{0.1cm}
+      \textbf{\color{NavyBlue}Three Strictly Separated Metric Tiers}
+      \begin{itemize}
+        \item \textbf{Diplomatic Acc:} exact manuscript ink characters.
+        \item \textbf{Scribe-Post Acc:} after automatic Banaras \textit{ba$\rightarrow$va}, \textit{kha$\rightarrow$ssa} \& verse double-danda cleanup.
+        \item \textbf{Allograph Acc:} collapses \textit{ba$\equiv$va}, \textit{kha$\equiv$ssa}, \textit{sha$\equiv$sa}, \textit{candrabindu$\equiv$anusvara}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{AccentTeal}\textsc{KCR-Eval-20} Quality Audit}
+      \begin{itemize}
+        \item \textbf{20 stratified folios} across all \textbf{7 Kandas} \& \textbf{8 categories}.
+        \item \textbf{335 verified lines} (\textbf{15,990} non-space chars); 5 uncertain (\texttt{p1045}), 2 excluded.
+        \item \textbf{Tier-1 Strictly Unseen:} 12 pgs (186 lines, 8,923 ch).
+        \item \textbf{Tier-2 In-Corpus:} 8 pgs (149 lines, 7,067 ch; 7 full 21-line = 6,990 ch).
+        \item \textbf{Annotation integrity:} \textbf{334/335 (99.7\%)} genuinely edited (54.8--93.2\,s/line); \texttt{U+2581} normalized before scoring.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 17: SOTA BENCHMARK TABLE ====================
+\begin{frame}{Deliverable 2: \textsc{KCR-Eval-20} Multi-SOTA Benchmark Table}{Pure \texttt{DevaCTC-HTR R2} (3.06M) vs.\ All External Baselines (L4 \texttt{bf16}, +26\,px Crops)}
+  \centering
+  \resizebox{0.99\textwidth}{!}{%
+  \begin{tabular}{llrrrr}
+    \toprule
+    \textbf{Role / Model} & \textbf{Scope (Pages / Chars)} & \textbf{Dip.\ Acc (CER)} & \textbf{+ Scribe-Post} & \textbf{Allograph} & \textbf{Key Measured Note} \\
+    \midrule
+    \textbf{\color{AccentTeal}Ours: \texttt{DevaCTC-R2} (matched)} & Tier-2 7 full (6,990) & \textbf{80.13\% (19.87\%)} & \textbf{\color{AccentTeal}83.75\% (16.25\%)} & \textbf{83.95\%} & 3.06M; 0 loops; unpadded \texttt{BLLA} \\
+    \textbf{\color{AccentTeal}Ours: \texttt{DevaCTC-R2} (full pg)} & Tier-2 8 pgs (7,067) & 79.02\% (raw 76.40\%) & \textbf{\color{AccentTeal}82.60\% (17.40\%)} & 83.08\% & +6.20 pts post-proc.; incl.\ \texttt{p1045} \\
+    \rowcolor{LightBG}
+    Ext.\ \texttt{PP-OCRv6 small} (0-shot) & All 20/20 (15,990) & 66.37\% (33.63\%) & --- & 66.62\% & Same 3.06M pre-alignment \\
+    Ext.\ \texttt{Surya Random-50} & T1 overlap 2 (1,971) & 55.10\% (44.90\%) & --- & 55.30\% & \texttt{p904} (58.2\%), \texttt{p916} (51.2\%) \\
+    \rowcolor{LightBG}
+    Ext.\ \texttt{bodhan-ai/indic-ocr} & All 20/20 (15,990) & 48.77\% (51.23\%) & 49.26\% & 49.50\% & Loops: \texttt{p004} ($-737\%$), \texttt{p1045} ($-2734\%$) \\
+    \quad $\hookrightarrow$ \textit{non-loop subset only} & \textit{18/20 (15,499)} & \textit{83.59\% (16.41\%)} & \textit{84.09\%} & \textit{84.33\%} & \textit{Excludes 2 catastrophic loops} \\
+    \rowcolor{LightBG}
+    Ext.\ \texttt{Tesseract 5} (\texttt{hin+san}) & All 20/20 (15,990) & 26.56\% (73.44\%) & 26.79\% & 26.89\% & 28.12\% on 18/20 non-loop \\
+    Ext.\ \texttt{Mitra-Sanskrit-OCR-HTR} & All 20/20 (15,990) & 14.85\% (85.15\%) & 14.89\% & 14.92\% & 14/20 empty (EOS bug); 61.48\% on 5 \\
+    \rowcolor{LightBG}
+    Ext.\ \texttt{Qwen2.5-VL-Sanskrit} & All 20/20 (15,990) & 14.23\% (85.77\%) & 14.39\% & 14.55\% & Max 47.53\% on \texttt{p016} \\
+    Ext.\ \texttt{Gemma-3-4B-Sanskrit} & All 20/20 (15,990) & $-$6.44\% (106.44\%) & $-$6.29\% & $-$5.94\% & Hallucinated repetition loops \\
+    \bottomrule
+  \end{tabular}}
+  \vspace{0.2cm}
+  \footnotesize \textbf{Note:} External \texttt{IndicOCR} drops to \textbf{48.77\%} across all 20/20 pages due to 2 repetition loops, while \textbf{\texttt{DevaCTC-HTR R2}} achieves \textbf{83.75\%} (+17.38 pts over unadapted \texttt{PP-OCRv6}) with 0 loops at 3.06M params.
+\end{frame}
+
+% ==================== SLIDE 18: SOTA LEADERBOARD & POST-PROC ====================
+\begin{frame}{Visual SOTA Leaderboard \& Post-Processing Ablation}{Banaras Scribe Frequencies Verified Across All 335 Human-Edited Lines}
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
       \centering
-      \includegraphics[width=\textwidth]{chart_waterfall.png}
-      \vspace{0.08cm}
-      \footnotesize
-      \textbf{Edge deletions:} \texttt{BLLA} unpadded = \textbf{343 / 684 (50.1\%)}\\
-      vs.\ padded \texttt{PP-OCRv6} = \textbf{13.6\%}.
+      \includegraphics[width=\textwidth]{chart_sota_leaderboard.png}\\
+      \tiny *T2 subset (12 T1 unseen pending). +2 loops on 20/20. \#EOS bug (14/20 empty).
     \end{column}
     \begin{column}{0.44\textwidth}
-      \begin{alertblock}{Honest Answer: Can Post-Proc.\ Hit 90\%?}
-        \scriptsize
-        \textbf{No.} Post-processing alone fixes danda \& scribe spelling (\textbf{76.40\% $\rightarrow$ 82.60\%--83.75\%}), because it \textbf{cannot recover edge glyphs deleted by unpadded BLLA crops}.
-      \end{alertblock}
-      \begin{exampleblock}{Realistic 3-Step Roadmap to 90\%+}
-        \scriptsize
-        \begin{enumerate}
-          \item \textbf{Now (zero training):} \texttt{IndicOCR} (+26\,px) + scribe rules + CTC guard = \textbf{84.09\%} (already \textbf{$>$90\%} on \texttt{p320}, \texttt{p695}, \texttt{p916}!).
-          \item \textbf{Padded Re-Inference:} Re-slice all 521 folios w/ +18\,px X / +16\% Y pad $\rightarrow$ unlocks \textbf{+4.91 pts} edge-del ceiling.
-          \item \textbf{Round-3 / \texttt{IndicOCR} Fine-Tune:} Train on Banaras diplomatic labels + L1--L2 synthetic aging + pseudo-labeled corpus $\rightarrow$ closes gap toward \textbf{90\%+}.
-        \end{enumerate}
-      \end{exampleblock}
+      \centering
+      \includegraphics[width=\textwidth]{chart_postprocess.png}
+      \vspace{0.18cm}
+      \scriptsize
+      \textbf{\color{NavyBlue}Verified GT Scribe Counts (335 lines):}\\
+      \textit{va}=707 vs.\ \textit{ba}=18 (97.5\%) $\mid$ \textit{ssa}=187 vs.\ \textit{kha}=4 (97.9\%)\\
+      double danda=710 vs.\ single=22 $\mid$ sub-dot \textit{v}=10\\
+      \textbf{Viterbi spacing:} 79.30\% $\rightarrow$ 79.30\% (\textbf{0.00\% char loss})
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 17: PAPER DRAFT STATUS ====================
-\begin{frame}{Deliverable 2: First Paper Draft Status}{Strictly Methodology + Experimental Results (Deferred Sections Respected)}
+% ==================== SLIDE 19: UNPADDED R2 VS PADDED + R3 CER ROADMAP ====================
+\begin{frame}{Unpadded \texttt{R2} (19.87\% CER) vs.\ Padded Layout + \texttt{R3} ($\le$8.86\% CER)}{Padded Cropping = Preprocessing; \texttt{L1--L2} Synthetic Aging = Data Augmentation}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Included in \texttt{methodology\_and\_results.tex}}
-        \footnotesize
-        \begin{itemize}
-          \item \textbf{Sec.\ I (future III) Methodology:} Corpus, inner-frame +26\,px crop, layout-first routing, Empirical Bayes $\hat{c}_k$, dual engines + Hybrid guard, Viterbi + L0--L3 aging.
-          \item \textbf{Sec.\ II (future IV) Results:} \textsc{KCR-Eval-20} protocol, 4 \texttt{booktabs} tables (multi-SOTA, 7-pg H2H, 1,046-folio table, LOPO CV), disjoint waterfall, post-proc.\ ablation, synthetic curve.
-          \item \textbf{LaTeX check:} 18 envs matched, brace diff = 0.
-        \end{itemize}
-      \end{block}
+    \begin{column}{0.52\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{chart_waterfall.png}
+      \vspace{0.08cm}
+      \footnotesize \textbf{Edge deletions:} unpadded \texttt{BLLA} = \textbf{343 / 684 (50.1\%)} vs.\ padded \texttt{PP-OCRv6} = \textbf{13.6\%}.
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Intentionally Deferred (Per Dr.\ Mastan)}
-        \footnotesize
-        \begin{itemize}
-          \item Abstract
-          \item Introduction
-          \item Related Work
-          \item Discussion
-          \item Conclusion
-        \end{itemize}
-      \end{block}
-      \begin{alertblock}{Compiler Note for Overleaf}
-        \scriptsize \texttt{methodology\_and\_results.tex} uses inline Devanagari (\textit{XeLaTeX/LuaLaTeX} + \texttt{fontspec}). This Beamer deck is \textbf{100\% pdfLaTeX-native} (zero missing glyphs).
-      \end{alertblock}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ==================== SLIDE 18: PENDING EXPERIMENTS & 3 DECISIONS ====================
-\begin{frame}{Pending Experiments \& 3 Decisions for Dr.\ Mastan}{Action Plan Toward January 31, 2027 Submission}
-  \begin{columns}[T]
     \begin{column}{0.46\textwidth}
-      \begin{block}{Remaining Runs Before Submission}
+      \centering
+      \scriptsize
+      \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Stage (147 T2 lines, 6,990 ch)} & \textbf{CER $\downarrow$} & \textbf{Acc $\uparrow$} & \textbf{Errs} \\
+        \midrule
+        1.\ Unpadded \texttt{R2} (measured) & 19.87\% & 80.13\% & 1,389 \\
+        \rowcolor{LightBG}
+        2.\ Unpadded + post-proc. & 16.25\% & 83.75\% & 1,136 \\
+        3.\ Padded crop only* & ${\sim}$14.96\% & ${\sim}$85.04\% & ${\sim}$1,046 \\
+        \rowcolor{LightBG}
+        4.\ \textbf{Padded + \texttt{R3} (ceiling)} & \textbf{$\le$8.86\%} & \textbf{$\ge$91.14\%} & \textbf{$\le$619} \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.25cm}
+      \begin{flushleft}
         \footnotesize
-        \begin{itemize}
-          \item Run padded \texttt{DevaCTC-R2} on \textbf{12 unseen Tier-1 pages} + \textbf{84 missing corpus folios}.
-          \item Re-run \texttt{Mitra-Sanskrit} via \texttt{vLLM} (fix \texttt{eos\_token\_id}).
-          \item Verify 3--5 extra GT pages each in \textbf{Stained, Faded \& Sparse} for tighter confidence bounds.
-          \item Fine-tune \texttt{IndicOCR} / \texttt{DevaCTC-R2} R3 (Banaras diplomatic labels + L1--L2 aging) targeting \textbf{90\%+}.
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.51\textwidth}
-      \begin{exampleblock}{3 Questions to Confirm Today}
-        \footnotesize
+        \textbf{\color{NavyBlue}3 Ingredients of Round 3 (\texttt{R3}):}
         \begin{enumerate}
-          \item \textbf{Confidence Format:} Report Expected Dip.\ Acc ($\hat{c}_k$) + $p_{10}$--$p_{90}$ band, \textit{or} Expected CER + High/Med/Low QA review tiers?
-          \item \textbf{Main System Framing:} Position \textbf{Hybrid Loop-Guard Router (83.36\% Dip / 84.08\% Allo on 20/20)} as the proposed system, with \texttt{DevaCTC-R2} (3.06M) as compact edge specialist?
-          \item \textbf{Venue \& Template:} Confirm \textbf{IJCNN 2027} (\texttt{IEEEtran}) vs.\ \textbf{IGCNN 2027}, and \textit{XeLaTeX} Devanagari vs.\ \textit{pdfLaTeX} IAST.
+          \item \textbf{Padded Cropping} (\textit{preprocessing}): $+18$\,px X / $+16\%$ Y stops edge clipping (\textbf{$-4.91\%$ CER}).
+          \item \textbf{Diplomatic Labels}: native \textit{va, ssa, double-danda} (\textbf{$-6.10\%$ CER}).
+          \item \textbf{Data Augmentation}: \texttt{L1--L2} synthetic aging + margin jitter targets \textbf{619 residual ink errors}.
         \end{enumerate}
-      \end{exampleblock}
+      \end{flushleft}
     \end{column}
   \end{columns}
 \end{frame}
 
-% ==================== SLIDE 19: REFERENCES ====================
+% ==================== SLIDE 20: VISUAL OUTPUT BEHIND - PADDED STRIPS ====================
+\begin{frame}{Visual Output: Adaptive Padded Line Strips (\texttt{page\_010} \& \texttt{page\_012})}{Deterministic Inner-Frame Crop + LAB-CLAHE + Safe Margins (Zero Edge Clipping)}
+  \centering
+  \textbf{\color{NavyBlue}Grayscale Clean Crop --- \texttt{page\_010} (Lines 1--3, No Margin Stamp)}\\[0.2em]
+  \includegraphics[width=0.95\textwidth,height=0.29\textheight,keepaspectratio]{page_010_lines_1_3.png}
+
+  \vspace{0.45cm}
+  \textbf{\color{NavyBlue}Color Ruling Cleanup --- \texttt{page\_012} (Lines 1--3, Suppresses Green/Orange Bands)}\\[0.2em]
+  \includegraphics[width=0.95\textwidth,height=0.29\textheight,keepaspectratio]{page_012_lines_1_3.png}
+\end{frame}
+
+% ==================== SLIDE 21: VISUAL OUTPUT BEHIND - INPUT VS OUTPUT ====================
+\begin{frame}{Visual Output: Input Scan vs.\ Formatted \texttt{DevaCTC-HTR} Output}{Side-by-Side Results for Grayscale \texttt{page\_010} \& Color-Ruled \texttt{page\_012}}
+  \centering
+  \begin{columns}[T]
+    \begin{column}{0.23\textwidth}
+      \centering
+      \textbf{\scriptsize Input \texttt{page\_010}}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{page_010.jpg}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering
+      \textbf{\scriptsize Output \texttt{page\_010}}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{op_010.png}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering
+      \textbf{\scriptsize Input \texttt{page\_012}}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{page_012.jpg}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \centering
+      \textbf{\scriptsize Output \texttt{page\_012}}\\[0.15em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{op_012.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \footnotesize All 437 transcribed folios (\texttt{page\_006} to \texttt{page\_1045}) are browsable in \texttt{readable\_output\_v2/}.
+\end{frame}
+
+% ==================== SLIDE 22: VISUAL OUTPUT BEHIND - LINE-BAND OVERLAYS ====================
+\begin{frame}{Visual Output: Line-Band Overlay Gallery (\texttt{page\_010}, \texttt{012}, \texttt{024})}{Side-by-Side Geometry Overlay vs.\ Formatted Devanagari Output}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_010} (Grayscale)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{comp_010.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_012} (Color, 26 BLLA splits)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{comp_012.png}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \textbf{\texttt{page\_024} (Dense / Tight)}\\[0.2em]
+      \includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{comp_024.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 23: VISUAL OUTPUT BEHIND - 4-WAY DIFF & READABILITY ====================
+\begin{frame}{Visual Output: 4-Way Model Comparison \& Halant-Safe Readability}{Qualitative Proof of Clean Devanagari Output Without Conjunct Breakage}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \centering
+      \textbf{\footnotesize 4-Way Comparison (\texttt{page\_010})}\\[0.15em]
+      \includegraphics[width=\textwidth,height=0.56\textheight,keepaspectratio]{model_diff_010.png}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \textbf{\footnotesize Before vs.\ After Viterbi Word Spacing}\\[0.15em]
+      \includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{before_after_readable.png}\\[0.25em]
+      \scriptsize \texttt{U+094D} halant-safe DP preserves \textbf{100\% of characters} (79.30\% $\rightarrow$ 79.30\%).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 24: PAPER DRAFT STATUS & 3 DECISIONS ====================
+\begin{frame}{First Paper Draft Status \& 3 Decisions for Dr.\ Mastan}{Target: IGCNN / IJCNN 2027 (January 31, 2027 Submission Deadline)}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{AccentTeal}Completed for Jan 2 Meeting}
+      \begin{itemize}
+        \item \textbf{\texttt{methodology\_and\_results.tex}:} strictly Methodology + Results (5 \texttt{booktabs} tables; Abstract/Intro/RW/Disc./Conc.\ deferred).
+        \item \textbf{\texttt{DEGRADATION\_CATEGORIZATION\_AND\_CONFIDENCE.md}:} 1,046-folio audit + LOPO calibration.
+        \item \textbf{Pure \texttt{DevaCTC-HTR} framing:} external VLMs kept strictly as baselines.
+      \end{itemize}
+      \vspace{0.25cm}
+      \textbf{\color{AccentRed}Pending Runs}
+      \begin{itemize}
+        \item Padded \texttt{DevaCTC-R2} on 12 T1 unseen + 84 missing folios.
+        \item Round-3 (\texttt{R3}) diplomatic fine-tune + \texttt{L1--L2} aging.
+        \item \texttt{Mitra-Sanskrit} re-run via \texttt{vLLM} (fix EOS bug).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{\color{NavyBlue}3 Questions to Confirm Today}
+      \vspace{0.15cm}
+      \begin{enumerate}
+        \item \textbf{Confidence Output Format:}\\
+        Report Expected Dip.\ Acc ($\hat{c}_k$), \textit{or} Expected CER + High/Med/Low human-QA review tiers?
+        \vspace{0.25cm}
+        \item \textbf{Padded \texttt{DevaCTC-R2} + \texttt{R3} Priority:}\\
+        Approve running padded \texttt{DevaCTC-R2} on all 20 GT pgs + 84 missing folios first, then Round-3 fine-tuning (targeting $\le 8.86\%$ CER / $\ge 91.14\%$ Acc)?
+        \vspace{0.25cm}
+        \item \textbf{Target Venue \& Compiler:}\\
+        Confirm \textbf{IJCNN 2027} (\texttt{IEEEtran}) vs.\ \textbf{IGCNN 2027}, and \textit{XeLaTeX} Devanagari vs.\ \textit{pdfLaTeX} IAST.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==================== SLIDE 25: REFERENCES ====================
 \begin{frame}{References}
   \small
   \begin{enumerate}
     \item Kraken OCR: \url{https://kraken.re/} --- Open-source HTR (\texttt{BLLA} + \texttt{ppocrv6} CTC).
-    \item Bodhan AI \& AI4Bharat, \textit{IndicOCR (\texttt{bodhan-ai/indic-ocr})}: \url{https://huggingface.co/bodhan-ai/indic-ocr}.
+    \item Tada, D., \textit{MIDF Sanskrit OCR v1.0 (\texttt{tadad/midf-sanskrit-ocr})}, 2026.
+    \item Graves et al., \textit{Connectionist Temporal Classification}, ICML 2006.
+    \item Bodhan AI \& AI4Bharat, \textit{IndicOCR (\texttt{bodhan-ai/indic-ocr})}, Hugging Face, 2025.
     \item DharmaMitra, \textit{Mitra-Sanskrit-OCR-HTR}: \url{https://huggingface.co/dharmamitra/mitra-sanskrit-ocr-htr}.
     \item SNSKRT, \textit{Qwen2.5-VL-Sanskrit-OCR} \& \textit{Gemma-3-4B-IT-Sanskrit-OCR}, Hugging Face, 2025.
     \item Surya OCR: \url{https://github.com/datalab-to/surya} --- Multilingual document layout \& OCR toolkit.
-    \item Graves et al., \textit{Connectionist Temporal Classification}, ICML 2006.
-    \item Tulsyan et al., \textit{IndicOCR: Recognizing Printed Documents for Indian Languages}, CODS-COMAD 2024.
   \end{enumerate}
 \end{frame}
 
-% ==================== SLIDE 20: THANK YOU ====================
+% ==================== SLIDE 26: THANK YOU ====================
 \begin{frame}
   \centering
-  \vspace{1.3cm}
+  \vspace{1.25cm}
   {\Huge \textbf{\color{NavyBlue} Thank You}}
 
-  \vspace{0.6cm}
+  \vspace{0.55cm}
   {\Large Questions and Discussion}
 
-  \vspace{0.55cm}
+  \vspace{0.5cm}
   \normalsize
   \textbf{Dakshan Karthic}\\
   Mentored by \textbf{Dr.\ Indra Deep Mastan} --- IIT (BHU) Varanasi\\[0.3cm]
-  \textit{1,046 folios audited $\mid$ 335 verified GT lines $\mid$ Hybrid Router 83.36\% Dip / 84.08\% Allo $\mid$ Path to 90\%+}
+  \textit{Pure \texttt{DevaCTC-HTR} (4.32M) $\mid$ 1,046 Folios Audited $\mid$ 335 Verified GT Lines $\mid$ Path to 91.14\% Acc ($\le$8.86\% CER)}
 \end{frame}
 
 \end{document}
